@@ -1,0 +1,32 @@
+# Maven & Java build outputs
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+hs_err_pid*
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# VS Code & Eclipse Java extensions
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary & editor backup files
+*.tmp
+*.bak
+*.swp
+~$*
