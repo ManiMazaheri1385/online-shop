@@ -6,18 +6,21 @@ import org.example.model.exception.BusinessRuleException;
 import org.example.model.exception.NotFoundException;
 import org.example.model.exception.ValidationException;
 import org.example.model.value.ContactIdentifier;
+import org.example.service.port.PasswordEncoder;
+import org.example.service.port.SessionManager;
 
 public class AuthService {
   private static final String WRONG_CREDENTIALS = "The sign-in details are incorrect.";
 
   private final UserService userService;
-  private final SessionContext session;
-  private final PasswordHasher hasher;
+  private final SessionManager session;
+  private final PasswordEncoder passwordEncoder;
 
-  public AuthService(UserService userService, SessionContext session, PasswordHasher hasher) {
+  public AuthService(UserService userService, SessionManager session,
+      PasswordEncoder passwordEncoder) {
     this.userService = userService;
     this.session = session;
-    this.hasher = hasher;
+    this.passwordEncoder = passwordEncoder;
   }
 
   public User register(String rawIdentifier, String rawPassword) {
@@ -32,7 +35,7 @@ public class AuthService {
     Preconditions.requireText(rawIdentifier, "Email/mobile number and password must not be blank.");
     Preconditions.requireText(rawPassword, "Email/mobile number and password must not be blank.");
     User user = findUserOrFail(rawIdentifier);
-    if (!hasher.matches(rawPassword, user.getPassword())) {
+    if (!passwordEncoder.matches(rawPassword, user.getPassword())) {
       throw new BusinessRuleException(WRONG_CREDENTIALS);
     }
     session.start(user);
@@ -44,7 +47,6 @@ public class AuthService {
       return userService.findByIdentifier(ContactIdentifier.parse(rawIdentifier))
           .orElseThrow(() -> new BusinessRuleException(WRONG_CREDENTIALS));
     } catch (ValidationException ignored) {
-      // Return the same generic error for all login failures to prevent user enumeration attacks.
       throw new BusinessRuleException(WRONG_CREDENTIALS);
     }
   }
@@ -62,6 +64,6 @@ public class AuthService {
 
   public void resetPassword(String rawIdentifier, String newPassword) {
     User user = checkRecoveryAvailable(rawIdentifier);
-    user.changePassword(hasher.hash(newPassword));
+    user.changePassword(passwordEncoder.hash(newPassword));
   }
 }
