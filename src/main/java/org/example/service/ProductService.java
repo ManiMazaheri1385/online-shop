@@ -7,43 +7,56 @@ import org.example.model.exception.NotFoundException;
 import org.example.model.exception.ValidationException;
 import org.example.model.value.Money;
 import org.example.model.value.ProductFilter;
+import org.example.repository.ProductRepository;
+import org.example.service.port.CategoryReader;
+import org.example.service.port.ProductAdminOperations;
+import org.example.service.port.ProductCatalogReader;
+import org.example.service.port.SessionReader;
+import org.example.service.strategy.ProductFilterSpecFactory;
+import org.example.service.strategy.ProductSpecification;
+import org.example.service.strategy.SortStrategyRegistry;
 
-import java.util.Comparator;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
-public class ProductService {
+public class ProductService implements ProductCatalogReader, ProductAdminOperations {
   public static final int MAX_QUERY_LENGTH = 100;
 
-  private final Map<String, Product> products = new LinkedHashMap<>();
-  private final CategoryService categoryService;
-  private final SessionContext session;
+  private final ProductRepository productRepository;
+  private final CategoryReader categoryReader;
+  private final SessionReader session;
+  private final SortStrategyRegistry sortRegistry;
+  private final ProductFilterSpecFactory specFactory;
 
-  public ProductService(CategoryService categoryService, SessionContext session) {
-    this.categoryService = categoryService;
+  public ProductService(ProductRepository productRepository, CategoryReader categoryReader,
+      SessionReader session, SortStrategyRegistry sortRegistry,
+      ProductFilterSpecFactory specFactory) {
+    this.productRepository = productRepository;
+    this.categoryReader = categoryReader;
     this.session = session;
+    this.sortRegistry = sortRegistry;
+    this.specFactory = specFactory;
   }
 
+  @Override
   public List<Product> listActiveProducts() {
-    return selectActive(product -> true);
+    return selectBySpec(Product::isActive);
   }
 
+  @Override
   public Product requireById(String productId) {
-    Product product = products.get(productId);
-    if (product == null) {
-      throw new NotFoundException("The product does not exist.");
-    }
-    return product;
+    return productRepository.findById(productId)
+        .orElseThrow(() -> new NotFoundException("The product does not exist."));
   }
 
+  @Override
   public List<Product> listByCategory(String categoryId) {
-    categoryService.requireActiveById(categoryId);
-    return selectActive(product -> product.getCategoryId().equals(categoryId));
+    categoryReader.requireActiveById(categoryId);
+    return selectBySpec(((ProductSpecification) Product::isActive)
+        .and(product -> product.getCategoryId().equals(categoryId)));
   }
 
+  @Override
   public List<Product> search(String query) {
     String text = Preconditions.requireText(query, "Search text must not be blank.");
     if (text.length() > MAX_QUERY_LENGTH) {
@@ -51,7 +64,8 @@ public class ProductService {
           "Search text must not be longer than " + MAX_QUERY_LENGTH + " characters.");
     }
     String needle = text.toLowerCase();
-    return selectActive(product -> matchesText(product, needle));
+    return selectBySpec(((ProductSpecification) Product::isActive)
+        .and(product -> matchesText(product, needle)));
   }
 
   private static boolean matchesText(Product product, String needle) {
@@ -60,90 +74,61 @@ public class ProductService {
         || product.getDescription().toLowerCase().contains(needle);
   }
 
+  @Override
   public List<Product> filter(ProductFilter filter) {
     if (filter.getCategoryId() != null) {
-      categoryService.requireActiveById(filter.getCategoryId());
+      categoryReader.requireActiveById(filter.getCategoryId());
     }
-    return selectActive(product -> satisfies(product, filter));
+    return selectBySpec(specFactory.fromFilter(filter));
   }
 
-  private static boolean satisfies(Product product, ProductFilter filter) {
-    return matchesCategory(product, filter) && matchesPrice(product, filter)
-        && matchesBrand(product, filter) && matchesRating(product, filter)
-        && (!filter.isInStockOnly() || product.isInStock());
-  }
-
-  private static boolean matchesCategory(Product product, ProductFilter filter) {
-    return filter.getCategoryId() == null || filter.getCategoryId().equals(product.getCategoryId());
-  }
-
-  private static boolean matchesPrice(Product product, ProductFilter filter) {
-    Money price = product.getPrice();
-    return (filter.getMinPrice() == null || price.compareTo(filter.getMinPrice()) >= 0)
-        && (filter.getMaxPrice() == null || price.compareTo(filter.getMaxPrice()) <= 0);
-  }
-
-  private static boolean matchesBrand(Product product, ProductFilter filter) {
-    return filter.getBrand() == null || filter.getBrand().equalsIgnoreCase(product.getBrand());
-  }
-
-  private static boolean matchesRating(Product product, ProductFilter filter) {
-    double average = product.getAverageRating();
-    return (filter.getMinRating() == null || average >= filter.getMinRating())
-        && (filter.getMaxRating() == null || average <= filter.getMaxRating());
-  }
-
+  @Override
   public List<Product> sort(List<Product> source, SortOption option) {
-    return source.stream().sorted(comparatorFor(option)).collect(Collectors.toList());
+    return source.stream()
+        .sorted(sortRegistry.resolve(option).comparator())
+        .collect(Collectors.toList());
   }
 
-  private static Comparator<Product> comparatorFor(SortOption option) {
-    return switch (option) {
-      case CHEAPEST -> Comparator.comparing(Product::getPrice);
-      case MOST_EXPENSIVE -> Comparator.comparing(Product::getPrice).reversed();
-      case NEWEST -> Comparator.comparing(Product::getCreatedAt).reversed();
-      case MOST_POPULAR -> Comparator.comparingInt(Product::getPurchaseCount).reversed();
-      case HIGHEST_RATED -> Comparator.comparingDouble(Product::getAverageRating).reversed();
-    };
-  }
-
+  @Override
   public Product createProduct(String name, String description, String brand, long price,
       int stock, String categoryId, List<String> imageUrls) {
     session.requireAdmin();
-    categoryService.requireById(categoryId);
+    categoryReader.requireById(categoryId);
     return register(
         new Product(name, description, brand, Money.of(price), stock, categoryId, imageUrls));
   }
 
   public Product register(Product product) {
-    products.put(product.getId(), product);
-    return product;
+    return productRepository.save(product);
   }
 
+  @Override
   public Product editProduct(String productId, String name, String description, String brand,
       long price, int stock, String categoryId) {
     session.requireAdmin();
     Product product = requireById(productId);
-    categoryService.requireById(categoryId);
+    categoryReader.requireById(categoryId);
     product.updateDetails(name, description, brand, Money.of(price), stock, categoryId);
-    return product;
+    return productRepository.save(product);
   }
 
+  @Override
   public void deactivateProduct(String productId) {
     session.requireAdmin();
-    // Deactivate rather than delete so historical orders and receipts can still reference the product.
-    requireById(productId).deactivate();
+    Product product = requireById(productId);
+    product.deactivate();
+    productRepository.save(product);
   }
 
+  @Override
   public List<Product> listAllProducts() {
     session.requireAdmin();
-    return List.copyOf(products.values());
+    return productRepository.findAll();
   }
 
-  private List<Product> selectActive(Predicate<Product> condition) {
-    return products.values().stream()
-        .filter(Product::isActive)
-        .filter(condition)
+  private List<Product> selectBySpec(ProductSpecification specification) {
+    return productRepository.findAll().stream()
+        .filter(specification::isSatisfiedBy)
         .collect(Collectors.toList());
   }
 }

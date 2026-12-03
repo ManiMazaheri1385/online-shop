@@ -4,23 +4,27 @@ import org.example.model.entity.Product;
 import org.example.model.entity.StockChange;
 import org.example.model.entity.User;
 import org.example.model.exception.ValidationException;
+import org.example.repository.StockChangeRepository;
+import org.example.service.port.InventoryRecorder;
+import org.example.service.port.ProductAdminOperations;
+import org.example.service.port.SessionReader;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
-public class InventoryService {
-  private final ProductService productService;
-  private final SessionContext session;
-  private final List<StockChange> history = new ArrayList<>();
+public class InventoryService implements InventoryRecorder {
+  private final ProductAdminOperations productOperations;
+  private final StockChangeRepository stockChangeRepository;
+  private final SessionReader session;
 
-  public InventoryService(ProductService productService, SessionContext session) {
-    this.productService = productService;
+  public InventoryService(ProductAdminOperations productOperations,
+      StockChangeRepository stockChangeRepository, SessionReader session) {
+    this.productOperations = productOperations;
+    this.stockChangeRepository = stockChangeRepository;
     this.session = session;
   }
 
   public List<Product> viewInventory() {
-    return productService.listAllProducts();
+    return productOperations.listAllProducts();
   }
 
   public StockChange changeStock(String productId, int delta) {
@@ -31,22 +35,20 @@ public class InventoryService {
     return changeAndRecord(productId, delta, admin.getId());
   }
 
+  @Override
   public StockChange recordSale(String productId, int quantity, String orderId) {
     return changeAndRecord(productId, -quantity, "ORDER:" + orderId);
   }
 
   private StockChange changeAndRecord(String productId, int delta, String performedBy) {
-    Product product = productService.requireById(productId);
+    Product product = productOperations.requireById(productId);
     product.changeStock(delta);
     StockChange record = new StockChange(productId, delta, product.getStock(), performedBy);
-    history.add(record);
-    return record;
+    return stockChangeRepository.save(record);
   }
 
   public List<StockChange> historyOf(String productId) {
     session.requireAdmin();
-    return history.stream()
-        .filter(change -> change.getProductId().equals(productId))
-        .collect(Collectors.toList());
+    return stockChangeRepository.findByProductId(productId);
   }
 }
