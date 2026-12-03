@@ -11,19 +11,22 @@ import org.example.model.exception.AccessDeniedException;
 import org.example.model.exception.BusinessRuleException;
 import org.example.model.exception.NotFoundException;
 import org.example.model.value.Money;
+import org.example.repository.OrderRepository;
+import org.example.service.port.PurchaseVerifier;
+import org.example.service.port.SessionReader;
 
 import java.util.Comparator;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.stream.Collectors;
 
-public class OrderService {
-  private final Map<String, Order> orders = new LinkedHashMap<>();
+public class OrderService implements PurchaseVerifier {
+  private final OrderRepository orderRepository;
   private final CartService cartService;
-  private final SessionContext session;
+  private final SessionReader session;
 
-  public OrderService(CartService cartService, SessionContext session) {
+  public OrderService(OrderRepository orderRepository, CartService cartService,
+      SessionReader session) {
+    this.orderRepository = orderRepository;
     this.cartService = cartService;
     this.session = session;
   }
@@ -38,9 +41,7 @@ public class OrderService {
       throw new BusinessRuleException("Add a shipping address in your profile first.");
     }
     ensureItemsStillAvailable(cart);
-    Order order = Order.createFrom(cart);
-    orders.put(order.getId(), order);
-    return order;
+    return orderRepository.save(Order.createFrom(cart));
   }
 
   private void ensureItemsStillAvailable(Cart cart) {
@@ -60,7 +61,7 @@ public class OrderService {
     Address address = user.findAddress(addressId).orElseThrow(
         () -> new AccessDeniedException("The address must belong to the same user."));
     order.assignShippingAddress(address);
-    return order;
+    return orderRepository.save(order);
   }
 
   public Money getFinalAmount(String orderId) {
@@ -69,10 +70,8 @@ public class OrderService {
 
   public Order getMyOrder(String orderId) {
     User user = session.requireCustomer();
-    Order order = orders.get(orderId);
-    if (order == null) {
-      throw new NotFoundException("The order does not exist.");
-    }
+    Order order = orderRepository.findById(orderId)
+        .orElseThrow(() -> new NotFoundException("The order does not exist."));
     if (!order.isOwnedBy(user.getId())) {
       throw new AccessDeniedException("The order must belong to the same user.");
     }
@@ -81,7 +80,7 @@ public class OrderService {
 
   public List<Order> listMyOrders() {
     User user = session.requireCustomer();
-    return orders.values().stream()
+    return orderRepository.findAll().stream()
         .filter(order -> order.isOwnedBy(user.getId()))
         .sorted(Comparator.comparing(Order::getCreatedAt).reversed())
         .collect(Collectors.toList());
@@ -89,22 +88,20 @@ public class OrderService {
 
   public Order getOrderAsAdmin(String orderId) {
     session.requireAdmin();
-    Order order = orders.get(orderId);
-    if (order == null) {
-      throw new NotFoundException("The order does not exist.");
-    }
-    return order;
+    return orderRepository.findById(orderId)
+        .orElseThrow(() -> new NotFoundException("The order does not exist."));
   }
 
   public List<Order> listAllOrders(OrderStatus statusOrNull) {
     session.requireAdmin();
-    return orders.values().stream()
+    return orderRepository.findAll().stream()
         .filter(order -> statusOrNull == null || order.getStatus() == statusOrNull)
         .collect(Collectors.toList());
   }
 
+  @Override
   public boolean hasPurchased(String userId, String productId) {
-    return orders.values().stream()
+    return orderRepository.findAll().stream()
         .anyMatch(order -> order.isOwnedBy(userId) && order.isPaid()
             && order.containsProduct(productId));
   }

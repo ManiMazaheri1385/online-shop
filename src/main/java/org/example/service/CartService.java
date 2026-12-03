@@ -5,39 +5,40 @@ import org.example.model.entity.CartItem;
 import org.example.model.entity.Product;
 import org.example.model.entity.User;
 import org.example.model.exception.BusinessRuleException;
-import org.example.model.exception.NotFoundException;
 import org.example.model.value.Quantity;
+import org.example.repository.CartRepository;
+import org.example.service.port.CartClearer;
+import org.example.service.port.ProductCatalogReader;
+import org.example.service.port.SessionReader;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
+public class CartService implements CartClearer {
+  private final CartRepository cartRepository;
+  private final ProductCatalogReader productCatalog;
+  private final SessionReader session;
 
-public class CartService {
-  private final Map<String, Cart> cartsByOwner = new LinkedHashMap<>();
-  private final ProductService productService;
-  private final SessionContext session;
-
-  public CartService(ProductService productService, SessionContext session) {
-    this.productService = productService;
+  public CartService(CartRepository cartRepository, ProductCatalogReader productCatalog,
+      SessionReader session) {
+    this.cartRepository = cartRepository;
+    this.productCatalog = productCatalog;
     this.session = session;
   }
 
   public Cart addProduct(String productId, int rawQuantity) {
     User user = session.requireCustomer();
-    Product product = productService.requireById(productId);
+    Product product = productCatalog.requireById(productId);
     ensureAvailable(product);
     Quantity quantity = Quantity.of(rawQuantity);
     Cart cart = cartOf(user);
     int alreadyInCart = cart.findItem(productId)
         .map(item -> item.getQuantity().getValue())
         .orElse(0);
-    // Repeated adds of the same product must be summed so total quantity does not exceed available stock.
     ensureStockCovers(product, alreadyInCart + quantity.getValue());
     cart.addProduct(product, quantity);
-    return cart;
+    return cartRepository.save(cart);
   }
 
   public void checkCanAdd(String productId) {
-    Product product = productService.requireById(productId);
+    Product product = productCatalog.requireById(productId);
     ensureAvailable(product);
   }
 
@@ -59,19 +60,20 @@ public class CartService {
     ensureAvailable(item.getProduct());
     ensureStockCovers(item.getProduct(), quantity.getValue());
     cart.changeQuantity(productId, quantity);
-    return cart;
+    return cartRepository.save(cart);
   }
 
   public Cart removeProduct(String productId) {
     Cart cart = viewCart();
     cart.removeProduct(productId);
-    return cart;
+    return cartRepository.save(cart);
   }
 
+  @Override
   public Cart clearCart() {
     Cart cart = viewCart();
     cart.clear();
-    return cart;
+    return cartRepository.save(cart);
   }
 
   private void ensureAvailable(Product product) {
@@ -92,6 +94,7 @@ public class CartService {
   }
 
   private Cart cartOf(User user) {
-    return cartsByOwner.computeIfAbsent(user.getId(), Cart::new);
+    return cartRepository.findByOwnerId(user.getId())
+        .orElseGet(() -> cartRepository.save(new Cart(user.getId())));
   }
 }
