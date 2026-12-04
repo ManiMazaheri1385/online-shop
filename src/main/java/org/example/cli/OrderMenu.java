@@ -3,18 +3,33 @@ package org.example.cli;
 import org.example.model.entity.Order;
 import org.example.model.entity.Payment;
 import org.example.model.exception.DomainException;
-import org.example.service.ShopContext;
+import org.example.service.AddressService;
+import org.example.service.OrderService;
+import org.example.service.PaymentService;
+import org.example.service.gateway.GatewaySimulationControl;
 
 import java.util.List;
+import java.util.Optional;
 
 public class OrderMenu extends Menu {
-  private final ShopContext shop;
-  private final ConsoleView view;
+  private final OrderService orderService;
+  private final PaymentService paymentService;
+  private final AddressService addressService;
+  private final Optional<GatewaySimulationControl> simulationControl;
+  private final OrderView orderView;
+  private final AccountView accountView;
 
-  public OrderMenu(ConsoleIo io, ShopContext shop, ConsoleView view) {
-    super(io);
-    this.shop = shop;
-    this.view = view;
+  public OrderMenu(ConsoleReader reader, ConsoleWriter writer, OrderService orderService,
+      PaymentService paymentService, AddressService addressService,
+      Optional<GatewaySimulationControl> simulationControl,
+      OrderView orderView, AccountView accountView) {
+    super(reader, writer);
+    this.orderService = orderService;
+    this.paymentService = paymentService;
+    this.addressService = addressService;
+    this.simulationControl = simulationControl;
+    this.orderView = orderView;
+    this.accountView = accountView;
   }
 
   @Override
@@ -32,51 +47,52 @@ public class OrderMenu extends Menu {
   }
 
   private void showMyOrders() {
-    view.showOrders(shop.getOrderService().listMyOrders());
+    orderView.showOrders(orderService.listMyOrders());
   }
 
   private void checkout() {
-    Order order = shop.getOrderService().startCheckout();
-    io.println("✓ Order " + order.getId() + " created.");
+    Order order = orderService.startCheckout();
+    writer.println("✓ Order " + order.getId() + " created.");
     try {
       chooseAddress(order.getId());
     } catch (DomainException exception) {
-      io.println("The order was kept; you can choose its address when you pay it.");
+      writer.println("The order was kept; you can choose its address when you pay it.");
       throw exception;
     }
-    io.println("Final amount of the order: "
-        + shop.getOrderService().getFinalAmount(order.getId()));
-    if (io.askYesNo("Pay now?")) {
+    writer.println("Final amount of the order: " + orderService.getFinalAmount(order.getId()));
+    if (reader.askYesNo("Pay now?")) {
       pay(order.getId());
     }
   }
 
   private void chooseAddress(String orderId) {
-    view.showAddresses(shop.getUserService().listAddresses());
-    String addressId = io.readLine("Shipping address id");
-    shop.getOrderService().chooseShippingAddress(orderId, addressId);
+    accountView.showAddresses(addressService.listAddresses());
+    String addressId = reader.readLine("Shipping address id");
+    orderService.chooseShippingAddress(orderId, addressId);
   }
 
   private void payExistingOrder() {
-    String orderId = io.readLine("Order id");
-    shop.getPaymentService().checkCanBePaid(orderId);
-    if (!shop.getOrderService().getMyOrder(orderId).hasShippingAddress()) {
+    String orderId = reader.readLine("Order id");
+    paymentService.checkCanBePaid(orderId);
+    if (!orderService.getMyOrder(orderId).hasShippingAddress()) {
       chooseAddress(orderId);
     }
     pay(orderId);
   }
 
   private void pay(String orderId) {
-    boolean success = io.askYesNo("Gateway simulation: should the payment succeed?");
-    shop.getGateway().setNextPaymentSucceeds(success);
-    Payment payment = shop.getPaymentService().payOrder(orderId);
-    io.println(payment.isSuccessful()
+    simulationControl.ifPresent(control -> {
+      boolean success = reader.askYesNo("Gateway simulation: should the payment succeed?");
+      control.setNextPaymentSucceeds(success);
+    });
+    Payment payment = paymentService.payOrder(orderId);
+    writer.println(payment.isSuccessful()
         ? "✓ Payment succeeded. Transaction id: " + payment.getTransactionId()
         : "✗ Payment failed; the order is still unpaid.");
   }
 
   private void showOrderDetails() {
-    String orderId = io.readLine("Order id");
-    view.showOrderDetails(shop.getOrderService().getMyOrder(orderId));
+    String orderId = reader.readLine("Order id");
+    orderView.showOrderDetails(orderService.getMyOrder(orderId));
   }
 }
