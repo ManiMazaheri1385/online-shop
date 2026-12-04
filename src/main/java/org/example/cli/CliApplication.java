@@ -2,34 +2,45 @@ package org.example.cli;
 
 import org.example.model.entity.User;
 import org.example.service.ShopContext;
+import org.example.service.port.SessionReader;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class CliApplication extends Menu {
-  private final ShopContext shop;
+  private final SessionReader session;
   private final AuthActions auth;
-  private final CatalogMenu catalogMenu;
-  private final CartMenu cartMenu;
-  private final OrderMenu orderMenu;
-  private final ProfileMenu profileMenu;
-  private final AdminMenu adminMenu;
+  private final Menu catalogMenu;
+  private final Menu cartMenu;
+  private final Menu orderMenu;
+  private final Menu profileMenu;
+  private final Menu adminMenu;
 
   public CliApplication(ShopContext shop, ConsoleIo io) {
-    super(io);
-    ConsoleView view = new ConsoleView(io, shop.getCategoryService());
-    this.shop = shop;
-    this.auth = new AuthActions(io, shop.getAuthService());
-    this.catalogMenu = new CatalogMenu(io, shop, view);
-    this.cartMenu = new CartMenu(io, shop, view);
-    this.orderMenu = new OrderMenu(io, shop, view);
-    this.profileMenu = new ProfileMenu(io, shop, view);
-    this.adminMenu = new AdminMenu(io, shop, view);
+    super(io, io);
+    CatalogView catalogView = new CatalogView(io, shop.getCategoryReader());
+    OrderView orderView = new OrderView(io);
+    AccountView accountView = new AccountView(io);
+
+    this.session = shop.getSessionReader();
+    this.auth = new AuthActions(io, io, shop.getAuthService());
+    this.catalogMenu = new CatalogMenu(
+        io, io, shop.getProductCatalogReader(), shop.getCategoryReader(),
+        shop.getCartService(), shop.getReviewService(), session, catalogView);
+    this.cartMenu = new CartMenu(io, io, shop.getCartService(), orderView);
+    this.orderMenu = new OrderMenu(
+        io, io, shop.getOrderService(), shop.getPaymentService(), shop.getAddressService(),
+        shop.getSimulationControl(), orderView, accountView);
+    this.profileMenu = new ProfileMenu(
+        io, io, shop.getUserService(), shop.getAddressService(), session, accountView);
+    this.adminMenu = new AdminMenu(
+        io, io, shop.getProductAdminOperations(), shop.getCategoryReader(),
+        shop.getInventoryService(), shop.getOrderService(), catalogView, orderView);
   }
 
   @Override
   protected String title() {
-    return "Online shop" + shop.getSession().getCurrentUser()
+    return "Online shop" + session.getCurrentUser()
         .map(user -> " - " + user.getDisplayName()).orElse("");
   }
 
@@ -42,7 +53,7 @@ public class CliApplication extends Menu {
   protected List<MenuItem> items() {
     List<MenuItem> items = new ArrayList<>();
     items.add(new MenuItem("Products and categories", catalogMenu::run));
-    shop.getSession().getCurrentUser().ifPresentOrElse(
+    session.getCurrentUser().ifPresentOrElse(
         user -> addSignedInItems(items, user), () -> addGuestItems(items));
     return items;
   }
@@ -65,14 +76,13 @@ public class CliApplication extends Menu {
     items.add(new MenuItem("Sign out", auth::logout));
   }
 
-  @Override
-  public void run() {
-    io.println("Welcome to the online shop.");
+  public void start() {
+    writer.println("Welcome to the online shop.");
     try {
-      super.run();
+      run();
     } catch (InputEndedException ignored) {
-      io.println();
+      writer.println();
     }
-    io.println("Goodbye!");
+    writer.println("Goodbye!");
   }
 }

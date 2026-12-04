@@ -5,18 +5,32 @@ import org.example.model.entity.Product;
 import org.example.model.entity.StockChange;
 import org.example.model.enums.OrderStatus;
 import org.example.model.value.Money;
-import org.example.service.ShopContext;
+import org.example.service.InventoryService;
+import org.example.service.OrderService;
+import org.example.service.port.CategoryReader;
+import org.example.service.port.ProductAdminOperations;
 
 import java.util.List;
 
 public class AdminMenu extends Menu {
-  private final ShopContext shop;
-  private final ConsoleView view;
+  private final ProductAdminOperations productAdmin;
+  private final CategoryReader categoryReader;
+  private final InventoryService inventoryService;
+  private final OrderService orderService;
+  private final CatalogView catalogView;
+  private final OrderView orderView;
 
-  public AdminMenu(ConsoleIo io, ShopContext shop, ConsoleView view) {
-    super(io);
-    this.shop = shop;
-    this.view = view;
+  public AdminMenu(ConsoleReader reader, ConsoleWriter writer,
+      ProductAdminOperations productAdmin, CategoryReader categoryReader,
+      InventoryService inventoryService, OrderService orderService,
+      CatalogView catalogView, OrderView orderView) {
+    super(reader, writer);
+    this.productAdmin = productAdmin;
+    this.categoryReader = categoryReader;
+    this.inventoryService = inventoryService;
+    this.orderService = orderService;
+    this.catalogView = catalogView;
+    this.orderView = orderView;
   }
 
   @Override
@@ -37,73 +51,72 @@ public class AdminMenu extends Menu {
   }
 
   private void showInventory() {
-    view.showInventory(shop.getInventoryService().viewInventory());
+    catalogView.showInventory(inventoryService.viewInventory());
   }
 
   private void createProduct() {
-    view.showCategories(shop.getCategoryService().listActive());
-    String categoryId = io.readLine("Category id");
-    shop.getCategoryService().requireById(categoryId);
-    String name = Product.requireName(io.readLine("Product name"));
-    String description = io.readLine("Description");
-    String brand = io.readLine("Brand");
-    long price = Money.of(io.readLong("Price (Toman)")).getAmount();
-    int stock = Product.requireStock(io.readInt("Initial stock"));
-    shop.getProductService()
-        .createProduct(name, description, brand, price, stock, categoryId, List.of());
-    io.println("✓ The new product is now visible in the shop.");
+    catalogView.showCategories(categoryReader.listActive());
+    String categoryId = reader.readLine("Category id");
+    categoryReader.requireById(categoryId);
+    String name = Product.requireName(reader.readLine("Product name"));
+    String description = reader.readLine("Description");
+    String brand = reader.readLine("Brand");
+    long price = Money.of(reader.readLong("Price (Toman)")).getAmount();
+    int stock = Product.requireStock(reader.readInt("Initial stock"));
+    productAdmin.createProduct(name, description, brand, price, stock, categoryId, List.of());
+    writer.println("✓ The new product is now visible in the shop.");
   }
 
   private void editProduct() {
-    String id = io.readLine("Product id");
-    shop.getProductService().requireById(id);
-    view.showCategories(shop.getCategoryService().listActive());
-    String categoryId = io.readLine("Category id");
-    shop.getCategoryService().requireById(categoryId);
-    String name = Product.requireName(io.readLine("Product name"));
-    String description = io.readLine("Description");
-    String brand = io.readLine("Brand");
-    long price = Money.of(io.readLong("Price (Toman)")).getAmount();
-    int stock = Product.requireStock(io.readInt("Stock"));
-    shop.getProductService().editProduct(id, name, description, brand, price, stock, categoryId);
-    io.println("✓ Product details updated.");
+    String id = reader.readLine("Product id");
+    productAdmin.requireById(id);
+    catalogView.showCategories(categoryReader.listActive());
+    String categoryId = reader.readLine("Category id");
+    categoryReader.requireById(categoryId);
+    String name = Product.requireName(reader.readLine("Product name"));
+    String description = reader.readLine("Description");
+    String brand = reader.readLine("Brand");
+    long price = Money.of(reader.readLong("Price (Toman)")).getAmount();
+    int stock = Product.requireStock(reader.readInt("Stock"));
+    productAdmin.editProduct(id, name, description, brand, price, stock, categoryId);
+    writer.println("✓ Product details updated.");
   }
 
   private void deactivateProduct() {
-    String id = io.readLine("Product id");
-    shop.getProductService().deactivateProduct(id);
-    io.println("✓ Product deactivated; earlier orders keep their data.");
+    String id = reader.readLine("Product id");
+    productAdmin.deactivateProduct(id);
+    writer.println("✓ Product deactivated; earlier orders keep their data.");
   }
 
   private void changeStock() {
-    String id = io.readLine("Product id");
-    shop.getProductService().requireById(id);
-    int delta = io.readInt("Change (positive = add, negative = remove)");
-    StockChange change = shop.getInventoryService().changeStock(id, delta);
-    io.println("✓ Change recorded; new stock: " + change.getResultingStock());
+    String id = reader.readLine("Product id");
+    productAdmin.requireById(id);
+    int delta = reader.readInt("Change (positive = add, negative = remove)");
+    StockChange change = inventoryService.changeStock(id, delta);
+    writer.println("✓ Change recorded; new stock: " + change.getResultingStock());
   }
 
   private void listOrders() {
-    String text = io.readOptionalText("Status filter (PENDING_PAYMENT / PAID / PAYMENT_FAILED)");
+    String text = reader.readOptionalText("Status filter (PENDING_PAYMENT / PAID / PAYMENT_FAILED)");
     OrderStatus status = text == null ? null : parseStatus(text);
-    view.showOrders(shop.getOrderService().listAllOrders(status));
+    orderView.showOrders(orderService.listAllOrders(status));
   }
 
   private void showOrderDetails() {
-    List<Order> orders = shop.getOrderService().listAllOrders(null);
-    view.showOrders(orders);
+    List<Order> orders = orderService.listAllOrders(null);
+    orderView.showOrders(orders);
     if (orders.isEmpty()) {
       return;
     }
-    String orderId = io.readLine("Order id");
-    view.showAdminOrderDetails(shop.getOrderService().getOrderAsAdmin(orderId));
+    String orderId = reader.readLine("Order id");
+    orderView.showAdminOrderDetails(orderService.getOrderAsAdmin(orderId));
   }
 
   private OrderStatus parseStatus(String text) {
     try {
       return OrderStatus.valueOf(text.toUpperCase());
     } catch (IllegalArgumentException ignored) {
-      io.println("✗ Unknown status; showing all orders.");
+      writer.println("✗ Unknown status; showing all orders.");
       return null;
     }
   }

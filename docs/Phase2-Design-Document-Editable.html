@@ -1,0 +1,2345 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa" style="--edbar: 110px;"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1" name="viewport"><title>مستند طراحی معماری و SOLID — فاز ۲ پروژه فروشگاه اینترنتی</title><style>*{box-sizing:border-box}html{background:#e5e7eb}
+body{margin:0;padding:16px 0;font-family:Vazirmatn,"Noto Sans Arabic","B Nazanin",Tahoma,Arial,sans-serif;color:#1a202c;direction:rtl}
+.page{position:relative;width:1123px;height:794px;margin:0 auto 16px;background:#fff;padding:26px 34px 34px;box-shadow:0 1px 6px rgba(0,0,0,.2);overflow:hidden;page-break-after:always;break-after:page}
+.ph{display:flex;justify-content:space-between;font-size:11px;color:#555;border-bottom:1px solid #cbd5e0;padding-bottom:4px;margin-bottom:8px}
+.pn{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:11px;color:#555}
+h2{font-size:19px;margin:4px 0 8px}h4{font-size:13px;color:#2b6cb0;margin:10px 0 4px}p{font-size:12.5px;line-height:1.9;margin:4px 0}.mut{color:#666}
+.cover{display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#fff 60%,#e8eef7)}.cv-box{text-align:center}
+.cv-kicker{font-size:19px;color:#2b6cb0}.cover h1{font-size:50px;margin:6px 0 8px}.cv-sub{font-size:21px;color:#4a5568}.note{margin-top:22px;font-size:12.5px;color:#555}
+.cv-chips{display:flex;gap:12px;justify-content:center;margin:26px 0 28px}.cv-chips span{border:1px solid #94a3b8;border-radius:99px;padding:4px 16px;font-size:14px;background:#fff}.cv-chips b{color:#2b6cb0;font-size:17px}
+.cvt{fill:#fff;font:700 15px Tahoma,Arial,sans-serif;text-anchor:middle}
+.two{display:grid;grid-template-columns:1fr 480px;gap:18px;align-items:start}
+.tb{border-collapse:collapse;width:100%;font-size:11.5px;line-height:1.7}.tb th{background:#e8eef7;text-align:right;padding:4px 8px;border:1px solid #cbd5e0}.tb td{padding:4px 8px;border:1px solid #cbd5e0;vertical-align:top}
+.tb.sm{font-size:10.6px;line-height:1.55}.tb.sm td{padding:3px 6px}.code{font-family:Consolas,Menlo,monospace;font-size:9.6px;text-align:left;direction:ltr}.code div{margin-bottom:2px}.ltr{direction:ltr;text-align:left}
+.tag{display:inline-block;border:1px solid;border-radius:5px;padding:0 6px;margin:1px 2px;font-size:10.5px;background:#fff}
+.arch{display:block;margin:0 auto}.al{font:700 13px Tahoma,Arial,sans-serif;text-anchor:middle;fill:#1a202c}.as{font:11px Tahoma,Arial,sans-serif;text-anchor:middle;fill:#2d3748;direction:rtl}
+.uml{display:block;width:1055px;height:auto}.stt{font:10px Tahoma,Arial,sans-serif;fill:#718096;text-anchor:middle}.cn{font:700 13px Tahoma,Arial,sans-serif;fill:#1a202c;text-anchor:middle}
+.at2{font:9.8px Consolas,Menlo,monospace;fill:#1a202c;direction:ltr;white-space:pre}.mult{font:700 12px Tahoma,Arial,sans-serif;fill:#c05621;text-anchor:middle;direction:ltr;unicode-bidi:bidi-override}
+.verb{font:11.5px Vazirmatn,Tahoma,Arial,sans-serif;fill:#2d3748;text-anchor:middle;paint-order:stroke;stroke:#fbfcfe;stroke-width:4px}
+.cols{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-items:start}.col{display:flex;flex-direction:column;gap:8px}
+.cd{border:1px solid #cbd5e0;border-radius:7px;overflow:hidden;background:#fff;font-size:10.3px}
+.ch{padding:3px 8px;text-align:center;direction:ltr;background:#fff}.ch small{display:block;color:#718096;font-size:9.5px}.ch b{font-size:13px}
+.cdesc{font-size:10px;color:#4a5568;padding:3px 8px;background:#f7f9fc;border-bottom:1px solid #e2e8f0;direction:ltr;text-align:left}
+.cs{padding:3px 8px;font-family:Consolas,Menlo,monospace;font-size:9.6px;line-height:1.45;border-top:1px solid #e2e8f0;text-align:left;word-break:break-word}.cs .mut{color:#718096}
+.ck{font-size:11px;line-height:1.7}.ck td:first-child{white-space:nowrap;font-weight:700}
+svg.uml+p{font-size:10.5px;line-height:1.5;margin:2px 0}
+@page{size:A4 landscape;margin:0}@media print{html{background:#fff}body{padding:0}.page{margin:0;box-shadow:none}}</style><style id="ed-style">
+#ed-ui,#ed-ui *{box-sizing:border-box}
+#ed-ui{position:fixed;top:0;left:0;right:0;z-index:10000;background:#111827;color:#f3f4f6;font:12px/1.4 Vazirmatn,Tahoma,Arial,sans-serif;direction:rtl;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+#ed-ui .row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;padding:4px 8px;border-bottom:1px solid #1f2937}
+#ed-ui .g{display:flex;align-items:center;gap:3px;padding-inline-end:8px;margin-inline-end:2px;border-inline-end:1px solid #374151}
+#ed-ui .gl{color:#9ca3af;font-size:11px;margin-inline-end:2px}
+#ed-ui button{background:#1f2937;color:#f9fafb;border:1px solid #374151;border-radius:5px;padding:3px 8px;font:inherit;cursor:pointer;white-space:nowrap}
+#ed-ui button:hover{background:#374151}
+#ed-ui button.on{background:#2563eb;border-color:#60a5fa}
+#ed-ui button.danger{background:#7f1d1d;border-color:#b91c1c}
+#ed-ui select,#ed-ui input[type=number]{background:#1f2937;color:#f9fafb;border:1px solid #374151;border-radius:5px;padding:2px 4px;font:inherit;max-width:150px}
+#ed-ui input[type=number]{width:54px}
+#ed-ui input[type=color]{width:26px;height:22px;padding:0;border:1px solid #374151;background:none;cursor:pointer}
+#ed-ui label{display:flex;align-items:center;gap:4px;color:#d1d5db}
+#ed-ui .hint{color:#9ca3af}
+#ed-ctx{min-height:32px;background:#0b1220}
+body:not(.ed-on) #ed-ui .edit-only{display:none}
+#ed-ov{position:fixed;left:0;top:0;width:0;height:0;z-index:9000;pointer-events:none}
+.ed-box{position:fixed;border:1.5px dashed #2563eb;background:rgba(37,99,235,.06);pointer-events:none}
+.ed-h{position:fixed;width:12px;height:12px;margin:-6px 0 0 -6px;background:#fff;border:2px solid #2563eb;border-radius:50%;pointer-events:auto;cursor:pointer}
+.ed-h.sq{border-radius:2px;cursor:nwse-resize}
+.ed-h.mv{width:22px;height:22px;margin:-11px 0 0 -11px;background:#2563eb;color:#fff;border-radius:5px;cursor:move;text-align:center;font:15px/18px sans-serif}
+.ed-marq{position:fixed;z-index:9001;border:1px dashed #dc2626;background:rgba(220,38,38,.08);pointer-events:none}
+#ed-input{position:fixed;display:none;z-index:10001;font:13px Tahoma,sans-serif;padding:2px 6px;border:2px solid #2563eb;border-radius:4px;background:#fff;color:#111}
+body.ed-on .page svg{user-select:none;-webkit-user-select:none}
+body.ed-on .page svg [data-id]{cursor:move}
+body.ed-on .page svg line,body.ed-on .page svg text{cursor:move}
+body.ed-tool-line .page svg,body.ed-tool-line .page svg *{cursor:crosshair!important}
+.ed-editing{outline:2px solid #2563eb;outline-offset:2px;background:#fffbe6;cursor:text}
+.ed-item{position:absolute;z-index:3;min-width:80px}
+.ed-item img{max-width:100%;display:block}
+.ed-target>rect:first-child{stroke:#dc2626!important;stroke-width:3!important}
+.ed-t{font:13px Vazirmatn,Tahoma,sans-serif;fill:#1a202c}
+.ed-c{text-anchor:middle}
+#ed-help{position:fixed;inset:0;z-index:10002;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;direction:rtl;font:13px/1.9 Vazirmatn,Tahoma,sans-serif}
+#ed-help .box{background:#fff;color:#111;max-width:760px;max-height:84vh;overflow:auto;border-radius:10px;padding:18px 24px}
+#ed-help h3{margin:0 0 6px}#ed-help li{margin:2px 0}#ed-help kbd{background:#eee;border:1px solid #bbb;border-radius:3px;padding:0 4px;font:11px monospace}
+@media print{#ed-ui,#ed-ov,#ed-input,#ed-help,.ed-marq{display:none!important}body{padding-top:0!important}.ed-editing{outline:0;background:none}}
+section.page{scroll-margin-top:var(--edbar,110px)}
+</style>
+<style id="layout-fix">
+/* Responsive document layout; editor logic and editable SVG elements remain unchanged. */
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+.page{width:min(1123px,calc(100% - 24px));height:auto;min-height:794px;overflow:visible;margin-inline:auto}
+.page>*{max-width:100%}
+.page .uml{display:block;width:100%;height:auto;max-height:620px;object-fit:contain}
+.page .arch{max-width:100%;height:auto}
+.page .two{grid-template-columns:minmax(0,1fr) minmax(0,480px)}
+.page .cols{grid-template-columns:repeat(3,minmax(0,1fr))}
+.page .col{min-width:0}
+.page .cd,.page table,.page svg{max-width:100%}
+.page .tb{table-layout:fixed;overflow-wrap:anywhere}
+.page .tb td,.page .tb th{overflow-wrap:anywhere}
+.page .cs{overflow-wrap:anywhere;word-break:break-word}
+.page .code{overflow-wrap:anywhere}
+.page .pn{pointer-events:none}
+@media(max-width:900px){
+  body{padding-inline:8px}
+  .page{width:100%;padding:22px 20px 38px;margin-bottom:12px}
+  .page .two{grid-template-columns:minmax(0,1fr)}
+  .page .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .page .uml{max-height:none}
+  #ed-ui .row{gap:5px;padding:5px 7px}
+  #ed-ui .g{flex-wrap:wrap}
+}
+@media(max-width:620px){
+  .page{padding:18px 12px 36px;min-height:0}
+  .page .cols{grid-template-columns:minmax(0,1fr)}
+  .page .cv-chips{flex-wrap:wrap;gap:7px}
+  .page .cover h1{font-size:clamp(28px,8vw,50px)}
+  .page .cv-sub{font-size:17px}
+  .page h2{font-size:17px;line-height:1.6}
+  .page .tb{font-size:10px}
+  #ed-ui{max-height:42vh;overflow:auto}
+  #ed-ui .row{align-items:flex-start}
+}
+@page{size:A4 landscape;margin:0}
+@media print{
+  html,body{width:297mm;background:#fff;overflow:visible}
+  body{padding:0!important}
+  .page{width:297mm;height:210mm;min-height:210mm;max-height:210mm;overflow:hidden;margin:0;padding:7mm 9mm 9mm;box-shadow:none;break-after:page;page-break-after:always}
+  .page .uml{width:100%;max-height:158mm;height:auto}
+  .page .two{grid-template-columns:minmax(0,1fr) minmax(0,480px)}
+  .page .cols{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .page .cd{break-inside:avoid}
+  .page:nth-child(19) .tb{font-size:9.2px;line-height:1.32}
+  .page:nth-child(19) .tb td,.page:nth-child(19) .tb th{padding:2px 5px}
+}
+
+@media print{.page:nth-child(15) .cs{font-size:8.8px;line-height:1.35}.page:nth-child(15) .cd{gap:2px}}
+</style>
+<style id="phase2-extra">
+.badge-s{display:inline-block;padding:1px 7px;border-radius:4px;font-weight:700;font-size:10.5px;color:#fff;background:#2b6cb0}
+.badge-o{display:inline-block;padding:1px 7px;border-radius:4px;font-weight:700;font-size:10.5px;color:#fff;background:#b7791f}
+.badge-l{display:inline-block;padding:1px 7px;border-radius:4px;font-weight:700;font-size:10.5px;color:#fff;background:#2f855a}
+.badge-i{display:inline-block;padding:1px 7px;border-radius:4px;font-weight:700;font-size:10.5px;color:#fff;background:#2c7a7b}
+.badge-d{display:inline-block;padding:1px 7px;border-radius:4px;font-weight:700;font-size:10.5px;color:#fff;background:#6b46c1}
+.iso{direction:ltr;unicode-bidi:isolate;display:inline}
+.diag-cap{font-size:11.5px;color:#4a5568;margin-top:6px;line-height:1.65;background:#f8fafc;border-inline-start:3px solid #2b6cb0;padding:5px 10px;border-radius:4px}
+.page svg.uml{max-height:575px;width:100%;height:auto}
+.at2{font:10.2px Consolas,Menlo,monospace !important;direction:ltr}
+.cn,.stt{direction:ltr}
+.verb{font:11px "Noto Sans Arabic",Tahoma,Arial,sans-serif !important;stroke-width:2.2px !important;direction:ltr}
+@media print{
+  .page svg.uml{max-height:152mm;width:100%;height:auto}
+  .page{font-family:Vazirmatn,"Noto Sans Arabic",Tahoma,Arial,sans-serif}
+}
+</style>
+</head>
+<body>
+<svg id="ed-defs" width="0" height="0" style="position: absolute; width: 0px; height: 0px;"><defs><marker id="edm-dia-2d3748" viewBox="0 0 18 10" refX="18" refY="5" markerWidth="18" markerHeight="10" orient="auto-start-reverse" markerUnits="userSpaceOnUse" style="overflow: visible;"><path d="M0 5L9 .5L18 5L9 9.5z" fill="#2d3748" stroke="#2d3748" stroke-width="1.4" stroke-linejoin="round"></path></marker></defs></svg>
+<div id="ed-pages">
+<section class="page cover"><div class="cv-box"><div class="cv-kicker">اصول طراحی نرم‌افزار — فاز ۲</div>
+<h1>معماری سیستم و بازطراحی SOLID</h1><div class="cv-sub">بهار باقری ۴۰۳۱۳۴۰۸ | مانی مظاهری ۴۰۳۱۳۴۳۴</div>
+<div class="cv-chips"><span><b>۶</b> نمودار UML</span><span><b>۵</b> اصل SOLID</span><span><b>۱۰۲</b> فایل جاوا</span><span><b>۳۶</b> داستان کاربری</span></div>
+<svg height="70" viewBox="0 0 560 70" width="560" data-edn="1"><rect fill="#2b6cb0" height="46" rx="6" width="102" x="10" y="12"></rect><text class="cvt" x="61" y="40">Model</text><rect fill="#c53030" height="46" rx="6" width="106" x="152" y="12"></rect><text class="cvt" x="205" y="40">Repository</text><rect fill="#c05621" height="46" rx="6" width="102" x="298" y="12"></rect><text class="cvt" x="349" y="40">Service</text><rect fill="#4a5568" height="46" rx="6" width="102" x="440" y="12"></rect><text class="cvt" x="491" y="40">CLI</text><path d="M116 35h32M262 35h32M404 35h32" stroke="#2d3748" stroke-width="2"></path></svg>
+<div style="margin:14px auto 8px;max-width:780px;background:#fff;border:1px solid #cbd5e0;border-radius:8px;padding:7px 14px;font-size:11.5px;line-height:1.75;color:#2d3748;text-align:right">
+<b>تقسیم وظایف:</b>
+<b>مانی مظاهری</b> (<span class="iso">member-1</span>): لایه <span class="iso">repository</span>، پورت‌های <span class="iso">service.port</span>، <span class="iso">Strategy/Specification</span>، بازطراحی <span class="iso">ShopContext</span>، تنظیم <span class="iso">README.md</span> و <span class="iso">Code Review</span> &nbsp;|&nbsp;
+<b>بهار باقری</b> (<span class="iso">member-2</span>): بازطراحی <span class="iso">CLI</span> (<span class="iso">ConsoleReader/Writer</span>، <span class="iso">View</span>ها و منوها)، تدوین مستند نهایی طراحی (<span class="iso">HTML/PDF</span> شامل نمودارهای <span class="iso">UML</span>) و <span class="iso">Code Review</span>
+</div>
+<div class="note" style="margin-top:10px">مخزن GitHub پروژه: <span class="iso" style="color:#2b6cb0;font-family:Consolas,monospace">https://github.com/ManiMazaheri1385/online-shop</span></div>
+</div></section><section class="page">
+<div class="ph"><span>مستند طراحی معماری و SOLID — فروشگاه اینترنتی</span><span>معرفی سیستم و تقسیم وظایف</span></div>
+<h2 style="margin:2px 0 5px">۱. معرفی کوتاه سیستم و تقسیم وظایف اعضای گروه</h2>
+<p style="line-height:1.7;margin:2px 0 4px">سامانه <b>فروشگاه اینترنتی</b> (<span class="iso">Online Shop</span>) یک برنامه کنسولی به زبان <span class="iso">Java 17</span> و ساختار <span class="iso">Maven</span> با ذخیره‌سازی درون‌حافظه (<span class="iso">In-Memory</span>) است که تمامی ۳۶ داستان کاربری فاز اول (ثبت‌نام و ورود، پروفایل و آدرس‌ها، کاتالوگ/جستجو/فیلتر/مرتب‌سازی محصولات، سبد خرید، ثبت سفارش، پرداخت، مدیریت موجودی، نظرات و امتیازدهی، و پنل مدیریت) را پیاده‌سازی می‌کند. در فاز دوم، ساختار کد بر اساس اصول پنج‌گانه <b>SOLID</b> بازطراحی شد و تمامی نمودارهای UML منطبق با نسخه نهایی کد ترسیم شدند.</p>
+
+<h4 style="margin:6px 0 3px">تقسیم وظایف میان اعضای گروه</h4>
+<table class="tb sm">
+  <thead>
+    <tr>
+      <th style="width:19%">عضو گروه</th>
+      <th style="width:15%">شاخه شخصی</th>
+      <th style="width:66%">شرح مختصر فعالیت‌ها در فاز ۲</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><b>مانی مظاهری</b> (<span class="iso">40313434</span>)</td>
+      <td class="code">member-1</td>
+      <td>استخراج لایه <span class="iso">repository</span> و رابط‌های <span class="iso">service.port</span>، پیاده‌سازی <span class="iso">Strategy / Specification</span>، بازطراحی <span class="iso">ShopContext</span>، تنظیم <span class="iso">README.md</span> و بررسی کد شاخه هم‌گروهی (<span class="iso">Code Review</span>).</td>
+    </tr>
+    <tr>
+      <td><b>بهار باقری</b> (<span class="iso">40313408</span>)</td>
+      <td class="code">member-2</td>
+      <td>بازطراحی لایه <span class="iso">CLI</span> (تفکیک <span class="iso">ConsoleIo</span>، <span class="iso">ConsoleView</span> و تزریق پورت‌های باریک به منوها)، تدوین مستند نهایی طراحی (<span class="iso">HTML</span> و <span class="iso">PDF</span> شامل نمودارهای <span class="iso">UML</span> و تحلیل <span class="iso">SOLID</span>) و انجام <span class="iso">Code Review</span>.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 style="margin:8px 0 3px">ساختار بسته‌ها (<span class="iso">Packages</span>) پس از بازطراحی SOLID</h4>
+<table class="tb sm">
+  <thead>
+    <tr>
+      <th style="width:24%">پکیج جاوا</th>
+      <th style="width:22%">مسئولیت اصلی</th>
+      <th style="width:54%">کلاس‌ها و رابط‌های کلیدی</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="code">org.example.model.*</td>
+      <td>هسته دامنه <span class="iso">(Pure Domain)</span></td>
+      <td>۱۱ <span class="iso">Entity</span>، ۱۱ <span class="iso">Value Object</span>، ۶ <span class="iso">Enum</span> و ۵ استثنای دامنه (بدون وابستگی به سایر لایه‌ها).</td>
+    </tr>
+    <tr>
+      <td class="code">org.example.repository.*</td>
+      <td>ذخیره‌سازی <span class="iso">(SRP / DIP)</span></td>
+      <td>۹ رابط مخزن (<span class="iso">User, Product, Order, Cart, Category, Review, Rating, StockChange, Transaction</span>) و پیاده‌سازی‌های <span class="iso">InMemory*</span>.</td>
+    </tr>
+    <tr>
+      <td class="code">org.example.service.port</td>
+      <td>رابط‌های تفکیک‌شده <span class="iso">(ISP)</span></td>
+      <td><span class="iso">SessionReader, SessionManager, PasswordEncoder, CategoryReader, ProductCatalogReader, ProductAdminOperations, PurchaseVerifier, InventoryRecorder, CartClearer, OrderFulfillmentHandler</span></td>
+    </tr>
+    <tr>
+      <td class="code">org.example.service.strategy &amp; security &amp; gateway</td>
+      <td>استراتژی و درگاه <span class="iso">(OCP / LSP)</span></td>
+      <td><span class="iso">ProductSortStrategy, SortStrategyRegistry, ProductSpecification, ProductFilterSpecFactory, Sha256PasswordEncoder, PaymentGateway, GatewaySimulationControl, SimulatedPaymentGateway</span></td>
+    </tr>
+    <tr>
+      <td class="code">org.example.service</td>
+      <td>سرویس‌ها و <span class="iso">Composition Root</span></td>
+      <td><span class="iso">AuthService, UserService, AddressService, CategoryService, ProductService, InventoryService, CartService, OrderService, PaymentService, OrderFulfillmentService, ReviewService, ShopContext</span></td>
+    </tr>
+    <tr>
+      <td class="code">org.example.cli &amp; Main</td>
+      <td>رابط کاربری <span class="iso">(ISP / SRP)</span></td>
+      <td><span class="iso">ConsoleReader, ConsoleWriter, ConsoleIo</span>؛ نماهای <span class="iso">CatalogView, OrderView, AccountView</span>؛ منوها و <span class="iso">Main</span>.</td>
+    </tr>
+  </tbody>
+</table>
+<div class="pn">۲</div>
+</section><section class="page">
+<div class="ph"><span>مستند طراحی معماری و SOLID — فروشگاه اینترنتی</span><span>نمودار کلاس (Class Diagram) — بخش اول: لایه دامنه</span></div>
+<h2>۲. نمودار کلاس — بخش اول: مدل دامنه (<span class="iso">org.example.model</span>)</h2>
+<svg class="uml" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 668" width="1140" height="668" data-edn="1">
+<defs>
+  <pattern id="dt" width="22" height="22" patternUnits="userSpaceOnUse">
+    <rect width="22" height="22" fill="#fbfcfe"></rect>
+    <circle cx="2" cy="2" r="1" fill="#dde3ec"></circle>
+  </pattern>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M1 1L9 5L1 9" fill="none" stroke="#2d3748" stroke-width="1.5"></path>
+  </marker>
+  <marker id="arr-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M1 1L9 5L1 9z" fill="#2d3748"></path>
+  </marker>
+  <marker id="inh" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="11" markerHeight="10" orient="auto-start-reverse">
+    <path d="M1 1L11 5L1 9z" fill="#ffffff" stroke="#2d3748" stroke-width="1.5"></path>
+  </marker>
+  <marker id="comp" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="14" markerHeight="9" orient="auto-start-reverse">
+    <path d="M1 5L8 1L15 5L8 9z" fill="#2d3748" stroke="#2d3748" stroke-width="1.2"></path>
+  </marker>
+  <marker id="agg" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="14" markerHeight="9" orient="auto-start-reverse">
+    <path d="M1 5L8 1L15 5L8 9z" fill="#ffffff" stroke="#2d3748" stroke-width="1.4"></path>
+  </marker>
+</defs>
+<rect width="1140" height="668" rx="10" fill="url(#dt)" stroke="#cbd5e0"></rect>
+<g data-id="cd_addr">
+<rect x="20" y="22" width="220" height="154" rx="5" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<rect x="20" y="22" width="220" height="36" rx="5" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<text x="130.0" y="35" class="stt">«Entity»</text>
+<text x="130.0" y="51" class="cn">Address</text>
+<line x1="20" y1="58" x2="240" y2="58" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="28" y="72" class="at2">- id: String</text>
+<text x="28" y="86" class="at2">- recipientName: String</text>
+<text x="28" y="100" class="at2">- city: String</text>
+<text x="28" y="114" class="at2">- postalCode: String</text>
+<text x="28" y="128" class="at2">- defaultAddress: boolean</text>
+<line x1="20" y1="138" x2="240" y2="138" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="28" y="152" class="at2">+ update(...): void</text>
+<text x="28" y="166" class="at2">+ markAsDefault(): void</text>
+</g>
+<g data-id="cd_user">
+<rect x="295" y="22" width="240" height="168" rx="5" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<rect x="295" y="22" width="240" height="36" rx="5" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<text x="415.0" y="35" class="stt">«Entity»</text>
+<text x="415.0" y="51" class="cn">User</text>
+<line x1="295" y1="58" x2="535" y2="58" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="303" y="72" class="at2">- id: String</text>
+<text x="303" y="86" class="at2">- identifier: ContactIdentifier</text>
+<text x="303" y="100" class="at2">- role: UserRole</text>
+<text x="303" y="114" class="at2">- password: HashedPassword</text>
+<text x="303" y="128" class="at2">- addresses: List&lt;Address&gt;</text>
+<line x1="295" y1="138" x2="535" y2="138" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="303" y="152" class="at2">+ updateProfile(...): void</text>
+<text x="303" y="166" class="at2">+ addAddress(Address): void</text>
+<text x="303" y="180" class="at2">+ isAdmin(): boolean</text>
+</g>
+<g data-id="cd_cart">
+<rect x="590" y="22" width="255" height="154" rx="5" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<rect x="590" y="22" width="255" height="36" rx="5" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<text x="717.5" y="35" class="stt">«Entity»</text>
+<text x="717.5" y="51" class="cn">Cart</text>
+<line x1="590" y1="58" x2="845" y2="58" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="598" y="72" class="at2">- id: String</text>
+<text x="598" y="86" class="at2">- ownerId: String</text>
+<text x="598" y="100" class="at2">- items: List&lt;CartItem&gt;</text>
+<line x1="590" y1="110" x2="845" y2="110" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="598" y="124" class="at2">+ addProduct(Product, Quantity)</text>
+<text x="598" y="138" class="at2">+ changeQuantity(id, Quantity)</text>
+<text x="598" y="152" class="at2">+ totalAmount(): Money</text>
+<text x="598" y="166" class="at2">+ clear(): void</text>
+</g>
+<g data-id="cd_citem">
+<rect x="900" y="22" width="220" height="126" rx="5" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<rect x="900" y="22" width="220" height="36" rx="5" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<text x="1010.0" y="35" class="stt">«Entity»</text>
+<text x="1010.0" y="51" class="cn">CartItem</text>
+<line x1="900" y1="58" x2="1120" y2="58" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="908" y="72" class="at2">- product: Product</text>
+<text x="908" y="86" class="at2">- quantity: Quantity</text>
+<line x1="900" y1="96" x2="1120" y2="96" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="908" y="110" class="at2">+ increaseBy(Quantity): void</text>
+<text x="908" y="124" class="at2">+ changeTo(Quantity): void</text>
+<text x="908" y="138" class="at2">+ subtotal(): Money</text>
+</g>
+<g data-id="cd_order">
+<rect x="20" y="232" width="250" height="196" rx="5" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<rect x="20" y="232" width="250" height="36" rx="5" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<text x="145.0" y="245" class="stt">«Entity»</text>
+<text x="145.0" y="261" class="cn">Order</text>
+<line x1="20" y1="268" x2="270" y2="268" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="28" y="282" class="at2">- id: String</text>
+<text x="28" y="296" class="at2">- customerId: String</text>
+<text x="28" y="310" class="at2">- items: List&lt;OrderItem&gt;</text>
+<text x="28" y="324" class="at2">- totalAmount: Money</text>
+<text x="28" y="338" class="at2">- status: OrderStatus</text>
+<text x="28" y="352" class="at2">- shippingAddress: Address</text>
+<line x1="20" y1="362" x2="270" y2="362" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="28" y="376" class="at2">+ createFrom(Cart): Order</text>
+<text x="28" y="390" class="at2">+ assignShippingAddress(Address)</text>
+<text x="28" y="404" class="at2">+ markPaid(): void</text>
+<text x="28" y="418" class="at2">+ markPaymentFailed(): void</text>
+</g>
+<g data-id="cd_oitem">
+<rect x="325" y="252" width="225" height="126" rx="5" fill="#ffffff" stroke="#b7791f" stroke-width="1.5"></rect>
+<rect x="325" y="252" width="225" height="36" rx="5" fill="#fefcbf" stroke="#b7791f" stroke-width="1.5"></rect>
+<text x="437.5" y="265" class="stt">«ValueObject»</text>
+<text x="437.5" y="281" class="cn">OrderItem</text>
+<line x1="325" y1="288" x2="550" y2="288" stroke="#b7791f" stroke-width="1"></line>
+<text x="333" y="302" class="at2">- productId: String</text>
+<text x="333" y="316" class="at2">- productName: String</text>
+<text x="333" y="330" class="at2">- unitPrice: Money</text>
+<text x="333" y="344" class="at2">- quantity: Quantity</text>
+<line x1="325" y1="354" x2="550" y2="354" stroke="#b7791f" stroke-width="1"></line>
+<text x="333" y="368" class="at2">+ subtotal(): Money</text>
+</g>
+<g data-id="cd_prod">
+<rect x="600" y="222" width="245" height="224" rx="5" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<rect x="600" y="222" width="245" height="36" rx="5" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<text x="722.5" y="235" class="stt">«Entity»</text>
+<text x="722.5" y="251" class="cn">Product</text>
+<line x1="600" y1="258" x2="845" y2="258" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="608" y="272" class="at2">- id: String</text>
+<text x="608" y="286" class="at2">- name: String</text>
+<text x="608" y="300" class="at2">- brand: String</text>
+<text x="608" y="314" class="at2">- price: Money</text>
+<text x="608" y="328" class="at2">- stock: int</text>
+<text x="608" y="342" class="at2">- categoryId: String</text>
+<text x="608" y="356" class="at2">- active: boolean</text>
+<line x1="600" y1="366" x2="845" y2="366" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="608" y="380" class="at2">+ updateDetails(...): void</text>
+<text x="608" y="394" class="at2">+ changeStock(int): void</text>
+<text x="608" y="408" class="at2">+ deactivate(): void</text>
+<text x="608" y="422" class="at2">+ canSupply(int): boolean</text>
+<text x="608" y="436" class="at2">+ getAverageRating(): double</text>
+</g>
+<g data-id="cd_cat">
+<rect x="900" y="252" width="220" height="112" rx="5" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<rect x="900" y="252" width="220" height="36" rx="5" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<text x="1010.0" y="265" class="stt">«Entity»</text>
+<text x="1010.0" y="281" class="cn">Category</text>
+<line x1="900" y1="288" x2="1120" y2="288" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="908" y="302" class="at2">- id: String</text>
+<text x="908" y="316" class="at2">- name: String</text>
+<text x="908" y="330" class="at2">- active: boolean</text>
+<line x1="900" y1="340" x2="1120" y2="340" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="908" y="354" class="at2">+ deactivate(): void</text>
+</g>
+<g data-id="cd_pay">
+<rect x="20" y="494" width="250" height="168" rx="5" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<rect x="20" y="494" width="250" height="36" rx="5" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<text x="145.0" y="507" class="stt">«Entity»</text>
+<text x="145.0" y="523" class="cn">Payment</text>
+<line x1="20" y1="530" x2="270" y2="530" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="28" y="544" class="at2">- id: String</text>
+<text x="28" y="558" class="at2">- orderId: String</text>
+<text x="28" y="572" class="at2">- amount: Money</text>
+<text x="28" y="586" class="at2">- status: PaymentStatus</text>
+<text x="28" y="600" class="at2">- transactionId: String</text>
+<line x1="20" y1="610" x2="270" y2="610" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="28" y="624" class="at2">+ markSuccessful(String): void</text>
+<text x="28" y="638" class="at2">+ markFailed(String): void</text>
+<text x="28" y="652" class="at2">+ isSuccessful(): boolean</text>
+</g>
+<g data-id="cd_stk">
+<rect x="315" y="494" width="235" height="140" rx="5" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<rect x="315" y="494" width="235" height="36" rx="5" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<text x="432.5" y="507" class="stt">«Entity»</text>
+<text x="432.5" y="523" class="cn">StockChange</text>
+<line x1="315" y1="530" x2="550" y2="530" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="323" y="544" class="at2">- id: String</text>
+<text x="323" y="558" class="at2">- productId: String</text>
+<text x="323" y="572" class="at2">- delta: int</text>
+<text x="323" y="586" class="at2">- resultingStock: int</text>
+<text x="323" y="600" class="at2">- performedBy: String</text>
+<line x1="315" y1="610" x2="550" y2="610" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="323" y="624" class="at2">+ getResultingStock(): int</text>
+</g>
+<g data-id="cd_rev">
+<rect x="595" y="494" width="235" height="126" rx="5" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<rect x="595" y="494" width="235" height="36" rx="5" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<text x="712.5" y="507" class="stt">«Entity»</text>
+<text x="712.5" y="523" class="cn">Review</text>
+<line x1="595" y1="530" x2="830" y2="530" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="603" y="544" class="at2">- id: String</text>
+<text x="603" y="558" class="at2">- productId: String</text>
+<text x="603" y="572" class="at2">- authorId: String</text>
+<text x="603" y="586" class="at2">- text: ReviewText</text>
+<line x1="595" y1="596" x2="830" y2="596" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="603" y="610" class="at2">+ getPublicAuthorName(): String</text>
+</g>
+<g data-id="cd_rat">
+<rect x="880" y="494" width="240" height="126" rx="5" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<rect x="880" y="494" width="240" height="36" rx="5" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<text x="1000.0" y="507" class="stt">«Entity»</text>
+<text x="1000.0" y="523" class="cn">Rating</text>
+<line x1="880" y1="530" x2="1120" y2="530" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="888" y="544" class="at2">- id: String</text>
+<text x="888" y="558" class="at2">- productId: String</text>
+<text x="888" y="572" class="at2">- userId: String</text>
+<text x="888" y="586" class="at2">- score: RatingScore</text>
+<line x1="880" y1="596" x2="1120" y2="596" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="888" y="610" class="at2">+ changeScore(RatingScore): void</text>
+</g>
+<line x1="295" y1="100" x2="240" y2="100" stroke="#2d3748" stroke-width="1.5" marker-start="url(#comp)"></line>
+<text x="267" y="88" class="verb">addresses</text>
+<text x="283" y="116" class="mult">1</text>
+<text x="254" y="116" class="mult">0..*</text>
+<line x1="535" y1="95" x2="590" y2="95" stroke="#2d3748" stroke-width="1.5"></line>
+<text x="562" y="85" class="verb">owns</text>
+<text x="545" y="111" class="mult">1</text>
+<text x="576" y="111" class="mult">0..1</text>
+<line x1="845" y1="95" x2="900" y2="95" stroke="#2d3748" stroke-width="1.5" marker-start="url(#comp)"></line>
+<text x="872" y="85" class="verb">items</text>
+<text x="857" y="111" class="mult">1</text>
+<text x="886" y="111" class="mult">0..*</text>
+<line x1="990" y1="148" x2="845" y2="250" stroke="#2d3748" stroke-width="1.5" marker-end="url(#arr)"></line>
+<text x="935" y="196" class="verb">product</text>
+<text x="956" y="158" class="mult">0..*</text>
+<text x="865" y="224" class="mult">1</text>
+<line x1="130" y1="232" x2="130" y2="174" stroke="#2d3748" stroke-width="1.5" marker-end="url(#arr)"></line>
+<text x="166" y="204" class="verb">shipping</text>
+<text x="114" y="222" class="mult">0..*</text>
+<text x="112" y="188" class="mult">0..1</text>
+<line x1="270" y1="325" x2="325" y2="325" stroke="#2d3748" stroke-width="1.5" marker-start="url(#comp)"></line>
+<text x="298" y="315" class="verb">lines</text>
+<text x="282" y="341" class="mult">1</text>
+<text x="312" y="341" class="mult">1..*</text>
+<line x1="145" y1="428" x2="145" y2="494" stroke="#2d3748" stroke-width="1.5" marker-start="url(#comp)"></line>
+<text x="186" y="470" class="verb">payments</text>
+<text x="132" y="456" class="mult">1</text>
+<text x="128" y="486" class="mult">0..*</text>
+<line x1="900" y1="315" x2="845" y2="315" stroke="#2d3748" stroke-width="1.5"></line>
+<text x="872" y="305" class="verb">category</text>
+<text x="888" y="331" class="mult">1</text>
+<text x="858" y="331" class="mult">0..*</text>
+<line x1="600" y1="425" x2="500" y2="494" stroke="#2d3748" stroke-width="1.5"></line>
+<text x="528" y="452" class="verb">history</text>
+<text x="576" y="418" class="mult">1</text>
+<text x="535" y="488" class="mult">0..*</text>
+<line x1="715" y1="446" x2="715" y2="494" stroke="#2d3748" stroke-width="1.5"></line>
+<text x="748" y="474" class="verb">reviews</text>
+<text x="702" y="462" class="mult">1</text>
+<text x="698" y="486" class="mult">0..*</text>
+<line x1="825" y1="446" x2="935" y2="494" stroke="#2d3748" stroke-width="1.5"></line>
+<text x="898" y="464" class="verb">ratings</text>
+<text x="852" y="444" class="mult">1</text>
+<text x="942" y="476" class="mult">0..*</text>
+</svg>
+
+<div class="diag-cap"><b>توضیح:</b> موجودیت‌ها (<span class="iso">Entities</span>) و اشیاء مقداری کلیدی لایه <span class="iso">model</span> به همراه فیلدها، متدها، روابط ترکیب (<span class="iso">Composition</span>)، انجمن (<span class="iso">Association</span>) و تعدّدها. این لایه هیچ وابستگی به <span class="iso">service</span>، <span class="iso">repository</span> یا <span class="iso">cli</span> ندارد.</div>
+<div class="pn">۳</div>
+</section><section class="page">
+<div class="ph"><span>مستند طراحی معماری و SOLID — فروشگاه اینترنتی</span><span>نمودار کلاس (Class Diagram) — بخش دوم: معماری SOLID</span></div>
+<h2>۳. نمودار کلاس — بخش دوم: لایه‌های <span class="iso">Service</span>، <span class="iso">Repository</span>، <span class="iso">Strategy</span> و <span class="iso">CLI</span></h2>
+<svg class="uml" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1145 622" width="1145" height="622" data-edn="1">
+<defs>
+  <pattern id="dt" width="22" height="22" patternUnits="userSpaceOnUse">
+    <rect width="22" height="22" fill="#fbfcfe"></rect>
+    <circle cx="2" cy="2" r="1" fill="#dde3ec"></circle>
+  </pattern>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M1 1L9 5L1 9" fill="none" stroke="#2d3748" stroke-width="1.5"></path>
+  </marker>
+  <marker id="arr-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M1 1L9 5L1 9z" fill="#2d3748"></path>
+  </marker>
+  <marker id="inh" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="11" markerHeight="10" orient="auto-start-reverse">
+    <path d="M1 1L11 5L1 9z" fill="#ffffff" stroke="#2d3748" stroke-width="1.5"></path>
+  </marker>
+  <marker id="comp" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="14" markerHeight="9" orient="auto-start-reverse">
+    <path d="M1 5L8 1L15 5L8 9z" fill="#2d3748" stroke="#2d3748" stroke-width="1.2"></path>
+  </marker>
+  <marker id="agg" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="14" markerHeight="9" orient="auto-start-reverse">
+    <path d="M1 5L8 1L15 5L8 9z" fill="#ffffff" stroke="#2d3748" stroke-width="1.4"></path>
+  </marker>
+</defs>
+<rect width="1145" height="622" rx="10" fill="url(#dt)" stroke="#cbd5e0"></rect>
+<g data-id="cd2_cr">
+<rect x="20" y="18" width="200" height="74" rx="5" fill="#ffffff" stroke="#2c7a7b" stroke-width="1.5"></rect>
+<rect x="20" y="18" width="200" height="36" rx="5" fill="#e6fffa" stroke="#2c7a7b" stroke-width="1.5"></rect>
+<text x="120.0" y="31" class="stt">«interface»</text>
+<text x="120.0" y="47" class="cn">ConsoleReader</text>
+<line x1="20" y1="54" x2="220" y2="54" stroke="#2c7a7b" stroke-width="1"></line>
+<text x="28" y="68" class="at2">+ readLine(prompt): String</text>
+<text x="28" y="82" class="at2">+ readInt(prompt): int</text>
+</g>
+<g data-id="cd2_cw">
+<rect x="232" y="18" width="195" height="74" rx="5" fill="#ffffff" stroke="#2c7a7b" stroke-width="1.5"></rect>
+<rect x="232" y="18" width="195" height="36" rx="5" fill="#e6fffa" stroke="#2c7a7b" stroke-width="1.5"></rect>
+<text x="329.5" y="31" class="stt">«interface»</text>
+<text x="329.5" y="47" class="cn">ConsoleWriter</text>
+<line x1="232" y1="54" x2="427" y2="54" stroke="#2c7a7b" stroke-width="1"></line>
+<text x="240" y="68" class="at2">+ println(text): void</text>
+<text x="240" y="82" class="at2">+ println(): void</text>
+</g>
+<g data-id="cd2_cio">
+<rect x="125" y="126" width="200" height="102" rx="5" fill="#ffffff" stroke="#4a5568" stroke-width="1.5"></rect>
+<rect x="125" y="126" width="200" height="26" rx="5" fill="#edf2f7" stroke="#4a5568" stroke-width="1.5"></rect>
+<text x="225.0" y="144" class="cn">ConsoleIo</text>
+<line x1="125" y1="152" x2="325" y2="152" stroke="#4a5568" stroke-width="1"></line>
+<text x="133" y="166" class="at2">- scanner: Scanner</text>
+<text x="133" y="180" class="at2">- out: PrintStream</text>
+<line x1="125" y1="190" x2="325" y2="190" stroke="#4a5568" stroke-width="1"></line>
+<text x="133" y="204" class="at2">+ readLine(...): String</text>
+<text x="133" y="218" class="at2">+ println(...): void</text>
+</g>
+<g data-id="cd2_menu">
+<rect x="450" y="18" width="230" height="126" rx="5" fill="#ffffff" stroke="#4a5568" stroke-width="1.5"></rect>
+<rect x="450" y="18" width="230" height="36" rx="5" fill="#edf2f7" stroke="#4a5568" stroke-width="1.5"></rect>
+<text x="565.0" y="31" class="stt">«abstract»</text>
+<text x="565.0" y="47" class="cn">Menu</text>
+<line x1="450" y1="54" x2="680" y2="54" stroke="#4a5568" stroke-width="1"></line>
+<text x="458" y="68" class="at2"># reader: ConsoleReader</text>
+<text x="458" y="82" class="at2"># writer: ConsoleWriter</text>
+<line x1="450" y1="92" x2="680" y2="92" stroke="#4a5568" stroke-width="1"></line>
+<text x="458" y="106" class="at2">+ run(): void</text>
+<text x="458" y="120" class="at2"># title(): String</text>
+<text x="458" y="134" class="at2"># items(): List&lt;MenuItem&gt;</text>
+</g>
+<g data-id="cd2_menus">
+<rect x="450" y="162" width="230" height="126" rx="5" fill="#ffffff" stroke="#4a5568" stroke-width="1.5"></rect>
+<rect x="450" y="162" width="230" height="36" rx="5" fill="#edf2f7" stroke="#4a5568" stroke-width="1.5"></rect>
+<text x="565.0" y="175" class="stt">«cli package»</text>
+<text x="565.0" y="191" class="cn">CLI Menus &amp; Views</text>
+<line x1="450" y1="198" x2="680" y2="198" stroke="#4a5568" stroke-width="1"></line>
+<text x="458" y="212" class="at2">CliApplication, CatalogMenu</text>
+<text x="458" y="226" class="at2">CartMenu, OrderMenu</text>
+<text x="458" y="240" class="at2">ProfileMenu, AdminMenu</text>
+<line x1="450" y1="250" x2="680" y2="250" stroke="#4a5568" stroke-width="1"></line>
+<text x="458" y="264" class="at2">CatalogView, OrderView</text>
+<text x="458" y="278" class="at2">AccountView, AuthActions</text>
+</g>
+<g data-id="cd2_shop">
+<rect x="720" y="18" width="220" height="126" rx="5" fill="#ffffff" stroke="#6b46c1" stroke-width="1.5"></rect>
+<rect x="720" y="18" width="220" height="36" rx="5" fill="#faf5ff" stroke="#6b46c1" stroke-width="1.5"></rect>
+<text x="830.0" y="31" class="stt">«Composition Root»</text>
+<text x="830.0" y="47" class="cn">ShopContext</text>
+<line x1="720" y1="54" x2="940" y2="54" stroke="#6b46c1" stroke-width="1"></line>
+<text x="728" y="68" class="at2">- session: SessionManager</text>
+<text x="728" y="82" class="at2">- gateway: PaymentGateway</text>
+<text x="728" y="96" class="at2">- services &amp; repos</text>
+<line x1="720" y1="106" x2="940" y2="106" stroke="#6b46c1" stroke-width="1"></line>
+<text x="728" y="120" class="at2">+ ShopContext(Gateway, Enc)</text>
+<text x="728" y="134" class="at2">+ getProductCatalogReader()</text>
+</g>
+<g data-id="cd2_main">
+<rect x="975" y="36" width="150" height="50" rx="5" fill="#ffffff" stroke="#6b46c1" stroke-width="1.5"></rect>
+<rect x="975" y="36" width="150" height="26" rx="5" fill="#faf5ff" stroke="#6b46c1" stroke-width="1.5"></rect>
+<text x="1050.0" y="54" class="cn">Main</text>
+<line x1="975" y1="62" x2="1125" y2="62" stroke="#6b46c1" stroke-width="1"></line>
+<text x="983" y="76" class="at2">+ main(String[]): void</text>
+</g>
+<g data-id="cd2_pcat">
+<rect x="20" y="296" width="200" height="102" rx="5" fill="#ffffff" stroke="#2c7a7b" stroke-width="1.5"></rect>
+<rect x="20" y="296" width="200" height="36" rx="5" fill="#e6fffa" stroke="#2c7a7b" stroke-width="1.5"></rect>
+<text x="120.0" y="309" class="stt">«interface / ISP»</text>
+<text x="120.0" y="325" class="cn">ProductCatalogReader</text>
+<line x1="20" y1="332" x2="220" y2="332" stroke="#2c7a7b" stroke-width="1"></line>
+<text x="28" y="346" class="at2">+ listActiveProducts()</text>
+<text x="28" y="360" class="at2">+ search(query)</text>
+<text x="28" y="374" class="at2">+ filter(ProductFilter)</text>
+<text x="28" y="388" class="at2">+ sort(list, SortOption)</text>
+</g>
+<g data-id="cd2_padm">
+<rect x="232" y="296" width="205" height="102" rx="5" fill="#ffffff" stroke="#2c7a7b" stroke-width="1.5"></rect>
+<rect x="232" y="296" width="205" height="36" rx="5" fill="#e6fffa" stroke="#2c7a7b" stroke-width="1.5"></rect>
+<text x="334.5" y="309" class="stt">«interface / ISP»</text>
+<text x="334.5" y="325" class="cn">ProductAdminOperations</text>
+<line x1="232" y1="332" x2="437" y2="332" stroke="#2c7a7b" stroke-width="1"></line>
+<text x="240" y="346" class="at2">+ createProduct(...)</text>
+<text x="240" y="360" class="at2">+ editProduct(...)</text>
+<text x="240" y="374" class="at2">+ deactivateProduct(id)</text>
+<text x="240" y="388" class="at2">+ listAllProducts()</text>
+</g>
+<g data-id="cd2_strat">
+<rect x="450" y="296" width="230" height="112" rx="5" fill="#ffffff" stroke="#b7791f" stroke-width="1.5"></rect>
+<rect x="450" y="296" width="230" height="36" rx="5" fill="#fefcbf" stroke="#b7791f" stroke-width="1.5"></rect>
+<text x="565.0" y="309" class="stt">«interface / OCP»</text>
+<text x="565.0" y="325" class="cn">ProductSortStrategy &amp; Spec</text>
+<line x1="450" y1="332" x2="680" y2="332" stroke="#b7791f" stroke-width="1"></line>
+<text x="458" y="346" class="at2">SortStrategyRegistry</text>
+<text x="458" y="360" class="at2">ProductFilterSpecFactory</text>
+<line x1="450" y1="370" x2="680" y2="370" stroke="#b7791f" stroke-width="1"></line>
+<text x="458" y="384" class="at2">+ comparator(): Comparator</text>
+<text x="458" y="398" class="at2">+ isSatisfiedBy(Product)</text>
+</g>
+<g data-id="cd2_sess">
+<rect x="695" y="296" width="210" height="126" rx="5" fill="#ffffff" stroke="#2c7a7b" stroke-width="1.5"></rect>
+<rect x="695" y="296" width="210" height="36" rx="5" fill="#e6fffa" stroke="#2c7a7b" stroke-width="1.5"></rect>
+<text x="800.0" y="309" class="stt">«interface / ISP»</text>
+<text x="800.0" y="325" class="cn">SessionReader / Manager</text>
+<line x1="695" y1="332" x2="905" y2="332" stroke="#2c7a7b" stroke-width="1"></line>
+<text x="703" y="346" class="at2">SessionContext implements</text>
+<text x="703" y="360" class="at2">SessionManager -&gt; Reader</text>
+<line x1="695" y1="370" x2="905" y2="370" stroke="#2c7a7b" stroke-width="1"></line>
+<text x="703" y="384" class="at2">+ requireCustomer(): User</text>
+<text x="703" y="398" class="at2">+ requireAdmin(): User</text>
+<text x="703" y="412" class="at2">+ start(User) / end()</text>
+</g>
+<g data-id="cd2_gw">
+<rect x="920" y="296" width="205" height="112" rx="5" fill="#ffffff" stroke="#2c7a7b" stroke-width="1.5"></rect>
+<rect x="920" y="296" width="205" height="36" rx="5" fill="#e6fffa" stroke="#2c7a7b" stroke-width="1.5"></rect>
+<text x="1022.5" y="309" class="stt">«interface / DIP»</text>
+<text x="1022.5" y="325" class="cn">PaymentGateway</text>
+<line x1="920" y1="332" x2="1125" y2="332" stroke="#2c7a7b" stroke-width="1"></line>
+<text x="928" y="346" class="at2">Companion ISP interface:</text>
+<text x="928" y="360" class="at2">GatewaySimulationControl</text>
+<line x1="920" y1="370" x2="1125" y2="370" stroke="#2c7a7b" stroke-width="1"></line>
+<text x="928" y="384" class="at2">+ process(PaymentRequest)</text>
+<text x="928" y="398" class="at2">  : PaymentResult</text>
+</g>
+<g data-id="cd2_psvc">
+<rect x="20" y="468" width="255" height="126" rx="5" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<rect x="20" y="468" width="255" height="36" rx="5" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<text x="147.5" y="481" class="stt">«Service»</text>
+<text x="147.5" y="497" class="cn">ProductService</text>
+<line x1="20" y1="504" x2="275" y2="504" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="28" y="518" class="at2">- productRepo: ProductRepository</text>
+<text x="28" y="532" class="at2">- categoryReader: CategoryReader</text>
+<text x="28" y="546" class="at2">- sortRegistry, specFactory</text>
+<line x1="20" y1="556" x2="275" y2="556" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="28" y="570" class="at2">implements ProductCatalogReader</text>
+<text x="28" y="584" class="at2">implements ProductAdminOperations</text>
+</g>
+<g data-id="cd2_paysvc">
+<rect x="295" y="468" width="285" height="140" rx="5" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<rect x="295" y="468" width="285" height="36" rx="5" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<text x="437.5" y="481" class="stt">«Service / SRP»</text>
+<text x="437.5" y="497" class="cn">PaymentService &amp; Fulfillment</text>
+<line x1="295" y1="504" x2="580" y2="504" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="303" y="518" class="at2">- fulfillment: OrderFulfillmentHandler</text>
+<text x="303" y="532" class="at2">- txRepo: TransactionRepository</text>
+<text x="303" y="546" class="at2">- gateway: PaymentGateway</text>
+<line x1="295" y1="556" x2="580" y2="556" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="303" y="570" class="at2">+ payOrder(orderId): Payment</text>
+<text x="303" y="584" class="at2">+ confirmPayment(...): void</text>
+<text x="303" y="598" class="at2">+ fulfill(order): void</text>
+</g>
+<g data-id="cd2_usvc">
+<rect x="600" y="468" width="245" height="126" rx="5" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<rect x="600" y="468" width="245" height="36" rx="5" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<text x="722.5" y="481" class="stt">«Service / SRP»</text>
+<text x="722.5" y="497" class="cn">User / Address / Auth</text>
+<line x1="600" y1="504" x2="845" y2="504" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="608" y="518" class="at2">- userRepo: UserRepository</text>
+<text x="608" y="532" class="at2">- encoder: PasswordEncoder</text>
+<text x="608" y="546" class="at2">  (Sha256PasswordEncoder)</text>
+<line x1="600" y1="556" x2="845" y2="556" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="608" y="570" class="at2">UserService, AddressService</text>
+<text x="608" y="584" class="at2">AuthService, ReviewService</text>
+</g>
+<g data-id="cd2_repo">
+<rect x="875" y="468" width="250" height="126" rx="5" fill="#ffffff" stroke="#c53030" stroke-width="1.5"></rect>
+<rect x="875" y="468" width="250" height="36" rx="5" fill="#fff5f5" stroke="#c53030" stroke-width="1.5"></rect>
+<text x="1000.0" y="481" class="stt">«repository / DIP»</text>
+<text x="1000.0" y="497" class="cn">Repository Interfaces</text>
+<line x1="875" y1="504" x2="1125" y2="504" stroke="#c53030" stroke-width="1"></line>
+<text x="883" y="518" class="at2">User, Product, Order, Cart</text>
+<text x="883" y="532" class="at2">Category, Review, Rating</text>
+<text x="883" y="546" class="at2">StockChange, Transaction</text>
+<line x1="875" y1="556" x2="1125" y2="556" stroke="#c53030" stroke-width="1"></line>
+<text x="883" y="570" class="at2">InMemory*Repository (×9)</text>
+<text x="883" y="584" class="at2">«repository.memory»</text>
+</g>
+<line x1="185" y1="126" x2="125" y2="92" stroke="#2d3748" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#inh)"></line>
+<line x1="265" y1="126" x2="325" y2="92" stroke="#2d3748" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#inh)"></line>
+<line x1="565" y1="162" x2="565" y2="144" stroke="#2d3748" stroke-width="1.5" marker-end="url(#inh)"></line>
+<line x1="975" y1="70" x2="940" y2="70" stroke="#2d3748" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arr)"></line>
+<text x="957" y="60" class="verb">wires</text>
+<line x1="720" y1="86" x2="680" y2="86" stroke="#2d3748" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arr)"></line>
+<text x="700" y="76" class="verb">injects</text>
+<line x1="565" y1="288" x2="565" y2="296" stroke="#2d3748" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arr)"></line>
+<line x1="815" y1="144" x2="815" y2="296" stroke="#2d3748" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arr)"></line>
+<text x="845" y="215" class="verb">creates</text>
+<line x1="115" y1="468" x2="115" y2="398" stroke="#2d3748" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#inh)"></line>
+<line x1="210" y1="468" x2="315" y2="398" stroke="#2d3748" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#inh)"></line>
+<path d="M 275 490 H 284 V 440 H 565 V 408" fill="none" stroke="#2d3748" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arr)"></path>
+<text x="420" y="434" class="verb">uses</text>
+<path d="M 580 490 H 590 V 450 H 1022 V 408" fill="none" stroke="#2d3748" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arr)"></path>
+<text x="950" y="444" class="verb">DIP</text>
+<line x1="845" y1="535" x2="875" y2="535" stroke="#2d3748" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arr)"></line>
+<text x="860" y="525" class="verb">uses</text>
+</svg>
+
+<div class="diag-cap"><b>توضیح:</b> منطبق با نسخه نهایی کد پس از بازطراحی: تمامی سرویس‌ها و منوهای <span class="iso">CLI</span> از طریق تزریق سازنده (<span class="iso">Constructor Injection</span>) به رابط‌های تفکیک‌شده وابسته‌اند و <span class="iso">ShopContext</span> نقش <span class="iso">Composition Root</span> را بر عهده دارد.</div>
+<div class="pn">۴</div>
+</section><section class="page">
+<div class="ph"><span>مستند طراحی معماری و SOLID — فروشگاه اینترنتی</span><span>نمودار شیء (Object Diagram)</span></div>
+<h2>۴. نمودار شیء (<span class="iso">Object Diagram</span>) — وضعیت زمان اجرا پس از پرداخت موفق</h2>
+<svg class="uml" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1135 582" width="1135" height="582" data-edn="1">
+<defs>
+  <pattern id="dt" width="22" height="22" patternUnits="userSpaceOnUse">
+    <rect width="22" height="22" fill="#fbfcfe"></rect>
+    <circle cx="2" cy="2" r="1" fill="#dde3ec"></circle>
+  </pattern>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M1 1L9 5L1 9" fill="none" stroke="#2d3748" stroke-width="1.5"></path>
+  </marker>
+  <marker id="arr-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M1 1L9 5L1 9z" fill="#2d3748"></path>
+  </marker>
+  <marker id="inh" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="11" markerHeight="10" orient="auto-start-reverse">
+    <path d="M1 1L11 5L1 9z" fill="#ffffff" stroke="#2d3748" stroke-width="1.5"></path>
+  </marker>
+  <marker id="comp" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="14" markerHeight="9" orient="auto-start-reverse">
+    <path d="M1 5L8 1L15 5L8 9z" fill="#2d3748" stroke="#2d3748" stroke-width="1.2"></path>
+  </marker>
+  <marker id="agg" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="14" markerHeight="9" orient="auto-start-reverse">
+    <path d="M1 5L8 1L15 5L8 9z" fill="#ffffff" stroke="#2d3748" stroke-width="1.4"></path>
+  </marker>
+</defs>
+<rect width="1135" height="582" rx="10" fill="url(#dt)" stroke="#cbd5e0"></rect>
+<g data-id="ob_sess">
+<rect x="20" y="24" width="205" height="55" rx="5" fill="#ffffff" stroke="#6b46c1" stroke-width="1.5"></rect>
+<rect x="20" y="24" width="205" height="28" rx="5" fill="#faf5ff" stroke="#6b46c1" stroke-width="1.5"></rect>
+<text x="122.5" y="43" class="cn" text-decoration="underline">session : SessionContext</text>
+<line x1="20" y1="52" x2="225" y2="52" stroke="#6b46c1" stroke-width="1"></line>
+<text x="28" y="67" class="at2">currentUser = usr2</text>
+</g>
+<g data-id="ob_usr">
+<rect x="305" y="24" width="255" height="115" rx="5" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<rect x="305" y="24" width="255" height="28" rx="5" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<text x="432.5" y="43" class="cn" text-decoration="underline">usr2 : User</text>
+<line x1="305" y1="52" x2="560" y2="52" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="313" y="67" class="at2">id = "USR-2"</text>
+<text x="313" y="82" class="at2">identifier = "customer@shop.com"</text>
+<text x="313" y="97" class="at2">role = CUSTOMER</text>
+<text x="313" y="112" class="at2">fullName = "Mani Mazaheri"</text>
+<text x="313" y="127" class="at2">active = true</text>
+</g>
+<g data-id="ob_adr">
+<rect x="625" y="24" width="235" height="115" rx="5" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<rect x="625" y="24" width="235" height="28" rx="5" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<text x="742.5" y="43" class="cn" text-decoration="underline">adr1 : Address</text>
+<line x1="625" y1="52" x2="860" y2="52" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="633" y="67" class="at2">id = "ADR-1"</text>
+<text x="633" y="82" class="at2">city = "Tehran"</text>
+<text x="633" y="97" class="at2">title = "Home"</text>
+<text x="633" y="112" class="at2">postalCode = "1415564511"</text>
+<text x="633" y="127" class="at2">defaultAddress = true</text>
+</g>
+<g data-id="ob_crt">
+<rect x="905" y="24" width="210" height="85" rx="5" fill="#ffffff" stroke="#4a5568" stroke-width="1.5"></rect>
+<rect x="905" y="24" width="210" height="28" rx="5" fill="#edf2f7" stroke="#4a5568" stroke-width="1.5"></rect>
+<text x="1010.0" y="43" class="cn" text-decoration="underline">crt1 : Cart</text>
+<line x1="905" y1="52" x2="1115" y2="52" stroke="#4a5568" stroke-width="1"></line>
+<text x="913" y="67" class="at2">id = "CRT-1"</text>
+<text x="913" y="82" class="at2">ownerId = "USR-2"</text>
+<text x="913" y="97" class="at2">items = [] (cleared)</text>
+</g>
+<g data-id="ob_ord">
+<rect x="20" y="222" width="275" height="115" rx="5" fill="#ffffff" stroke="#2c7a7b" stroke-width="1.5"></rect>
+<rect x="20" y="222" width="275" height="28" rx="5" fill="#e6fffa" stroke="#2c7a7b" stroke-width="1.5"></rect>
+<text x="157.5" y="241" class="cn" text-decoration="underline">ord1 : Order</text>
+<line x1="20" y1="250" x2="295" y2="250" stroke="#2c7a7b" stroke-width="1"></line>
+<text x="28" y="265" class="at2">id = "ORD-1"</text>
+<text x="28" y="280" class="at2">customerId = "USR-2"</text>
+<text x="28" y="295" class="at2">totalAmount = Money(38000000)</text>
+<text x="28" y="310" class="at2">status = OrderStatus.PAID</text>
+<text x="28" y="325" class="at2">shippingAddress = adr1</text>
+</g>
+<g data-id="ob_oit">
+<rect x="350" y="222" width="270" height="100" rx="5" fill="#ffffff" stroke="#b7791f" stroke-width="1.5"></rect>
+<rect x="350" y="222" width="270" height="28" rx="5" fill="#fefcbf" stroke="#b7791f" stroke-width="1.5"></rect>
+<text x="485.0" y="241" class="cn" text-decoration="underline">item1 : OrderItem</text>
+<line x1="350" y1="250" x2="620" y2="250" stroke="#b7791f" stroke-width="1"></line>
+<text x="358" y="265" class="at2">productId = "PRD-1"</text>
+<text x="358" y="280" class="at2">productName = "Asus VivoBook Laptop"</text>
+<text x="358" y="295" class="at2">unitPrice = Money(38000000)</text>
+<text x="358" y="310" class="at2">quantity = Quantity(1)</text>
+</g>
+<g data-id="ob_prd">
+<rect x="675" y="222" width="265" height="130" rx="5" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<rect x="675" y="222" width="265" height="28" rx="5" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<text x="807.5" y="241" class="cn" text-decoration="underline">prd1 : Product</text>
+<line x1="675" y1="250" x2="940" y2="250" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="683" y="265" class="at2">id = "PRD-1"</text>
+<text x="683" y="280" class="at2">name = "Asus VivoBook Laptop"</text>
+<text x="683" y="295" class="at2">price = Money(38000000)</text>
+<text x="683" y="310" class="at2">stock = 4 (was 5)</text>
+<text x="683" y="325" class="at2">purchaseCount = 1</text>
+<text x="683" y="340" class="at2">categoryId = "CAT-1"</text>
+</g>
+<g data-id="ob_cat">
+<rect x="975" y="242" width="140" height="85" rx="5" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<rect x="975" y="242" width="140" height="28" rx="5" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<text x="1045.0" y="261" class="cn" text-decoration="underline">cat1 : Category</text>
+<line x1="975" y1="270" x2="1115" y2="270" stroke="#2b6cb0" stroke-width="1"></line>
+<text x="983" y="285" class="at2">id = "CAT-1"</text>
+<text x="983" y="300" class="at2">name = "Laptops"</text>
+<text x="983" y="315" class="at2">active = true</text>
+</g>
+<g data-id="ob_pay">
+<rect x="20" y="434" width="275" height="115" rx="5" fill="#ffffff" stroke="#2f855a" stroke-width="1.5"></rect>
+<rect x="20" y="434" width="275" height="28" rx="5" fill="#f0fff4" stroke="#2f855a" stroke-width="1.5"></rect>
+<text x="157.5" y="453" class="cn" text-decoration="underline">pay1 : Payment</text>
+<line x1="20" y1="462" x2="295" y2="462" stroke="#2f855a" stroke-width="1"></line>
+<text x="28" y="477" class="at2">id = "PAY-1"</text>
+<text x="28" y="492" class="at2">orderId = "ORD-1"</text>
+<text x="28" y="507" class="at2">amount = Money(38000000)</text>
+<text x="28" y="522" class="at2">status = PaymentStatus.SUCCESSFUL</text>
+<text x="28" y="537" class="at2">transactionId = "TX-1"</text>
+</g>
+<g data-id="ob_tx">
+<rect x="350" y="452" width="285" height="55" rx="5" fill="#ffffff" stroke="#c53030" stroke-width="1.5"></rect>
+<rect x="350" y="452" width="285" height="28" rx="5" fill="#fff5f5" stroke="#c53030" stroke-width="1.5"></rect>
+<text x="492.5" y="471" class="cn" text-decoration="underline">txRepo : InMemoryTransactionRepo</text>
+<line x1="350" y1="480" x2="635" y2="480" stroke="#c53030" stroke-width="1"></line>
+<text x="358" y="495" class="at2">recordedTransactions = {"TX-1"}</text>
+</g>
+<g data-id="ob_stk">
+<rect x="685" y="434" width="295" height="115" rx="5" fill="#ffffff" stroke="#c53030" stroke-width="1.5"></rect>
+<rect x="685" y="434" width="295" height="28" rx="5" fill="#fff5f5" stroke="#c53030" stroke-width="1.5"></rect>
+<text x="832.5" y="453" class="cn" text-decoration="underline">stk1 : StockChange</text>
+<line x1="685" y1="462" x2="980" y2="462" stroke="#c53030" stroke-width="1"></line>
+<text x="693" y="477" class="at2">id = "STK-1"</text>
+<text x="693" y="492" class="at2">productId = "PRD-1"</text>
+<text x="693" y="507" class="at2">delta = -1</text>
+<text x="693" y="522" class="at2">resultingStock = 4</text>
+<text x="693" y="537" class="at2">performedBy = "ORDER:ORD-1"</text>
+</g>
+<line x1="225" y1="58" x2="305" y2="58" stroke="#2d3748" stroke-width="1.5"></line>
+<text x="265" y="46" class="verb">currentUser</text>
+<line x1="560" y1="74" x2="625" y2="74" stroke="#2d3748" stroke-width="1.5"></line>
+<text x="592" y="64" class="verb">addresses</text>
+<line x1="860" y1="74" x2="905" y2="74" stroke="#2d3748" stroke-width="1.5"></line>
+<text x="882" y="64" class="verb">owner</text>
+<line x1="305" y1="125" x2="180" y2="222" stroke="#2d3748" stroke-width="1.5"></line>
+<text x="212" y="170" class="verb">customer</text>
+<line x1="665" y1="142" x2="255" y2="222" stroke="#2d3748" stroke-width="1.5"></line>
+<text x="465" y="174" class="verb">shippingAddress</text>
+<line x1="295" y1="282" x2="350" y2="282" stroke="#2d3748" stroke-width="1.5"></line>
+<text x="322" y="272" class="verb">items</text>
+<line x1="620" y1="282" x2="675" y2="282" stroke="#2d3748" stroke-width="1.5"></line>
+<text x="648" y="272" class="verb">productId</text>
+<line x1="940" y1="282" x2="975" y2="282" stroke="#2d3748" stroke-width="1.5"></line>
+<text x="957" y="272" class="verb">cat</text>
+<line x1="155" y1="339" x2="155" y2="434" stroke="#2d3748" stroke-width="1.5"></line>
+<text x="194" y="390" class="verb">payments</text>
+<line x1="295" y1="486" x2="350" y2="486" stroke="#2d3748" stroke-width="1.5"></line>
+<text x="322" y="476" class="verb">recorded</text>
+<line x1="815" y1="354" x2="815" y2="434" stroke="#2d3748" stroke-width="1.5"></line>
+<text x="862" y="394" class="verb">stockChange</text>
+</svg>
+
+<div class="diag-cap"><b>توضیح:</b> تصویر لحظه‌ای از اشیاء در حافظه <span class="iso">JVM</span> پس از خرید موفق ۱ دستگاه <span class="iso">Asus VivoBook</span> توسط مشتری <span class="iso">usr2</span>: سفارش <span class="iso">ord1</span> در وضعیت <span class="iso">PAID</span> و پرداخت <span class="iso">pay1</span> در وضعیت <span class="iso">SUCCESSFUL</span> قرار گرفته، شناسه <span class="iso">TX-1</span> ثبت شده، موجودی <span class="iso">prd1</span> از ۵ به ۴ کاهش یافته و سبد <span class="iso">crt1</span> خالی شده است.</div>
+<div class="pn">۵</div>
+</section><section class="page">
+<div class="ph"><span>مستند طراحی معماری و SOLID — فروشگاه اینترنتی</span><span>نمودار فعالیت (Activity Diagram)</span></div>
+<h2>۵. نمودار فعالیت (<span class="iso">Activity Diagram</span>) — فرآیند ثبت سفارش و پرداخت</h2>
+<svg class="uml" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 625" width="1120" height="625" data-edn="1">
+<defs>
+  <pattern id="dt" width="22" height="22" patternUnits="userSpaceOnUse">
+    <rect width="22" height="22" fill="#fbfcfe"></rect>
+    <circle cx="2" cy="2" r="1" fill="#dde3ec"></circle>
+  </pattern>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M1 1L9 5L1 9" fill="none" stroke="#2d3748" stroke-width="1.5"></path>
+  </marker>
+  <marker id="arr-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M1 1L9 5L1 9z" fill="#2d3748"></path>
+  </marker>
+  <marker id="inh" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="11" markerHeight="10" orient="auto-start-reverse">
+    <path d="M1 1L11 5L1 9z" fill="#ffffff" stroke="#2d3748" stroke-width="1.5"></path>
+  </marker>
+  <marker id="comp" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="14" markerHeight="9" orient="auto-start-reverse">
+    <path d="M1 5L8 1L15 5L8 9z" fill="#2d3748" stroke="#2d3748" stroke-width="1.2"></path>
+  </marker>
+  <marker id="agg" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="14" markerHeight="9" orient="auto-start-reverse">
+    <path d="M1 5L8 1L15 5L8 9z" fill="#ffffff" stroke="#2d3748" stroke-width="1.4"></path>
+  </marker>
+</defs>
+<rect width="1120" height="625" rx="10" fill="url(#dt)" stroke="#cbd5e0"></rect>
+<rect x="20" y="18" width="250" height="34" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.4"></rect>
+<text x="145.0" y="40" class="cn">Customer (OrderMenu)</text>
+<rect x="20" y="52" width="250" height="560" fill="none" stroke="#cbd5e0" stroke-width="1.2"></rect>
+<rect x="270" y="18" width="310" height="34" fill="#e6fffa" stroke="#2c7a7b" stroke-width="1.4"></rect>
+<text x="425.0" y="40" class="cn">OrderService &amp; PaymentService</text>
+<rect x="270" y="52" width="310" height="560" fill="none" stroke="#cbd5e0" stroke-width="1.2"></rect>
+<rect x="580" y="18" width="230" height="34" fill="#fefcbf" stroke="#b7791f" stroke-width="1.4"></rect>
+<text x="695.0" y="40" class="cn">PaymentGateway</text>
+<rect x="580" y="52" width="230" height="560" fill="none" stroke="#cbd5e0" stroke-width="1.2"></rect>
+<rect x="810" y="18" width="290" height="34" fill="#f0fff4" stroke="#2f855a" stroke-width="1.4"></rect>
+<text x="955.0" y="40" class="cn">Fulfillment &amp; Inventory</text>
+<rect x="810" y="52" width="290" height="560" fill="none" stroke="#cbd5e0" stroke-width="1.2"></rect>
+<circle cx="145" cy="78" r="9" fill="#1a202c"></circle>
+<g data-id="a1">
+<rect x="50" y="108" width="190" height="38" rx="12" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<text x="145.0" y="131.0" class="as" style="direction:ltr">Select 'Check out cart'</text>
+</g>
+<g data-id="a2">
+<rect x="315" y="105" width="220" height="44" rx="12" fill="#ffffff" stroke="#2c7a7b" stroke-width="1.5"></rect>
+<text x="425.0" y="124.0" class="as" style="direction:ltr">startCheckout():</text>
+<text x="425.0" y="138.0" class="as" style="direction:ltr">Check cart, address &amp; stock</text>
+</g>
+<g data-id="d1"><polygon points="425,174 447,192 425,210 403,192" fill="#fefcbf" stroke="#b7791f" stroke-width="1.5"></polygon></g>
+<g data-id="a_err1">
+<rect x="50" y="174" width="190" height="36" rx="12" fill="#fff5f5" stroke="#c53030" stroke-width="1.5"></rect>
+<text x="145.0" y="196.0" class="as" style="direction:ltr">Show BusinessRuleException</text>
+</g>
+<g data-id="a3">
+<rect x="315" y="238" width="220" height="42" rx="12" fill="#ffffff" stroke="#2c7a7b" stroke-width="1.5"></rect>
+<text x="425.0" y="256.0" class="as" style="direction:ltr">Order.createFrom(cart)</text>
+<text x="425.0" y="270.0" class="as" style="direction:ltr">Save Order (PENDING_PAYMENT)</text>
+</g>
+<g data-id="a4">
+<rect x="50" y="298" width="190" height="40" rx="12" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<text x="145.0" y="315.0" class="as" style="direction:ltr">Choose shipping address</text>
+<text x="145.0" y="329.0" class="as" style="direction:ltr">&amp; view final amount</text>
+</g>
+<g data-id="d2"><polygon points="145,367 167,385 145,403 123,385" fill="#fefcbf" stroke="#b7791f" stroke-width="1.5"></polygon></g>
+<g data-id="a5">
+<rect x="315" y="363" width="220" height="44" rx="12" fill="#ffffff" stroke="#2c7a7b" stroke-width="1.5"></rect>
+<text x="425.0" y="382.0" class="as" style="direction:ltr">payOrder(orderId):</text>
+<text x="425.0" y="396.0" class="as" style="direction:ltr">Verify address, unpaid &amp; stock</text>
+</g>
+<g data-id="a6">
+<rect x="605" y="363" width="180" height="44" rx="12" fill="#fffff0" stroke="#b7791f" stroke-width="1.5"></rect>
+<text x="695.0" y="382.0" class="as" style="direction:ltr">gateway.process(</text>
+<text x="695.0" y="396.0" class="as" style="direction:ltr">PaymentRequest)</text>
+</g>
+<g data-id="a7">
+<rect x="315" y="442" width="220" height="44" rx="12" fill="#ffffff" stroke="#2c7a7b" stroke-width="1.5"></rect>
+<text x="425.0" y="461.0" class="as" style="direction:ltr">confirmPayment():</text>
+<text x="425.0" y="475.0" class="as" style="direction:ltr">Check ok, amount &amp; idempotency</text>
+</g>
+<g data-id="d3"><polygon points="425,510 447,528 425,546 403,528" fill="#fefcbf" stroke="#b7791f" stroke-width="1.5"></polygon></g>
+<g data-id="a_fail">
+<rect x="45" y="508" width="200" height="42" rx="12" fill="#fff5f5" stroke="#c53030" stroke-width="1.5"></rect>
+<text x="145.0" y="526.0" class="as" style="direction:ltr">markFailed() &amp; PAYMENT_FAILED</text>
+<text x="145.0" y="540.0" class="as" style="direction:ltr">(Customer can retry later)</text>
+</g>
+<g data-id="a_paid">
+<rect x="600" y="508" width="190" height="40" rx="12" fill="#f0fff4" stroke="#2f855a" stroke-width="1.5"></rect>
+<text x="695.0" y="525.0" class="as" style="direction:ltr">txRepo.record(txId)</text>
+<text x="695.0" y="539.0" class="as" style="direction:ltr">markSuccessful &amp; markPaid</text>
+</g>
+<g data-id="a_f1">
+<rect x="845" y="120" width="220" height="38" rx="12" fill="#f0fff4" stroke="#2f855a" stroke-width="1.5"></rect>
+<text x="955.0" y="143.0" class="as" style="direction:ltr">inventoryRecorder.recordSale()</text>
+</g>
+<g data-id="a_f2">
+<rect x="845" y="192" width="220" height="38" rx="12" fill="#f0fff4" stroke="#2f855a" stroke-width="1.5"></rect>
+<text x="955.0" y="215.0" class="as" style="direction:ltr">product.recordPurchase(qty)</text>
+</g>
+<g data-id="a_f3">
+<rect x="845" y="264" width="220" height="38" rx="12" fill="#f0fff4" stroke="#2f855a" stroke-width="1.5"></rect>
+<text x="955.0" y="287.0" class="as" style="direction:ltr">cartClearer.clearCart()</text>
+</g>
+<g data-id="a_done">
+<rect x="845" y="342" width="220" height="42" rx="12" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<text x="955.0" y="360.0" class="as" style="direction:ltr">Return Payment (SUCCESSFUL)</text>
+<text x="955.0" y="374.0" class="as" style="direction:ltr">Show Transaction ID</text>
+</g>
+<circle cx="955" cy="432" r="12" fill="none" stroke="#1a202c" stroke-width="2"></circle>
+<circle cx="955" cy="432" r="7" fill="#1a202c"></circle>
+<circle cx="145" cy="452" r="11" fill="none" stroke="#1a202c" stroke-width="2"></circle>
+<circle cx="145" cy="452" r="6.5" fill="#1a202c"></circle>
+<line x1="145" y1="87" x2="145" y2="108" stroke="#2d3748" stroke-width="1.5" marker-end="url(#arr)"></line>
+<line x1="240" y1="127" x2="315" y2="127" stroke="#2d3748" stroke-width="1.5" marker-end="url(#arr)"></line>
+<line x1="425" y1="149" x2="425" y2="174" stroke="#2d3748" stroke-width="1.5" marker-end="url(#arr)"></line>
+<line x1="403" y1="192" x2="240" y2="192" stroke="#2d3748" stroke-width="1.5" marker-end="url(#arr)"></line>
+<text x="322" y="184" class="verb">[invalid]</text>
+<line x1="425" y1="210" x2="425" y2="238" stroke="#2d3748" stroke-width="1.5" marker-end="url(#arr)"></line>
+<text x="452" y="226" class="verb">[valid]</text>
+<line x1="315" y1="260" x2="145" y2="298" stroke="#2d3748" stroke-width="1.5" marker-end="url(#arr)"></line>
+<line x1="145" y1="338" x2="145" y2="367" stroke="#2d3748" stroke-width="1.5" marker-end="url(#arr)"></line>
+<line x1="167" y1="385" x2="315" y2="385" stroke="#2d3748" stroke-width="1.5" marker-end="url(#arr)"></line>
+<text x="238" y="376" class="verb">[Pay now]</text>
+<line x1="145" y1="403" x2="145" y2="441" stroke="#2d3748" stroke-width="1.5" marker-end="url(#arr)"></line>
+<text x="184" y="426" class="verb">[Pay later]</text>
+<line x1="535" y1="385" x2="605" y2="385" stroke="#2d3748" stroke-width="1.5" marker-end="url(#arr)"></line>
+<line x1="695" y1="407" x2="535" y2="464" stroke="#2d3748" stroke-width="1.5" marker-end="url(#arr)"></line>
+<text x="638" y="452" class="verb">PaymentResult</text>
+<line x1="425" y1="486" x2="425" y2="510" stroke="#2d3748" stroke-width="1.5" marker-end="url(#arr)"></line>
+<line x1="403" y1="528" x2="245" y2="528" stroke="#2d3748" stroke-width="1.5" marker-end="url(#arr)"></line>
+<text x="320" y="518" class="verb">[failed / mismatch]</text>
+<line x1="447" y1="528" x2="600" y2="528" stroke="#2d3748" stroke-width="1.5" marker-end="url(#arr)"></line>
+<text x="522" y="518" class="verb">[valid &amp; confirmed]</text>
+<path d="M 790 528 H 825 V 139 H 845" fill="none" stroke="#2d3748" stroke-width="1.5" marker-end="url(#arr)"></path>
+<line x1="955" y1="158" x2="955" y2="192" stroke="#2d3748" stroke-width="1.5" marker-end="url(#arr)"></line>
+<line x1="955" y1="230" x2="955" y2="264" stroke="#2d3748" stroke-width="1.5" marker-end="url(#arr)"></line>
+<line x1="955" y1="302" x2="955" y2="342" stroke="#2d3748" stroke-width="1.5" marker-end="url(#arr)"></line>
+<line x1="955" y1="384" x2="955" y2="420" stroke="#2d3748" stroke-width="1.5" marker-end="url(#arr)"></line>
+</svg>
+
+<div class="diag-cap"><b>توضیح:</b> نمایش کامل چرخه <span class="iso">Checkout &amp; Payment</span> در ۴ خط مسئولیت (<span class="iso">Swimlanes</span>) مطابق با <span class="iso">OrderMenu</span>، <span class="iso">OrderService</span>، <span class="iso">PaymentService</span>، <span class="iso">PaymentGateway</span> و <span class="iso">OrderFulfillmentService</span>؛ شامل اعتبارسنجی، امکان پرداخت در آینده، کنترل تکرارپذیری، مسیر تلاش مجدد و مراحل تکمیل سفارش در <span class="iso">OrderFulfillmentService</span>.</div>
+<div class="pn">۶</div>
+</section><section class="page">
+<div class="ph"><span>مستند طراحی معماری و SOLID — فروشگاه اینترنتی</span><span>نمودار کامپوننت (Component Diagram)</span></div>
+<h2>۶. نمودار کامپوننت (<span class="iso">Component Diagram</span>) — ساختار ماژولار و رابط‌ها</h2>
+<svg class="uml" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 595" width="1140" height="595" data-edn="1">
+<defs>
+  <pattern id="dt" width="22" height="22" patternUnits="userSpaceOnUse">
+    <rect width="22" height="22" fill="#fbfcfe"></rect>
+    <circle cx="2" cy="2" r="1" fill="#dde3ec"></circle>
+  </pattern>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M1 1L9 5L1 9" fill="none" stroke="#2d3748" stroke-width="1.5"></path>
+  </marker>
+  <marker id="arr-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M1 1L9 5L1 9z" fill="#2d3748"></path>
+  </marker>
+  <marker id="inh" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="11" markerHeight="10" orient="auto-start-reverse">
+    <path d="M1 1L11 5L1 9z" fill="#ffffff" stroke="#2d3748" stroke-width="1.5"></path>
+  </marker>
+  <marker id="comp" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="14" markerHeight="9" orient="auto-start-reverse">
+    <path d="M1 5L8 1L15 5L8 9z" fill="#2d3748" stroke="#2d3748" stroke-width="1.2"></path>
+  </marker>
+  <marker id="agg" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="14" markerHeight="9" orient="auto-start-reverse">
+    <path d="M1 5L8 1L15 5L8 9z" fill="#ffffff" stroke="#2d3748" stroke-width="1.4"></path>
+  </marker>
+</defs>
+<rect width="1140" height="595" rx="10" fill="url(#dt)" stroke="#cbd5e0"></rect>
+<g data-id="c_main">
+<rect x="25" y="22" width="240" height="105" rx="6" fill="#ffffff" stroke="#6b46c1" stroke-width="1.6"></rect>
+<rect x="25" y="22" width="240" height="34" rx="6" fill="#faf5ff" stroke="#6b46c1" stroke-width="1.6"></rect>
+<rect x="243" y="28" width="14" height="18" fill="#fff" stroke="#6b46c1" stroke-width="1.2"></rect>
+<rect x="239" y="31" width="7" height="4" fill="#fff" stroke="#6b46c1" stroke-width="1.1"></rect>
+<rect x="239" y="39" width="7" height="4" fill="#fff" stroke="#6b46c1" stroke-width="1.1"></rect>
+<text x="139.0" y="35" class="stt">«component»</text>
+<text x="139.0" y="50" class="cn">Composition Root (Main)</text>
+<text x="35" y="74" class="at2">Main.java</text>
+<text x="35" y="89" class="at2">ShopContext.java</text>
+<text x="35" y="104" class="at2">DataSeeder.java</text>
+</g>
+<g data-id="c_cli">
+<rect x="390" y="22" width="330" height="128" rx="6" fill="#ffffff" stroke="#4a5568" stroke-width="1.6"></rect>
+<rect x="390" y="22" width="330" height="34" rx="6" fill="#edf2f7" stroke="#4a5568" stroke-width="1.6"></rect>
+<rect x="698" y="28" width="14" height="18" fill="#fff" stroke="#4a5568" stroke-width="1.2"></rect>
+<rect x="694" y="31" width="7" height="4" fill="#fff" stroke="#4a5568" stroke-width="1.1"></rect>
+<rect x="694" y="39" width="7" height="4" fill="#fff" stroke="#4a5568" stroke-width="1.1"></rect>
+<text x="549.0" y="35" class="stt">«component»</text>
+<text x="549.0" y="50" class="cn">CLI Presentation (cli)</text>
+<text x="400" y="74" class="at2">CliApplication, Menu, MenuItem</text>
+<text x="400" y="89" class="at2">CatalogMenu, CartMenu, OrderMenu</text>
+<text x="400" y="104" class="at2">ProfileMenu, AdminMenu, AuthActions</text>
+<text x="400" y="119" class="at2">CatalogView, OrderView, AccountView</text>
+<text x="400" y="134" class="at2">ConsoleIo (Reader/Writer)</text>
+</g>
+<g data-id="c_gw">
+<rect x="830" y="22" width="285" height="110" rx="6" fill="#ffffff" stroke="#b7791f" stroke-width="1.6"></rect>
+<rect x="830" y="22" width="285" height="34" rx="6" fill="#fefcbf" stroke="#b7791f" stroke-width="1.6"></rect>
+<rect x="1093" y="28" width="14" height="18" fill="#fff" stroke="#b7791f" stroke-width="1.2"></rect>
+<rect x="1089" y="31" width="7" height="4" fill="#fff" stroke="#b7791f" stroke-width="1.1"></rect>
+<rect x="1089" y="39" width="7" height="4" fill="#fff" stroke="#b7791f" stroke-width="1.1"></rect>
+<text x="966.5" y="35" class="stt">«component»</text>
+<text x="966.5" y="50" class="cn">Payment Gateway (gateway)</text>
+<text x="840" y="74" class="at2">PaymentGateway (interface)</text>
+<text x="840" y="89" class="at2">GatewaySimulationControl</text>
+<text x="840" y="104" class="at2">SimulatedPaymentGateway</text>
+</g>
+<g data-id="c_sec">
+<rect x="25" y="242" width="235" height="115" rx="6" fill="#ffffff" stroke="#2c7a7b" stroke-width="1.6"></rect>
+<rect x="25" y="242" width="235" height="34" rx="6" fill="#e6fffa" stroke="#2c7a7b" stroke-width="1.6"></rect>
+<rect x="238" y="248" width="14" height="18" fill="#fff" stroke="#2c7a7b" stroke-width="1.2"></rect>
+<rect x="234" y="251" width="7" height="4" fill="#fff" stroke="#2c7a7b" stroke-width="1.1"></rect>
+<rect x="234" y="259" width="7" height="4" fill="#fff" stroke="#2c7a7b" stroke-width="1.1"></rect>
+<text x="136.5" y="255" class="stt">«component»</text>
+<text x="136.5" y="270" class="cn">Security &amp; Strategy</text>
+<text x="35" y="294" class="at2">Sha256PasswordEncoder</text>
+<text x="35" y="309" class="at2">SortStrategyRegistry</text>
+<text x="35" y="324" class="at2">ProductSortStrategy</text>
+<text x="35" y="339" class="at2">ProductFilterSpecFactory</text>
+</g>
+<g data-id="c_svc" class="">
+<rect x="360" y="232" width="385" height="145" rx="6" fill="#ffffff" stroke="#2b6cb0" stroke-width="1.6"></rect>
+<rect x="360" y="232" width="385" height="34" rx="6" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.6"></rect>
+<rect x="723" y="238" width="14" height="18" fill="#fff" stroke="#2b6cb0" stroke-width="1.2"></rect>
+<rect x="719" y="241" width="7" height="4" fill="#fff" stroke="#2b6cb0" stroke-width="1.1"></rect>
+<rect x="719" y="249" width="7" height="4" fill="#fff" stroke="#2b6cb0" stroke-width="1.1"></rect>
+<text x="546.5" y="245" class="stt">«component»</text>
+<text x="546.5" y="260" class="cn">Application Services (service)</text>
+<text x="370" y="284" class="at2">AuthService, UserService, AddressService</text>
+<text x="370" y="299" class="at2">CategoryService, ProductService, InventoryService</text>
+<text x="370" y="314" class="at2">CartService, OrderService, PaymentService</text>
+<text x="370" y="329" class="at2">OrderFulfillmentService, ReviewService</text>
+<text x="370" y="344" class="at2">SessionContext + service.port.* (ISP)</text>
+</g>
+<g data-id="c_repo">
+<rect x="845" y="242" width="270" height="125" rx="6" fill="#ffffff" stroke="#c53030" stroke-width="1.6"></rect>
+<rect x="845" y="242" width="270" height="34" rx="6" fill="#fff5f5" stroke="#c53030" stroke-width="1.6"></rect>
+<rect x="1093" y="248" width="14" height="18" fill="#fff" stroke="#c53030" stroke-width="1.2"></rect>
+<rect x="1089" y="251" width="7" height="4" fill="#fff" stroke="#c53030" stroke-width="1.1"></rect>
+<rect x="1089" y="259" width="7" height="4" fill="#fff" stroke="#c53030" stroke-width="1.1"></rect>
+<text x="974.0" y="255" class="stt">«component»</text>
+<text x="974.0" y="270" class="cn">In-Memory Persistence</text>
+<text x="855" y="294" class="at2">repository.* (9 Interfaces)</text>
+<text x="855" y="309" class="at2">repository.memory.InMemory*</text>
+<text x="855" y="324" class="at2">User, Product, Order, Cart, Category</text>
+<text x="855" y="339" class="at2">Review, Rating, StockChange, Tx</text>
+</g>
+<g data-id="c_mod">
+<rect x="355" y="455" width="395" height="115" rx="6" fill="#ffffff" stroke="#2f855a" stroke-width="1.6"></rect>
+<rect x="355" y="455" width="395" height="34" rx="6" fill="#f0fff4" stroke="#2f855a" stroke-width="1.6"></rect>
+<rect x="728" y="461" width="14" height="18" fill="#fff" stroke="#2f855a" stroke-width="1.2"></rect>
+<rect x="724" y="464" width="7" height="4" fill="#fff" stroke="#2f855a" stroke-width="1.1"></rect>
+<rect x="724" y="472" width="7" height="4" fill="#fff" stroke="#2f855a" stroke-width="1.1"></rect>
+<text x="546.5" y="468" class="stt">«component»</text>
+<text x="546.5" y="483" class="cn">Domain Model (model)</text>
+<text x="365" y="507" class="at2">entity/* (11 Entities) | value/* (11 Value Objects)</text>
+<text x="365" y="522" class="at2">enums/* (6 Enums)     | exception/* (5 Exceptions)</text>
+<text x="365" y="537" class="at2">IdGenerator, Preconditions</text>
+<text x="365" y="552" class="at2">Zero outward dependencies (Pure Core)</text>
+</g>
+<line x1="265" y1="75" x2="390" y2="75" stroke="#2d3748" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arr)"></line>
+<text x="327" y="65" class="verb">wires</text>
+<path d="M 145 127 V 185 H 430 V 232" fill="none" stroke="#2d3748" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arr)"></path>
+<text x="290" y="177" class="verb">assembles</text>
+<line x1="555" y1="150" x2="555" y2="190" stroke="#2d3748" stroke-width="1.5"></line>
+<circle cx="555" cy="190" r="6" fill="#ffffff" stroke="#2d3748" stroke-width="1.6"></circle><text x="631" y="194" class="verb">Service Ports (ISP)</text>
+<line x1="555" y1="196" x2="555" y2="232" stroke="#2d3748" stroke-width="1.5"></line>
+<line x1="260" y1="300" x2="304" y2="300" stroke="#2d3748" stroke-width="1.5"></line>
+<circle cx="310" cy="300" r="6" fill="#ffffff" stroke="#2d3748" stroke-width="1.6"></circle><text x="310" y="321" class="verb">Strategy/Enc</text>
+<line x1="316" y1="300" x2="360" y2="300" stroke="#2d3748" stroke-width="1.5"></line>
+<line x1="745" y1="300" x2="789" y2="300" stroke="#2d3748" stroke-width="1.5"></line>
+<circle cx="795" cy="300" r="6" fill="#ffffff" stroke="#2d3748" stroke-width="1.6"></circle><text x="795" y="321" class="verb">Repo Ports</text>
+<line x1="801" y1="300" x2="845" y2="300" stroke="#2d3748" stroke-width="1.5"></line>
+<line x1="972" y1="132" x2="972" y2="182" stroke="#2d3748" stroke-width="1.5"></line>
+<circle cx="972" cy="182" r="6" fill="#ffffff" stroke="#2d3748" stroke-width="1.6"></circle><text x="898" y="186" class="verb">PaymentGateway</text>
+<line x1="966" y1="185" x2="745" y2="234.5" stroke="#2d3748" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arr)" data-n2="c_svc" data-a2="1,0.0172"></line>
+<line x1="555" y1="377" x2="555" y2="455" stroke="#2d3748" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arr)"></line>
+<text x="606" y="420" class="verb">uses domain</text>
+<line x1="972" y1="367" x2="750" y2="495" stroke="#2d3748" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arr)"></line>
+<text x="890" y="448" class="verb">persists</text>
+<line x1="142" y1="357" x2="355" y2="495" stroke="#2d3748" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arr)"></line>
+<text x="220" y="448" class="verb">evaluates</text>
+</svg>
+
+<div class="diag-cap"><b>توضیح:</b> کامپوننت‌های منطقی سامانه به همراه رابط‌های ارائه‌شده (<span class="iso">Provided</span>) و موردنیاز (<span class="iso">Required</span>). لایه <span class="iso">CLI</span> تنها از طریق پورت‌های تفکیک‌شده با سرویس‌ها ارتباط دارد و سرویس‌ها به‌جای پیاده‌سازی‌های بتنی به رابط‌های مخازن، رمزنگاری و درگاه پرداخت متصل‌اند.</div>
+<div class="pn">۷</div>
+</section><section class="page">
+<div class="ph"><span>مستند طراحی معماری و SOLID — فروشگاه اینترنتی</span><span>نمودار استقرار (Deployment Diagram)</span></div>
+<h2>۷. نمودار استقرار (<span class="iso">Deployment Diagram</span>) — محیط اجرا و استقرار سامانه</h2>
+<svg class="uml" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 592" width="1140" height="592" data-edn="1">
+<defs>
+  <pattern id="dt" width="22" height="22" patternUnits="userSpaceOnUse">
+    <rect width="22" height="22" fill="#fbfcfe"></rect>
+    <circle cx="2" cy="2" r="1" fill="#dde3ec"></circle>
+  </pattern>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M1 1L9 5L1 9" fill="none" stroke="#2d3748" stroke-width="1.5"></path>
+  </marker>
+  <marker id="arr-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M1 1L9 5L1 9z" fill="#2d3748"></path>
+  </marker>
+  <marker id="inh" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="11" markerHeight="10" orient="auto-start-reverse">
+    <path d="M1 1L11 5L1 9z" fill="#ffffff" stroke="#2d3748" stroke-width="1.5"></path>
+  </marker>
+  <marker id="comp" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="14" markerHeight="9" orient="auto-start-reverse">
+    <path d="M1 5L8 1L15 5L8 9z" fill="#2d3748" stroke="#2d3748" stroke-width="1.2"></path>
+  </marker>
+  <marker id="agg" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="14" markerHeight="9" orient="auto-start-reverse">
+    <path d="M1 5L8 1L15 5L8 9z" fill="#ffffff" stroke="#2d3748" stroke-width="1.4"></path>
+  </marker>
+</defs>
+<rect width="1140" height="592" rx="10" fill="url(#dt)" stroke="#cbd5e0"></rect>
+<g data-id="dep_host">
+<polygon points="25,32 37,20 717,20 705,32" fill="#dbeafe" stroke="#2b6cb0" stroke-width="1.4"></polygon>
+<polygon points="705,32 717,20 717,556 705,568" fill="#e2e8f0" stroke="#2b6cb0" stroke-width="1.4"></polygon>
+<rect x="25" y="32" width="680" height="536" fill="#f8fafc" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<text x="365.0" y="50" class="stt">«device»</text>
+<text x="365.0" y="67" class="cn">User Workstation (Local Machine — Windows / Linux / macOS)</text>
+</g>
+<g data-id="dep_term">
+<polygon points="50,92 62,80 677,80 665,92" fill="#edf2f7" stroke="#4a5568" stroke-width="1.4"></polygon>
+<polygon points="665,92 677,80 677,202 665,214" fill="#e2e8f0" stroke="#4a5568" stroke-width="1.4"></polygon>
+<rect x="50" y="92" width="615" height="122" fill="#ffffff" stroke="#4a5568" stroke-width="1.5"></rect>
+<text x="357.5" y="110" class="stt">«executionEnvironment»</text>
+<text x="357.5" y="127" class="cn">OS Terminal / Console (UTF-8)</text>
+</g>
+<g data-id="dep_io">
+<rect x="72" y="138" width="570" height="64" rx="4" fill="#f7fafc" stroke="#4a5568" stroke-width="1.4"></rect>
+<text x="357.0" y="154" class="stt">«artifact»</text>
+<text x="357.0" y="170" class="cn">Standard I/O Streams (System.in / System.out)</text>
+<text x="84" y="190" class="at2">Interactive CLI session via ConsoleIo (ConsoleReader / ConsoleWriter)</text>
+</g>
+<g data-id="dep_jvm">
+<polygon points="50,256 62,244 677,244 665,256" fill="#e6fffa" stroke="#2c7a7b" stroke-width="1.4"></polygon>
+<polygon points="665,256 677,244 677,538 665,550" fill="#e2e8f0" stroke="#2c7a7b" stroke-width="1.4"></polygon>
+<rect x="50" y="256" width="615" height="294" fill="#ffffff" stroke="#2c7a7b" stroke-width="1.5"></rect>
+<text x="357.5" y="274" class="stt">«executionEnvironment»</text>
+<text x="357.5" y="291" class="cn">OpenJDK 17 Runtime (JVM 17)</text>
+</g>
+<g data-id="dep_jar">
+<rect x="72" y="304" width="275" height="118" rx="4" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.4"></rect>
+<text x="209.5" y="320" class="stt">«artifact»</text>
+<text x="209.5" y="336" class="cn">online-shop-1.0-SNAPSHOT.jar</text>
+<text x="84" y="356" class="at2">Entry: org.example.Main</text>
+<text x="84" y="371" class="at2">Packages: model, repository,</text>
+<text x="84" y="386" class="at2">service, service.port, strategy,</text>
+<text x="84" y="401" class="at2">security, gateway, cli</text>
+</g>
+<g data-id="dep_mem">
+<rect x="374" y="304" width="268" height="118" rx="4" fill="#fff5f5" stroke="#c53030" stroke-width="1.4"></rect>
+<text x="508.0" y="320" class="stt">«artifact»</text>
+<text x="508.0" y="336" class="cn">In-Memory Heap Data Store</text>
+<text x="386" y="356" class="at2">JVM Heap (RAM)</text>
+<text x="386" y="371" class="at2">InMemory*Repository (×9)</text>
+<text x="386" y="386" class="at2">LinkedHashMap / ArrayList / HashSet</text>
+<text x="386" y="401" class="at2">Seeded by DataSeeder on startup</text>
+</g>
+<g data-id="dep_sim">
+<rect x="72" y="444" width="570" height="90" rx="4" fill="#fffff0" stroke="#b7791f" stroke-width="1.4"></rect>
+<text x="357.0" y="460" class="stt">«artifact»</text>
+<text x="357.0" y="476" class="cn">SimulatedPaymentGateway (In-Process Stub)</text>
+<text x="84" y="496" class="at2">Implements PaymentGateway &amp; GatewaySimulationControl</text>
+<text x="84" y="511" class="at2">Allows interactive success/failure simulation without external network</text>
+</g>
+<g data-id="dep_ext">
+<polygon points="800,292 812,280 1117,280 1105,292" fill="#fefcbf" stroke="#b7791f" stroke-width="1.4"></polygon>
+<polygon points="1105,292 1117,280 1117,478 1105,490" fill="#e2e8f0" stroke="#b7791f" stroke-width="1.4"></polygon>
+<rect x="800" y="292" width="305" height="198" fill="#ffffff" stroke="#b7791f" stroke-width="1.5"></rect>
+<text x="952.5" y="310" class="stt">«device / external node»</text>
+<text x="952.5" y="327" class="cn">External Payment Provider</text>
+</g>
+<g data-id="dep_api">
+<rect x="822" y="344" width="260" height="124" rx="4" fill="#fffff0" stroke="#b7791f" stroke-width="1.4"></rect>
+<text x="952.0" y="360" class="stt">«artifact»</text>
+<text x="952.0" y="376" class="cn">Payment Gateway API</text>
+<text x="834" y="396" class="at2">Swappable via DIP:</text>
+<text x="834" y="411" class="at2">Any PaymentGateway impl can</text>
+<text x="834" y="426" class="at2">replace SimulatedGateway without</text>
+<text x="834" y="441" class="at2">modifying PaymentService</text>
+</g>
+<g data-id="dep_git">
+<polygon points="800,50 812,38 1117,38 1105,50" fill="#faf5ff" stroke="#6b46c1" stroke-width="1.4"></polygon>
+<polygon points="1105,50 1117,38 1117,200 1105,212" fill="#e2e8f0" stroke="#6b46c1" stroke-width="1.4"></polygon>
+<rect x="800" y="50" width="305" height="162" fill="#ffffff" stroke="#6b46c1" stroke-width="1.5"></rect>
+<text x="952.5" y="68" class="stt">«cloud platform»</text>
+<text x="952.5" y="85" class="cn">GitHub Repository &amp; Maven</text>
+</g>
+<g data-id="dep_pom">
+<rect x="822" y="102" width="260" height="94" rx="4" fill="#faf5ff" stroke="#6b46c1" stroke-width="1.4"></rect>
+<text x="952.0" y="118" class="stt">«artifact»</text>
+<text x="952.0" y="134" class="cn">pom.xml &amp; Git Branches</text>
+<text x="834" y="154" class="at2">Maven 3 / Java 17 build</text>
+<text x="834" y="169" class="at2">main / develop / member-*</text>
+<text x="834" y="184" class="at2">feature/* + Pull Requests</text>
+</g>
+<line x1="358" y1="214" x2="358" y2="256" stroke="#2d3748" stroke-width="1.5" marker-start="url(#arr)" marker-end="url(#arr)"></line>
+<text x="416" y="238" class="verb">stdin / stdout</text>
+<line x1="347" y1="362" x2="374" y2="362" stroke="#2d3748" stroke-width="1.5" marker-start="url(#arr)" marker-end="url(#arr)"></line>
+<line x1="210" y1="422" x2="210" y2="444" stroke="#2d3748" stroke-width="1.5" marker-end="url(#arr)"></line>
+<line x1="642" y1="488" x2="800" y2="412" stroke="#2d3748" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arr)"></line>
+<text x="757.6" y="461.7" class="verb">«DIP» HTTPS</text>
+<line x1="800" y1="148" x2="705" y2="252" stroke="#2d3748" stroke-width="1.5" stroke-dasharray="6,4" marker-end="url(#arr)"></line>
+<text x="764.3" y="232.8" class="verb">mvn package</text>
+</svg>
+
+<div class="diag-cap"><b>توضیح:</b> استقرار فایل اجرایی <span class="iso">online-shop-1.0-SNAPSHOT.jar</span> در <span class="iso">OpenJDK 17 (JVM)</span> روی دستگاه کاربر، تعامل با ترمینال از طریق جریان‌های <span class="iso">UTF-8</span>، نگهداری مخازن درون‌حافظه در <span class="iso">Heap</span> و امکان جایگزینی <span class="iso">SimulatedPaymentGateway</span> با درگاه پرداخت واقعی به کمک اصل <span class="iso">DIP</span>.</div>
+<div class="pn">۸</div>
+</section><section class="page">
+<div class="ph"><span>مستند طراحی معماری و SOLID — فروشگاه اینترنتی</span><span>نمودار توالی — بخش امتیازی (Bonus: Sequence Diagram)</span></div>
+<h2>۸. نمودار توالی (<span class="iso">Sequence Diagram</span>&nbsp;بخش امتیازی): سناریوی پرداخت سفارش</h2>
+<svg class="uml" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1135 590" width="1135" height="590" data-edn="1">
+<defs>
+  <pattern id="dt" width="22" height="22" patternUnits="userSpaceOnUse">
+    <rect width="22" height="22" fill="#fbfcfe"></rect>
+    <circle cx="2" cy="2" r="1" fill="#dde3ec"></circle>
+  </pattern>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M1 1L9 5L1 9" fill="none" stroke="#2d3748" stroke-width="1.5"></path>
+  </marker>
+  <marker id="arr-solid" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M1 1L9 5L1 9z" fill="#2d3748"></path>
+  </marker>
+  <marker id="inh" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="11" markerHeight="10" orient="auto-start-reverse">
+    <path d="M1 1L11 5L1 9z" fill="#ffffff" stroke="#2d3748" stroke-width="1.5"></path>
+  </marker>
+  <marker id="comp" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="14" markerHeight="9" orient="auto-start-reverse">
+    <path d="M1 5L8 1L15 5L8 9z" fill="#2d3748" stroke="#2d3748" stroke-width="1.2"></path>
+  </marker>
+  <marker id="agg" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="14" markerHeight="9" orient="auto-start-reverse">
+    <path d="M1 5L8 1L15 5L8 9z" fill="#ffffff" stroke="#2d3748" stroke-width="1.4"></path>
+  </marker>
+</defs>
+<rect width="1135" height="590" rx="10" fill="url(#dt)" stroke="#cbd5e0"></rect>
+<g data-id="s_menu"><rect x="11" y="18" width="128" height="32" rx="5" fill="#edf2f7" stroke="#4a5568" stroke-width="1.5"></rect>
+<text x="75" y="38" class="cn" style="font-size:11px">OrderMenu:</text></g>
+<line x1="75" y1="50" x2="75" y2="575" stroke="#718096" stroke-width="1.3" stroke-dasharray="5,4"></line>
+<g data-id="s_pay"><rect x="166" y="18" width="128" height="32" rx="5" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<text x="230" y="38" class="cn" style="font-size:11px">PaymentService:</text></g>
+<line x1="230" y1="50" x2="230" y2="575" stroke="#718096" stroke-width="1.3" stroke-dasharray="5,4"></line>
+<g data-id="s_ord"><rect x="326" y="18" width="128" height="32" rx="5" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.5"></rect>
+<text x="390" y="38" class="cn" style="font-size:11px">OrderService:</text></g>
+<line x1="390" y1="50" x2="390" y2="575" stroke="#718096" stroke-width="1.3" stroke-dasharray="5,4"></line>
+<g data-id="s_gw"><rect x="486" y="18" width="128" height="32" rx="5" fill="#fefcbf" stroke="#b7791f" stroke-width="1.5"></rect>
+<text x="550" y="38" class="cn" style="font-size:11px">PaymentGateway:</text></g>
+<line x1="550" y1="50" x2="550" y2="575" stroke="#718096" stroke-width="1.3" stroke-dasharray="5,4"></line>
+<g data-id="s_tx"><rect x="646" y="18" width="128" height="32" rx="5" fill="#fff5f5" stroke="#c53030" stroke-width="1.5"></rect>
+<text x="710" y="38" class="cn" style="font-size:11px">TransactionRepo:</text></g>
+<line x1="710" y1="50" x2="710" y2="575" stroke="#718096" stroke-width="1.3" stroke-dasharray="5,4"></line>
+<g data-id="s_ful"><rect x="806" y="18" width="128" height="32" rx="5" fill="#f0fff4" stroke="#2f855a" stroke-width="1.5"></rect>
+<text x="870" y="38" class="cn" style="font-size:11px">OrderFulfillment:</text></g>
+<line x1="870" y1="50" x2="870" y2="575" stroke="#718096" stroke-width="1.3" stroke-dasharray="5,4"></line>
+<g data-id="s_inv"><rect x="980" y="18" width="128" height="32" rx="5" fill="#f0fff4" stroke="#2f855a" stroke-width="1.5"></rect>
+<text x="1044" y="38" class="cn" style="font-size:11px">Inventory / Cart:</text></g>
+<line x1="1044" y1="50" x2="1044" y2="575" stroke="#718096" stroke-width="1.3" stroke-dasharray="5,4"></line>
+<rect x="69" y="72" width="12" height="485" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.2"></rect>
+<rect x="224" y="82" width="12" height="465" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.2"></rect>
+<rect x="384" y="108" width="12" height="42" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.2"></rect>
+<rect x="544" y="178" width="12" height="44" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.2"></rect>
+<rect x="704" y="285" width="12" height="58" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.2"></rect>
+<rect x="864" y="368" width="12" height="95" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.2"></rect>
+<rect x="1038" y="392" width="12" height="62" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.2"></rect>
+<line x1="81" y1="86" x2="224" y2="86" stroke="#1a202c" stroke-width="1.4" marker-end="url(#arr-solid)"></line><text x="152.5" y="81" class="at2" text-anchor="middle" style="font-size:10px">1. payOrder(orderId)</text>
+<line x1="236" y1="114" x2="384" y2="114" stroke="#1a202c" stroke-width="1.4" marker-end="url(#arr-solid)"></line><text x="310.0" y="109" class="at2" text-anchor="middle" style="font-size:10px">2. getMyOrder(orderId)</text>
+<line x1="384" y1="142" x2="236" y2="142" stroke="#1a202c" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr)"></line><text x="310.0" y="137" class="at2" text-anchor="middle" style="font-size:10px">3. order : Order</text>
+<path d="M236 154 H273 V170 H236" fill="none" stroke="#1a202c" stroke-width="1.3" marker-end="url(#arr-solid)"></path>
+<text x="279" y="165" class="at2" style="font-size:9.5px">4. ensureReady &amp; ensureStockCovers()</text>
+<line x1="236" y1="188" x2="544" y2="188" stroke="#1a202c" stroke-width="1.4" marker-end="url(#arr-solid)"></line><text x="390.0" y="183" class="at2" text-anchor="middle" style="font-size:10px">5. process(PaymentRequest(orderId, total))</text>
+<line x1="544" y1="216" x2="236" y2="216" stroke="#1a202c" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr)"></line><text x="390.0" y="211" class="at2" text-anchor="middle" style="font-size:9.3px">6. PaymentResult(txId, ok, paidAmount)</text>
+<rect x="178" y="242" width="930" height="295" rx="4" fill="none" stroke="#2b6cb0" stroke-width="1.6"></rect>
+<polygon points="178,242 235,242 235,258 223,266 178,266" fill="#ebf4ff" stroke="#2b6cb0" stroke-width="1.4"></polygon>
+<text x="203" y="258" class="cn" style="font-size:11px">alt</text>
+<text x="245" y="259" class="at2" style="font-size:10px;font-weight:700">[result.isConfirmed() &amp;&amp; amount == total &amp;&amp; !duplicate &amp;&amp; stockCovers]</text>
+<line x1="236" y1="290" x2="704" y2="290" stroke="#1a202c" stroke-width="1.4" marker-end="url(#arr-solid)"></line><text x="470.0" y="285" class="at2" text-anchor="middle" style="font-size:10px">7. contains(txId) -&gt; false</text>
+<line x1="236" y1="322" x2="704" y2="322" stroke="#1a202c" stroke-width="1.4" marker-end="url(#arr-solid)"></line><text x="470.0" y="317" class="at2" text-anchor="middle" style="font-size:10px">8. record(txId)</text>
+<path d="M236 336 H273 V352 H236" fill="none" stroke="#1a202c" stroke-width="1.3" marker-end="url(#arr-solid)"></path>
+<text x="279" y="341" class="at2" style="font-size:9.2px">9. payment.markSuccessful(txId)</text>
+<text x="296" y="353" class="at2" style="font-size:9.2px">order.markPaid()</text>
+<line x1="236" y1="376" x2="864" y2="376" stroke="#1a202c" stroke-width="1.4" marker-end="url(#arr-solid)"></line><text x="550.0" y="371" class="at2" text-anchor="middle" style="font-size:10px">10. fulfill(order)</text>
+<rect x="798" y="388" width="302" height="44" rx="3" fill="none" stroke="#2f855a" stroke-width="1.2" stroke-dasharray="4,3"></rect>
+<text x="806" y="401" class="at2" style="font-size:9px;fill:#2f855a;font-weight:700">loop [each OrderItem]</text>
+<line x1="876" y1="419" x2="1038" y2="419" stroke="#1a202c" stroke-width="1.4" marker-end="url(#arr-solid)"></line><text x="957.0" y="414" class="at2" text-anchor="middle" style="font-size:9.1px">11. recordSale(pid, qty, oid)</text>
+<line x1="876" y1="448" x2="1038" y2="448" stroke="#1a202c" stroke-width="1.4" marker-end="url(#arr-solid)"></line><text x="957.0" y="443" class="at2" text-anchor="middle" style="font-size:9.5px">12. clearCart()</text>
+<line x1="178" y1="472" x2="1108" y2="472" stroke="#2b6cb0" stroke-width="1.4" stroke-dasharray="6,4"></line>
+<text x="244" y="488" class="at2" style="font-size:9.5px;font-weight:700;fill:#c53030">[else: gateway declined / amount mismatch / stock lost]</text>
+<path d="M236 500 H273 V518 H236" fill="none" stroke="#c53030" stroke-width="1.4" marker-end="url(#arr-solid)"></path>
+<text x="280" y="507" class="at2" style="font-size:9.2px;fill:#c53030">13. rejectPayment(): markFailed(txId)</text>
+<text x="298" y="520" class="at2" style="font-size:9.2px;fill:#c53030">&amp; order.markPaymentFailed()</text>
+<line x1="224" y1="552" x2="81" y2="552" stroke="#1a202c" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arr)"></line><text x="152.5" y="547" class="at2" text-anchor="middle" style="font-size:10px">14. payment : Payment</text>
+</svg>
+
+<div class="diag-cap"><b>توضیح (بخش امتیازی):</b> ترتیب زمانی دقیق پیام‌های ردوبدل‌شده در سناریوی <span class="iso">payOrder</span>: دریافت سفارش، بررسی آدرس و موجودی، ارسال <span class="iso">PaymentRequest</span> به <span class="iso">PaymentGateway</span>، بررسی یکتایی تراکنش در <span class="iso">TransactionRepository</span> و فراخوانی <span class="iso">OrderFulfillmentService.fulfill</span> برای کسر موجودی و تخلیه سبد خرید، در کنار شاخه <span class="iso">alt</span> برای پرداخت ناموفق.</div>
+<div class="pn">۹</div>
+</section><section class="page">
+<div class="ph"><span>مستند طراحی معماری و SOLID — فروشگاه اینترنتی</span><span>توضیح تغییرات و بازطراحی‌های SOLID</span></div>
+<h2>۹. شرح مختصر تغییرات و بازطراحی‌ها (<span class="iso">Refactoring</span>) برای رعایت اصول SOLID</h2>
+<table class="tb sm">
+  <thead>
+    <tr>
+      <th style="width:12%">اصل</th>
+      <th style="width:27%">مصداق نقض در کد فاز ۱</th>
+      <th style="width:36%">اصلاح و بازطراحی انجام‌شده در فاز ۲</th>
+      <th style="width:25%">نتیجه معماری</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><span class="badge-s">SRP</span><br>مسئولیت واحد</td>
+      <td>سرویس‌ها همزمان منطق کسب‌وکار و ذخیره‌سازی <span class="iso">Map/List</span> را انجام می‌دادند؛ <span class="iso">UserService</span> مدیریت آدرس را بر عهده داشت؛ <span class="iso">PaymentService</span> تکمیل سفارش را اجرا می‌کرد؛ <span class="iso">ConsoleView</span> یکپارچه و شلوغ بود.</td>
+      <td>استخراج ۹ رابط مخزن و <span class="iso">InMemory*Repository</span> در پکیج <span class="iso">repository</span>؛ جداسازی <span class="iso">AddressService</span> از <span class="iso">UserService</span>؛ استخراج <span class="iso">OrderFulfillmentService</span> از <span class="iso">PaymentService</span>؛ تفکیک <span class="iso">ConsoleView</span> به <span class="iso">CatalogView</span>، <span class="iso">OrderView</span> و <span class="iso">AccountView</span>.</td>
+      <td>هر کلاس تنها یک دلیل برای تغییر دارد و نگهداری، تست و جایگزینی لایه داده ساده شده است.</td>
+    </tr>
+    <tr>
+      <td><span class="badge-o">OCP</span><br>باز / بسته</td>
+      <td><span class="iso">ProductService.comparatorFor</span> دارای <span class="iso">switch</span> ثابت روی <span class="iso">SortOption</span> بود؛ <span class="iso">satisfies</span> شرط‌های فیلتر را سخت‌کد کرده بود؛ <span class="iso">PasswordHasher</span> الگوریتم <span class="iso">SHA-256</span> را قفل کرده بود.</td>
+      <td>معرفی الگوی <span class="iso">Strategy (ProductSortStrategy, SortStrategyRegistry)</span>، الگوی <span class="iso">Specification (ProductSpecification, ProductFilterSpecFactory)</span> و رابط <span class="iso">PasswordEncoder</span> با پیاده‌سازی <span class="iso">Sha256PasswordEncoder</span>.</td>
+      <td>افزودن معیار مرتب‌سازی، فیلتر یا الگوریتم هش جدید بدون ویرایش کد سرویس‌های موجود ممکن است.</td>
+    </tr>
+    <tr>
+      <td><span class="badge-l">LSP</span><br>جایگزینی لیسکوف</td>
+      <td><span class="iso">ShopContext.getGateway()</span> کلاس بتنی <span class="iso">SimulatedPaymentGateway</span> را برمی‌گرداند و <span class="iso">OrderMenu</span> متد شبیه‌سازی آن را مستقیم صدا می‌زد؛ <span class="iso">CliApplication</span> رفتار <span class="iso">Menu.run()</span> را تغییر می‌داد.</td>
+      <td>تفکیک قابلیت شبیه‌سازی به رابط <span class="iso">GatewaySimulationControl</span> و تزریق <span class="iso">Optional&lt;GatewaySimulationControl&gt;</span> در <span class="iso">OrderMenu</span>؛ افزودن متد <span class="iso">CliApplication.start()</span> به‌جای تغییر قرارداد <span class="iso">Menu.run()</span>.</td>
+      <td>هر پیاده‌سازی واقعی از <span class="iso">PaymentGateway</span> و هر زیرکلاس <span class="iso">Menu</span> یا <span class="iso">Repository</span> بدون شکستن رفتار قابل جایگزینی است.</td>
+    </tr>
+    <tr>
+      <td><span class="badge-i">ISP</span><br>تفکیک رابط‌ها</td>
+      <td>تمام منوهای <span class="iso">CLI</span> به کل <span class="iso">ShopContext</span> وابسته بودند؛ <span class="iso">SessionContext</span> و <span class="iso">ConsoleIo</span> خواندن و نوشتن را ترکیب کرده بودند؛ <span class="iso">ReviewService</span> به کل <span class="iso">OrderService</span> وابسته بود.</td>
+      <td>حذف تزریق <span class="iso">ShopContext</span> از تمام منوها؛ تفکیک <span class="iso">SessionReader/SessionManager</span>، <span class="iso">ConsoleReader/ConsoleWriter</span>، <span class="iso">ProductCatalogReader/ProductAdminOperations</span> و پورت‌های <span class="iso">CategoryReader</span>، <span class="iso">PurchaseVerifier</span>، <span class="iso">InventoryRecorder</span> و <span class="iso">CartClearer</span>.</td>
+      <td>هیچ کلاسی به متدهایی که استفاده نمی‌کند وابسته نیست و کوپلینگ میان لایه‌ها به حداقل رسیده است.</td>
+    </tr>
+    <tr>
+      <td><span class="badge-d">DIP</span><br>وارونگی وابستگی</td>
+      <td>سرویس‌های سطح بالا مستقیماً به کلاس‌های بتنی <span class="iso">(PasswordHasher, SessionContext, OrderService, ProductService)</span> وابسته بودند و <span class="iso">ShopContext</span> وابستگی‌ها را داخلی می‌ساخت.</td>
+      <td>وابستگی تمامی سرویس‌ها و منوها صرفاً به رابط‌های <span class="iso">repository.*</span>، <span class="iso">service.port.*</span> و <span class="iso">PaymentGateway</span> با تزریق سازنده؛ تبدیل <span class="iso">ShopContext</span> به <span class="iso">Composition Root</span> با سازنده قابل تزریق.</td>
+      <td>ماژول‌های سطح بالا از جزئیات پیاده‌سازی مستقل‌اند و امکان تست واحد با <span class="iso">Mock/Stub</span> فراهم است.</td>
+    </tr>
+  </tbody>
+</table>
+<div class="pn">۱۰</div>
+</section><section class="page">
+<div class="ph"><span>مستند طراحی معماری و SOLID — فروشگاه اینترنتی</span><span>مدیریت نسخه و همکاری تیمی (Git &amp; GitHub Workflow)</span></div>
+<h2>۱۰. ساختار مخزن، استراتژی شاخه‌بندی و سیاست <span class="iso">Commit</span> در GitHub</h2>
+<div class="two" style="grid-template-columns:1fr 1fr;gap:18px;margin-top:8px">
+  <div>
+    <h4>ساختار شاخه‌ها <span class="iso">(Branching Strategy)</span></h4>
+    <div style="background:#111827;color:#f3f4f6;border-radius:8px;padding:10px 14px;font-family:Consolas,Menlo,monospace;font-size:10.5px;line-height:1.65;direction:ltr;text-align:left">
+main  (stable final release, Phase 1 init &amp; final README)<br>
+└── develop  (team integration after Code Review)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;├── member-1  (Mani Mazaheri)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├── feature/repository-and-ports<br>
+&nbsp;&nbsp;&nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└── feature/solid-service-refactor<br>
+&nbsp;&nbsp;&nbsp;&nbsp;└── member-2  (Bahar Bagheri)<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── feature/cli-views-and-io<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├── feature/cli-menu-ports<br>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└── feature/design-document
+    </div>
+    <h4>قوانین ادغام و بررسی کد <span class="iso">(Pull Request &amp; Review)</span></h4>
+    <ul style="font-size:11.5px;line-height:1.8;padding-inline-start:18px">
+      <li>کد فاز اول در <span class="iso">Commit</span> اولیه (<span class="iso">init: create initial project structure</span>) روی <span class="iso">main</span> ثبت شده است.</li>
+      <li>هر شاخه <span class="iso">feature/*</span> منحصراً از شاخه شخصی عضو مسئول ساخته و پس از تکمیل از طریق <b>Pull Request</b> در همان شاخه شخصی ادغام می‌شود.</li>
+      <li>ادغام مستقیم <span class="iso">feature/*</span> در <span class="iso">develop</span> یا <span class="iso">main</span> مجاز نیست؛ تغییرات هر شاخه شخصی پس از <b>Code Review</b> توسط عضو دیگر گروه در <span class="iso">develop</span> و در نهایت به <span class="iso">main</span> منتقل می‌شوند.</li>
+    </ul>
+  </div>
+  <div>
+    <h4>سیاست ثبت تغییرات <span class="iso">(Commit Policy)</span></h4>
+    <p style="font-size:11.5px">تمامی پیام‌های <span class="iso">Commit</span> به زبان انگلیسی، با فعل امری، حداکثر ۷۲ کاراکتر و در قالب استاندارد <span class="iso"><code>&lt;type&gt;: &lt;short summary&gt;</code></span> ثبت می‌شوند:</p>
+    <div style="background:#f8fafc;border:1px solid #cbd5e0;border-radius:8px;padding:7px 11px;font-family:Consolas,Menlo,monospace;font-size:9.2px;line-height:1.42;direction:ltr;text-align:left;color:#1a202c">
+init: create initial project structure<br>
+refactor: define repository interfaces to decouple persistence (DIP)<br>
+refactor: implement in-memory repositories for storage (SRP/LSP)<br>
+refactor: extract narrow service port interfaces for clients (ISP)<br>
+refactor: apply OCP with sort strategies and filter specs (OCP)<br>
+refactor: decouple gateway simulation and fulfillment (LSP/SRP)<br>
+refactor: extract AddressService from UserService (SRP/DIP)<br>
+refactor: inject abstractions and wire services in ShopContext (DIP)<br>
+refactor: split ConsoleIo into reader and writer interfaces (ISP)<br>
+refactor: split ConsoleView into domain-focused view classes (SRP)<br>
+refactor: decouple browsing and cart menus from ShopContext (ISP)<br>
+refactor: decouple order/admin menus and add start (ISP/LSP)<br>
+docs: add editable HTML design document with UML diagrams<br>
+docs: export final Phase 2 PDF design document<br>
+docs: update README with architecture and run instructions
+    </div>
+    <h4>محتویات نهایی مخزن GitHub</h4>
+    <table class="tb sm" style="margin-top:6px">
+      <tbody>
+        <tr><td class="code" style="width:38%">src/main/java/...</td><td>کد نهایی پروژه جاوا با رعایت کامل اصول SOLID</td></tr>
+        <tr><td class="code">docs/Phase2-Design-Document-Editable.html</td><td>نسخه HTML قابل ویرایش و منبع برداری (SVG) نمودارها</td></tr>
+        <tr><td class="code">docs/Phase2-Design-Document.pdf</td><td>مستند نهایی طراحی معماری، نمودارها و تحلیل SOLID</td></tr>
+        <tr><td class="code">README.md &amp; .gitignore</td><td>معرفی کامل، ساختار پروژه، نحوه اجرا و قوانین نادیده‌گیری</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="pn">۱۱</div>
+</section>
+</div>
+<script id="ed-script">
+(function(){
+'use strict';
+if(window.__edLoaded)return;window.__edLoaded=true;
+var NS='http://www.w3.org/2000/svg';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var fa=function(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]})};
+var r1=function(n){return Math.round(n*10)/10};
+var r4=function(n){return Math.round(n*10000)/10000};
+function E(t,a){var e=document.createElementNS(NS,t);for(var k in (a||{}))e.setAttribute(k,a[k]);return e}
+function T(x,y,s,c){var e=E('text',{x:x,y:y});if(c)e.setAttribute('class',c);if(c==='at2')e.setAttribute('xml:space','preserve');e.textContent=s;return e}
+var uid=function(){return 'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,5)};
+
+var root,defs,ui,ctxEl,ov,inp,pageSel,barH=100;
+var sel=[],selKind=null,tool='select',activeSvg=null,lastCell=null,editingEl=null,editBefore='',savedRange=null;
+var undoS=[],redoS=[],off=0,curRel='assoc',ctimer=null;
+var on=function(){return document.body.classList.contains('ed-on')};
+
+/* ---------- markers ---------- */
+var MK={arrow:[10,10,9,'M1 1L9 5L1 9',0],farrow:[10,10,9,'M0 0L10 5L0 10z',1],tri:[12,10,12,'M1 .6L12 5L1 9.4z',2],dia:[18,10,18,'M0 5L9 .5L18 5L9 9.5z',1],hdia:[18,10,18,'M0 5L9 .5L18 5L9 9.5z',2]};
+function mk(type,color){
+  color=toHex(color||'#2d3748');
+  var id='edm-'+type+'-'+color.replace('#','');
+  if(!defs.querySelector('#'+id)){
+    var c=MK[type];
+    var m=E('marker',{id:id,viewBox:'0 0 '+c[0]+' '+c[1],refX:c[2],refY:5,markerWidth:c[0],markerHeight:c[1],orient:'auto-start-reverse',markerUnits:'userSpaceOnUse'});
+    m.style.overflow='visible';
+    m.appendChild(E('path',{d:c[3],fill:c[4]===0?'none':(c[4]===1?color:'#fff'),stroke:color,'stroke-width':1.4,'stroke-linejoin':'round'}));
+    defs.querySelector('defs').appendChild(m);
+  }
+  return id;
+}
+function toHex(c){
+  if(!c)return '#000000';
+  if(/^#[0-9a-f]{6}$/i.test(c))return c.toLowerCase();
+  if(/^#[0-9a-f]{3}$/i.test(c))return ('#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3]).toLowerCase();
+  var m=c.match(/rgba?\((\d+)[ ,]+(\d+)[ ,]+(\d+)/);
+  if(m)return '#'+[m[1],m[2],m[3]].map(function(v){return ('0'+(+v).toString(16)).slice(-2)}).join('');
+  return '#000000';
+}
+var lc=function(l){return l.getAttribute('stroke')||'#2d3748'};
+function endType(l,a){
+  var m=l.getAttribute(a);if(!m||m==='none')return 'none';
+  var id=m.replace(/url\(#?|\)/g,'');var mm=id.match(/^edm-(\w+)-/);
+  if(mm)return mm[1];
+  if(/^re/.test(id))return 'tri';
+  if(/^ah/.test(id))return 'farrow';
+  return 'arrow';
+}
+function setEnd(l,a,t){if(t==='none'){l.removeAttribute(a);return}l.setAttribute(a,'url(#'+mk(t,lc(l))+')')}
+var REL={assoc:['انجمنی (Association)','none','none',0],dassoc:['انجمنی جهت‌دار','none','arrow',0],dep:['وابستگی (Dependency)','none','arrow',1],inh:['وراثت (Inheritance)','none','tri',0],real:['پیاده‌سازی (Realization)','none','tri',1],agg:['تجمیع (Aggregation)','hdia','none',0],comp:['ترکیب (Composition)','dia','none',0]};
+function relOf(l){
+  var s=endType(l,'marker-start'),e=endType(l,'marker-end'),d=!!l.getAttribute('stroke-dasharray');
+  for(var k in REL){var r=REL[k];if(r[1]===s&&r[2]===e&&!!r[3]===d)return k}
+  return 'custom';
+}
+function applyRel(l,k){var r=REL[k];setEnd(l,'marker-start',r[1]);setEnd(l,'marker-end',r[2]);if(r[3])l.setAttribute('stroke-dasharray','6 4');else l.removeAttribute('stroke-dasharray')}
+
+/* ---------- svg geometry helpers ---------- */
+function getT(g){var m=(g.getAttribute('transform')||'').match(/translate\(\s*(-?[\d.]+)[ ,]+(-?[\d.]+)/);return m?[+m[1],+m[2]]:[0,0]}
+function setT(g,x,y){g.setAttribute('transform','translate('+r1(x)+' '+r1(y)+')')}
+function shapeOf(g){return $(':scope>rect,:scope>ellipse',g)}
+function shapeBox(s){
+  if(s.tagName==='ellipse'){var rx=+s.getAttribute('rx'),ry=+s.getAttribute('ry'),cx=+s.getAttribute('cx'),cy=+s.getAttribute('cy');return{x:cx-rx,y:cy-ry,w:2*rx,h:2*ry}}
+  return{x:+s.getAttribute('x'),y:+s.getAttribute('y'),w:+s.getAttribute('width'),h:+s.getAttribute('height')};
+}
+function rectOf(g){var b=shapeBox(shapeOf(g)),t=getT(g);return{x:b.x+t[0],y:b.y+t[1],w:b.w,h:b.h}}
+function toSvg(svg,cx,cy){var p=svg.createSVGPoint();p.x=cx;p.y=cy;return p.matrixTransform(svg.getScreenCTM().inverse())}
+function clientPt(svg,x,y){var p=svg.createSVGPoint();p.x=x;p.y=y;return p.matrixTransform(svg.getScreenCTM())}
+function addA(el,a,d){el.setAttribute(a,r1((+el.getAttribute(a)||0)+d))}
+function isBg(el,svg){
+  if(el.tagName!=='rect'||el!==$(':scope>rect',svg))return false;
+  var vb=svg.viewBox&&svg.viewBox.baseVal;var W=vb&&vb.width?vb.width:+svg.getAttribute('width');
+  var f=el.getAttribute('fill')||'';
+  return +el.getAttribute('width')>=W*0.9&&(f.indexOf('url(')===0||f==='#fbfcfe');
+}
+function svgItem(t,svg){
+  var n=t;
+  while(n&&n.parentNode!==svg)n=n.parentNode;
+  if(!n||n.nodeType!==1)return null;
+  var tg=n.tagName.toLowerCase();
+  if(tg==='defs'||tg==='title'||tg==='desc'||tg==='style'||tg==='marker'||tg==='pattern')return null;
+  if(isBg(n,svg))return null;
+  return n;
+}
+function segDist(px,py,a,b,c,d){var dx=c-a,dy=d-b,l=dx*dx+dy*dy,t=l?Math.max(0,Math.min(1,((px-a)*dx+(py-b)*dy)/l)):0;return Math.hypot(px-(a+t*dx),py-(b+t*dy))}
+function nearLine(svg,cx,cy){
+  var best=null,bd=7;
+  $$(':scope>line',svg).forEach(function(l){
+    var p1=clientPt(svg,+l.getAttribute('x1'),+l.getAttribute('y1')),p2=clientPt(svg,+l.getAttribute('x2'),+l.getAttribute('y2'));
+    var d=segDist(cx,cy,p1.x,p1.y,p2.x,p2.y);if(d<bd){bd=d;best=l}
+  });
+  return best;
+}
+function boxAt(svg,cx,cy){
+  var L=document.elementsFromPoint(cx,cy);
+  for(var i=0;i<L.length;i++){var g=L[i].closest&&L[i].closest('g[data-id]');if(g&&g.ownerSVGElement===svg)return g}
+  return null;
+}
+function anchorFor(g,p){
+  var s=shapeOf(g),t=getT(g);
+  if(s.tagName==='ellipse'){
+    var cx=+s.getAttribute('cx')+t[0],cy=+s.getAttribute('cy')+t[1],rx=+s.getAttribute('rx'),ry=+s.getAttribute('ry');
+    var dx=p.x-cx,dy=p.y-cy,k=Math.sqrt(Math.pow(dx/rx,2)+Math.pow(dy/ry,2))||1;
+    return r4((cx+dx/k-(cx-rx))/(2*rx))+','+r4((cy+dy/k-(cy-ry))/(2*ry));
+  }
+  var R=rectOf(g),x=Math.min(Math.max(p.x,R.x),R.x+R.w),y=Math.min(Math.max(p.y,R.y),R.y+R.h);
+  var d=[x-R.x,R.x+R.w-x,y-R.y,R.y+R.h-y],m=Math.min.apply(null,d);
+  if(m===d[0])x=R.x;else if(m===d[1])x=R.x+R.w;else if(m===d[2])y=R.y;else y=R.y+R.h;
+  var u=(x-R.x)/R.w,v=(y-R.y)/R.h;
+  if(m===d[2]||m===d[3]){if(Math.abs(u-.5)*R.w<8)u=.5}else{if(Math.abs(v-.5)*R.h<8)v=.5}
+  return r4(u)+','+r4(v);
+}
+function setAnchor(l,k,g,p){l.setAttribute('data-n'+k,g.getAttribute('data-id'));l.setAttribute('data-a'+k,anchorFor(g,p))}
+function clearAnchor(l,k){l.removeAttribute('data-n'+k);l.removeAttribute('data-a'+k)}
+function reroute(svg){
+  $$(':scope>line',svg).forEach(function(l){
+    [1,2].forEach(function(k){
+      var n=l.getAttribute('data-n'+k);if(!n)return;
+      var g=svg.querySelector('g[data-id="'+n+'"]');
+      if(!g){clearAnchor(l,k);return}
+      var a=l.getAttribute('data-a'+k).split(',').map(Number),R=rectOf(g);
+      l.setAttribute('x'+k,r1(R.x+a[0]*R.w));l.setAttribute('y'+k,r1(R.y+a[1]*R.h));
+    });
+  });
+}
+function near(a,b){return Math.abs(a[0]-b[0])<0.7&&Math.abs(a[1]-b[1])<0.7}
+function prepSvg(svg){
+  if(svg.dataset.edn)return;svg.dataset.edn='1';
+  $$(':scope>g',svg).forEach(function(g){if(!g.getAttribute('data-id')&&$(':scope>rect',g)&&g.getAttribute('data-noid')!=='1')g.setAttribute('data-id',uid())});
+  var lines=$$(':scope>line',svg),polys=$$(':scope>polygon',svg);
+  lines.forEach(function(l){
+    var p1=[+l.getAttribute('x1'),+l.getAttribute('y1')],p2=[+l.getAttribute('x2'),+l.getAttribute('y2')];
+    polys.forEach(function(pg){
+      if(!pg.parentNode)return;
+      var pts=pg.getAttribute('points').trim().split(/\s+/).map(function(s){return s.split(',').map(Number)});
+      if(pts.length!==4)return;
+      var at=near(pts[0],p1)?'marker-start':(near(pts[0],p2)?'marker-end':null);
+      if(at){l.setAttribute(at,'url(#'+mk('dia',lc(l))+')');pg.parentNode.removeChild(pg)}
+    });
+    [1,2].forEach(function(k){
+      var p=k===1?p1:p2;
+      $$(':scope>g[data-id]',svg).some(function(g){
+        var R=rectOf(g);
+        if(p[0]<R.x-1.5||p[0]>R.x+R.w+1.5||p[1]<R.y-1.5||p[1]>R.y+R.h+1.5)return false;
+        var d=Math.min(Math.abs(p[0]-R.x),Math.abs(p[0]-R.x-R.w),Math.abs(p[1]-R.y),Math.abs(p[1]-R.y-R.h));
+        if(d>1.5)return false;
+        l.setAttribute('data-n'+k,g.getAttribute('data-id'));
+        l.setAttribute('data-a'+k,r4((p[0]-R.x)/R.w)+','+r4((p[1]-R.y)/R.h));
+        return true;
+      });
+    });
+  });
+}
+
+/* ---------- history ---------- */
+function snap(){return root.innerHTML}
+function commit(){
+  endMarks();
+  var s=snap();
+  if(undoS.length&&undoS[undoS.length-1]===s)return;
+  undoS.push(s);if(undoS.length>60)undoS.shift();
+  redoS=[];
+  try{localStorage.setItem('ed-auto:'+location.pathname,s)}catch(e){}
+  drawOv();
+}
+function commitSoon(){clearTimeout(ctimer);ctimer=setTimeout(commit,400)}
+function restore(s){
+  endEdit(true);root.innerHTML=s;$$('svg',root).forEach(prepSvg);
+  sel=[];selKind=null;activeSvg=null;lastCell=null;changed();refreshPages();
+}
+function doUndo(){clearTimeout(ctimer);commit();if(undoS.length<2)return;redoS.push(undoS.pop());restore(undoS[undoS.length-1])}
+function doRedo(){if(!redoS.length)return;var s=redoS.pop();undoS.push(s);restore(s)}
+function endMarks(){$$('.ed-target',root).forEach(function(n){n.classList.remove('ed-target')})}
+
+/* ---------- selection ---------- */
+function setSel(arr,kind){sel=arr;selKind=arr.length?kind:null;changed()}
+function changed(){drawOv();ctx()}
+function pageOf(n){return n&&n.closest?n.closest('section.page'):null}
+function curPage(){
+  if(sel.length&&pageOf(sel[0]))return pageOf(sel[0]);
+  var best=null,bv=-1,H=innerHeight;
+  $$('section.page',root).forEach(function(p){var r=p.getBoundingClientRect(),v=Math.min(r.bottom,H)-Math.max(r.top,barH);if(v>bv){bv=v;best=p}});
+  return best;
+}
+function curSvg(){
+  var p=curPage();if(!p)return null;
+  if(activeSvg&&activeSvg.isConnected&&pageOf(activeSvg)===p)return activeSvg;
+  var s=$$('svg',p)[0];
+  if(!s){
+    var pid='dt'+Date.now().toString(36);
+    var h='<svg viewBox="0 0 1055 560" width="1055" height="560" class="uml"><defs><pattern id="'+pid+'" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#fbfcfe"/><circle cx="2" cy="2" r="1" fill="#dde3ec"/></pattern></defs><rect width="1055" height="560" rx="10" fill="url(#'+pid+')" stroke="#cbd5e0"/></svg>';
+    var pn=$('.pn',p);if(pn)pn.insertAdjacentHTML('beforebegin',h);else p.insertAdjacentHTML('beforeend',h);
+    s=$$('svg',p)[0];prepSvg(s);
+  }
+  activeSvg=s;return s;
+}
+function htmlBlock(t){
+  if(!t||!t.closest)return null;
+  var b=t.closest('table,.cd,p,h1,h2,h4,.ed-item,.ph,.pn,.cv-chips,.cv-kicker,.cv-sub,.note,svg,.two>div,.cols,.cv-box');
+  return b&&b.closest('section.page')?b:null;
+}
+
+/* ---------- overlay ---------- */
+function box(l,t,w,h){var d=document.createElement('div');d.className='ed-box';d.style.cssText='left:'+l+'px;top:'+t+'px;width:'+w+'px;height:'+h+'px';ov.appendChild(d)}
+function handle(x,y,cls,fn){
+  var d=document.createElement('div');d.className='ed-h '+(cls||'');d.style.left=x+'px';d.style.top=y+'px';
+  if(cls==='mv')d.textContent='✥';
+  d.addEventListener('mousedown',function(e){e.preventDefault();e.stopPropagation();fn(e)});
+  ov.appendChild(d);
+}
+function drawOv(){
+  if(!ov)return;ov.textContent='';
+  if(!on()||!sel.length)return;
+  sel=sel.filter(function(n){return n.isConnected});
+  if(!sel.length)return;
+  sel.forEach(function(el){var r=el.getBoundingClientRect();box(r.left-2,r.top-2,r.width+4,r.height+4)});
+  if(sel.length!==1)return;
+  var el=sel[0];
+  if(selKind==='svg'){
+    var svg=el.ownerSVGElement;
+    if(el.tagName==='line'){
+      [1,2].forEach(function(k){var p=clientPt(svg,+el.getAttribute('x'+k),+el.getAttribute('y'+k));handle(p.x,p.y,'',function(ev){dragEnd(ev,el,k)})});
+    }else{
+      var s=el.tagName==='g'?shapeOf(el):((el.tagName==='rect'||el.tagName==='ellipse')?el:null);
+      if(s){var r=s.getBoundingClientRect();handle(r.right,r.bottom,'sq',function(ev){resizeSvg(ev,el,s)})}
+    }
+  }else{
+    var r=el.getBoundingClientRect();
+    handle(r.left,r.top,'mv',function(ev){moveHtml(ev,el)});
+    var rtl=getComputedStyle(el).direction==='rtl';
+    handle(rtl?r.left:r.right,r.bottom,'sq',function(ev){sizeHtml(ev,el)});
+  }
+}
+function drag(e,mv,up){
+  function m(ev){mv(ev)}
+  function u(ev){window.removeEventListener('mousemove',m,true);window.removeEventListener('mouseup',u,true);if(up)up(ev)}
+  window.addEventListener('mousemove',m,true);window.addEventListener('mouseup',u,true);
+}
+
+/* ---------- svg moving / resizing ---------- */
+function moveEl(el,dx,dy,set){
+  var t=el.tagName.toLowerCase(),svg=el.ownerSVGElement;
+  if(t==='line'){
+    [1,2].forEach(function(k){
+      var n=el.getAttribute('data-n'+k);
+      if(n){var b=svg.querySelector('g[data-id="'+n+'"]');if(!set||!set.has(b))clearAnchor(el,k)}
+    });
+    addA(el,'x1',dx);addA(el,'x2',dx);addA(el,'y1',dy);addA(el,'y2',dy);
+  }else if(t==='text'||t==='rect'||t==='image'||t==='foreignobject'){addA(el,'x',dx);addA(el,'y',dy)}
+  else if(t==='ellipse'||t==='circle'){addA(el,'cx',dx);addA(el,'cy',dy)}
+  else if(t==='polygon'||t==='polyline'){
+    el.setAttribute('points',el.getAttribute('points').trim().split(/\s+/).map(function(s){var p=s.split(',').map(Number);return r1(p[0]+dx)+','+r1(p[1]+dy)}).join(' '));
+  }else{var T0=getT(el);setT(el,T0[0]+dx,T0[1]+dy)}
+}
+function startMoveSvg(e,svg){
+  var sc=svg.getScreenCTM().a,sx=e.clientX,sy=e.clientY,ax=0,ay=0,moved=false,set=new Set(sel);
+  drag(e,function(ev){
+    if(!moved&&Math.hypot(ev.clientX-sx,ev.clientY-sy)<3)return;
+    moved=true;
+    var tx=(ev.clientX-sx)/sc,ty=(ev.clientY-sy)/sc;
+    sel.forEach(function(el){moveEl(el,tx-ax,ty-ay,set)});
+    ax=tx;ay=ty;reroute(svg);drawOv();
+  },function(){if(moved)commit()});
+}
+function dragEnd(e,l,k){
+  var svg=l.ownerSVGElement,last=null;
+  drag(e,function(ev){
+    var p=toSvg(svg,ev.clientX,ev.clientY);
+    endMarks();
+    var b=boxAt(svg,ev.clientX,ev.clientY);
+    if(b){b.classList.add('ed-target');var a=anchorFor(b,p).split(',').map(Number),R=rectOf(b);p={x:R.x+a[0]*R.w,y:R.y+a[1]*R.h}}
+    last=b;
+    l.setAttribute('x'+k,r1(p.x));l.setAttribute('y'+k,r1(p.y));drawOv();
+  },function(ev){
+    var p=toSvg(svg,ev.clientX,ev.clientY);
+    if(last)setAnchor(l,k,last,p);else clearAnchor(l,k);
+    endMarks();reroute(svg);drawOv();commit();
+  });
+}
+function resizeSvg(e,owner,s){
+  var svg=owner.ownerSVGElement,sc=svg.getScreenCTM().a,B=shapeBox(s),sx=e.clientX,sy=e.clientY;
+  var cls=owner.tagName==='g'&&!!$(':scope>text.at2',owner);
+  drag(e,function(ev){
+    var w=Math.max(50,B.w+(ev.clientX-sx)/sc),h=cls?B.h:Math.max(24,B.h+(ev.clientY-sy)/sc);
+    if(s.tagName==='ellipse'){s.setAttribute('rx',r1(w/2));s.setAttribute('ry',r1(h/2));s.setAttribute('cx',r1(B.x+w/2));s.setAttribute('cy',r1(B.y+h/2))}
+    else{s.setAttribute('width',r1(w));s.setAttribute('height',r1(h))}
+    if(owner.tagName==='g'){
+      $$(':scope>rect',owner).forEach(function(r){if(r!==s&&+r.getAttribute('height')===4)r.setAttribute('width',r1(w))});
+      $$(':scope>line',owner).forEach(function(l){if(Math.abs(+l.getAttribute('x1')-B.x)<0.5)l.setAttribute('x2',r1(B.x+w))});
+      $$(':scope>text.stt,:scope>text.cn',owner).forEach(function(t){t.setAttribute('x',r1(B.x+w/2))});
+      $$(':scope>text.ed-c',owner).forEach(function(t){t.setAttribute('x',r1(B.x+w/2));t.setAttribute('y',r1(B.y+h/2+4))});
+    }
+    reroute(svg);drawOv();
+  },function(){commit()});
+}
+
+/* ---------- class rows ---------- */
+function yOf(n){return +n.getAttribute(n.tagName==='line'?'y1':'y')}
+function shiftBelow(g,y0,dy){
+  $$(':scope>text,:scope>line',g).forEach(function(n){
+    if(yOf(n)>=y0){if(n.tagName==='line'){addA(n,'y1',dy);addA(n,'y2',dy)}else addA(n,'y',dy)}
+  });
+  var r=$(':scope>rect',g);addA(r,'height',dy);
+}
+function addRow(g,sec){
+  var r=$(':scope>rect',g),rx=+r.getAttribute('x'),w=+r.getAttribute('width');
+  var rows=$$(':scope>text.at2',g),seps=$$(':scope>line',g).filter(function(l){return Math.abs(+l.getAttribute('x1')-rx)<0.5}).sort(function(a,b){return yOf(a)-yOf(b)});
+  var s1=seps[0],s2=seps[1];if(!s1)return;
+  if(sec==='attr'){
+    var at=rows.filter(function(t){return !s2||yOf(t)<yOf(s2)});
+    var base=(at.length?Math.max.apply(null,at.map(yOf)):yOf(s1)+2)+12;
+    if(s2)shiftBelow(g,yOf(s2)-0.1,base+8-yOf(s2));
+    else addA(r,'height',12);
+    g.appendChild(T(rx+8,base,'- newField: String','at2'));
+  }else{
+    var ms=s2?rows.filter(function(t){return yOf(t)>yOf(s2)}):[];
+    var y;
+    if(!s2){
+      var last=rows.length?Math.max.apply(null,rows.map(yOf)):yOf(s1);
+      var sy=last+8;g.appendChild(E('line',{x1:rx,y1:sy,x2:rx+w,y2:sy,stroke:'#1a202c','stroke-width':1.2}));
+      y=sy+13;addA(r,'height',21);
+    }else{y=(ms.length?Math.max.apply(null,ms.map(yOf)):yOf(s2)+1)+12;addA(r,'height',12)}
+    g.appendChild(T(rx+8,y,'+ newMethod(): void','at2'));
+  }
+  reroute(g.ownerSVGElement);
+}
+function deleteRow(g,t){var y0=yOf(t);g.removeChild(t);shiftBelow(g,y0+1,-12);reroute(g.ownerSVGElement)}
+
+/* ---------- svg text input ---------- */
+function startSvgInput(t){
+  endEdit();var r=t.getBoundingClientRect();
+  inp.style.display='block';inp.style.left=Math.max(4,r.left-4)+'px';inp.style.top=Math.max(barH+2,r.top-6)+'px';
+  inp.style.minWidth=Math.max(r.width+40,140)+'px';inp.value=t.textContent;
+  inp.dir=/[؀-ۿ]/.test(t.textContent)?'rtl':'ltr';inp._t=t;inp.focus();inp.select();
+}
+function finishInput(ok){
+  var t=inp._t;if(!t)return;inp._t=null;inp.style.display='none';
+  if(!ok||inp.value===t.textContent)return;
+  var g=t.parentNode;
+  if(inp.value===''){
+    if(t.getAttribute('class')==='at2'&&g.tagName==='g')deleteRow(g,t);
+    else if(g.tagName==='svg'||g.tagName==='SVG')t.parentNode.removeChild(t);
+    else return;
+  }else t.textContent=inp.value;
+  drawOv();commit();
+}
+
+/* ---------- html editing ---------- */
+function startEdit(el){
+  if(editingEl===el)return;endEdit();
+  editingEl=el;editBefore=el.innerHTML;
+  el.setAttribute('contenteditable','true');el.setAttribute('spellcheck','false');el.classList.add('ed-editing');el.focus();
+  el.addEventListener('blur',blurEd);ctx();drawOv();
+}
+function blurEd(){endEdit()}
+function endEdit(silent){
+  if(!editingEl)return;
+  var el=editingEl;editingEl=null;
+  el.removeEventListener('blur',blurEd);
+  el.removeAttribute('contenteditable');el.removeAttribute('spellcheck');el.classList.remove('ed-editing');
+  if(!el.getAttribute('class'))el.removeAttribute('class');
+  if(!silent&&el.innerHTML!==editBefore)commit();
+  ctx();
+}
+document.addEventListener('selectionchange',function(){
+  var s=getSelection();
+  if(editingEl&&s.rangeCount&&editingEl.contains(s.anchorNode))savedRange=s.getRangeAt(0).cloneRange();
+});
+function fmt(cmd,val){
+  if(!editingEl)return;
+  editingEl.focus();
+  if(savedRange){var s=getSelection();s.removeAllRanges();s.addRange(savedRange)}
+  document.execCommand('styleWithCSS',false,false);
+  document.execCommand(cmd,false,val);
+}
+function fmtSize(px){
+  fmt('fontSize','7');
+  $$('font[size="7"]',editingEl).forEach(function(f){var s=document.createElement('span');s.style.fontSize=px+'px';s.innerHTML=f.innerHTML;f.parentNode.replaceChild(s,f)});
+}
+
+/* ---------- html moving ---------- */
+function setTr(el,x,y){el.dataset.tx=x;el.dataset.ty=y;el.style.transform='translate('+x+'px,'+y+'px)'}
+function moveHtml(e,el){
+  var tx0=+el.dataset.tx||0,ty0=+el.dataset.ty||0,sx=e.clientX,sy=e.clientY;
+  drag(e,function(ev){setTr(el,tx0+ev.clientX-sx,ty0+ev.clientY-sy);drawOv()},function(ev){
+    if(el.classList.contains('cd'))dropCard(el,ev);
+    commit();drawOv();
+  });
+}
+function dropCard(el,ev){
+  var r=el.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  var L=document.elementsFromPoint(cx,cy),col=null,other=null;
+  L.forEach(function(n){
+    if(n===el)return;
+    if(!col&&n.classList&&n.classList.contains('col'))col=n;
+    if(!other&&n.classList&&n.classList.contains('cd')&&n!==el)other=n;
+  });
+  if(!col)return;
+  if(other&&other.parentNode===col){var o=other.getBoundingClientRect();if(cy<o.top+o.height/2)col.insertBefore(el,other);else col.insertBefore(el,other.nextSibling)}
+  else col.appendChild(el);
+  setTr(el,0,0);el.style.transform='';delete el.dataset.tx;delete el.dataset.ty;
+}
+function sizeHtml(e,el){
+  var w0=el.getBoundingClientRect().width,sx=e.clientX,rtl=getComputedStyle(el).direction==='rtl';
+  drag(e,function(ev){var d=rtl?sx-ev.clientX:ev.clientX-sx;el.style.width=Math.max(40,w0+d)+'px';drawOv()},function(){commit()});
+}
+
+/* ---------- insert ---------- */
+function center(svg){
+  var r=svg.getBoundingClientRect();
+  var cx=Math.min(Math.max(innerWidth/2,r.left+60),r.right-60),cy=Math.min(Math.max((innerHeight+barH)/2,r.top+60),r.bottom-60);
+  var p=toSvg(svg,cx,cy);off=(off+22)%110;return{x:p.x+off-55,y:p.y+off-55};
+}
+function putSvg(svg,el){svg.appendChild(el);setSel([el],'svg');commit()}
+function newClass(kind){
+  var svg=curSvg();if(!svg)return;var P=center(svg),w=230,x=Math.round(P.x-w/2),y=Math.round(P.y-40);
+  var C={'class':['«Entity»','#2b6cb0','NewClass'],'interface':['«interface»','#b7791f','NewInterface'],'enum':['«Enum»','#6b46c1','NewEnum']}[kind];
+  var g=E('g',{'data-id':uid()});
+  g.appendChild(E('rect',{x:x,y:y,width:w,height:kind==='enum'?57:78,fill:'#fff',stroke:'#1a202c','stroke-width':1.5}));
+  g.appendChild(E('rect',{x:x,y:y,width:w,height:4,fill:C[1]}));
+  g.appendChild(T(x+w/2,y+15,C[0],'stt'));g.appendChild(T(x+w/2,y+29,C[2],'cn'));
+  g.appendChild(E('line',{x1:x,y1:y+34,x2:x+w,y2:y+34,stroke:'#1a202c','stroke-width':1.2}));
+  g.appendChild(T(x+8,y+48,kind==='enum'?'VALUE_ONE':'- field: String','at2'));
+  if(kind!=='enum'){
+    g.appendChild(E('line',{x1:x,y1:y+56,x2:x+w,y2:y+56,stroke:'#1a202c','stroke-width':1.2}));
+    g.appendChild(T(x+8,y+69,'+ method(): void','at2'));
+  }
+  putSvg(svg,g);
+}
+function labelG(shape,label,cx,cy){
+  var g=E('g',{'data-id':uid()});g.appendChild(shape);
+  var t=T(cx,cy+4,label,'ed-t ed-c');t.setAttribute('data-mid','1');g.appendChild(t);return g;
+}
+function newShape(kind){
+  var svg=curSvg();if(!svg)return;var P=center(svg),x=Math.round(P.x),y=Math.round(P.y),g;
+  if(kind==='note'){
+    g=E('g',{'data-id':uid()});
+    g.appendChild(E('rect',{x:x,y:y,width:160,height:70,fill:'#fffbe6',stroke:'#b7791f','stroke-width':1.2}));
+    g.appendChild(E('path',{d:'M'+(x+140)+' '+y+'L'+(x+160)+' '+(y+20)+'L'+(x+140)+' '+(y+20)+'z',fill:'#f6e7a8',stroke:'#b7791f','stroke-width':1}));
+    g.appendChild(T(x+10,y+40,'یادداشت','ed-t'));
+  }else if(kind==='rect'){
+    g=labelG(E('rect',{x:x,y:y,width:150,height:60,fill:'#fff',stroke:'#1a202c','stroke-width':1.5,rx:4}),'Package / Component',x+75,y+30);
+  }else if(kind==='ellipse'){
+    g=labelG(E('ellipse',{cx:x+80,cy:y+35,rx:80,ry:35,fill:'#fff',stroke:'#1a202c','stroke-width':1.5}),'Use Case',x+80,y+35);
+  }else if(kind==='actor'){
+    g=E('g',{'data-id':uid()});
+    g.appendChild(E('rect',{x:x,y:y,width:50,height:96,fill:'none',stroke:'none'}));
+    var s={stroke:'#1a202c','stroke-width':1.6,fill:'none'};
+    var c=E('circle',{cx:x+25,cy:y+12,r:11});for(var k in s)c.setAttribute(k,s[k]);g.appendChild(c);
+    [[x+25,y+23,x+25,y+55],[x+5,y+34,x+45,y+34],[x+25,y+55,x+7,y+80],[x+25,y+55,x+43,y+80]].forEach(function(a){var l=E('line',{x1:a[0],y1:a[1],x2:a[2],y2:a[3]});for(var k in s)l.setAttribute(k,s[k]);g.appendChild(l)});
+    g.appendChild(T(x+25,y+94,'Actor','ed-t ed-c'));
+  }else if(kind==='text'){
+    var t=T(x,y,'متن جدید','ed-t');putSvg(svg,t);setTimeout(function(){startSvgInput(t)},50);return;
+  }
+  putSvg(svg,g);
+}
+function insertTarget(){
+  if(selKind==='html'&&sel.length&&sel[0].tagName!=='svg'&&sel[0].closest('section.page')&&!sel[0].classList.contains('ed-item'))return{ref:sel[0],pos:'afterend'};
+  var p=curPage();if(!p)return null;var pn=$('.pn',p);
+  return pn?{ref:pn,pos:'beforebegin'}:{ref:p,pos:'beforeend'};
+}
+function addHtml(html){
+  var t=insertTarget();if(!t)return;
+  var tmp=document.createElement('div');tmp.innerHTML=html;var n=tmp.firstElementChild;
+  t.ref.insertAdjacentElement(t.pos,n);setSel([n],'html');commit();n.scrollIntoView({block:'nearest'});return n;
+}
+function addFloat(inner,w){
+  var p=curPage();if(!p)return;var pr=p.getBoundingClientRect();
+  var d=document.createElement('div');d.className='ed-item';
+  d.style.left=Math.max(20,Math.min(pr.width-w-20,pr.width/2-w/2+off))+'px';d.style.top=Math.max(60,Math.min(pr.height-120,(innerHeight/2-pr.top)+off))+'px';d.style.width=w+'px';
+  d.innerHTML=inner;var pn=$('.pn',p);p.insertBefore(d,pn);setSel([d],'html');commit();return d;
+}
+
+/* ---------- pages ---------- */
+function pages(){return $$('section.page',root)}
+function renum(){pages().forEach(function(p,i){var n=$('.pn',p);if(n)n.textContent=fa(i+1)})}
+function refreshPages(){
+  if(!pageSel)return;pageSel.textContent='';
+  var o=document.createElement('option');o.value='';o.textContent='برو به صفحه…';pageSel.appendChild(o);
+  pages().forEach(function(p,i){
+    var h=$('h2',p),s=$$('.ph span',p)[1];var o=document.createElement('option');o.value=i;
+    o.textContent=fa(i+1)+' — '+((h&&h.textContent)||(s&&s.textContent)||'').slice(0,34);pageSel.appendChild(o);
+  });
+}
+function pageHTML(kind){
+  var h0=($('.ph span',root)||{}).textContent||'';
+  var head='<div class="ph"><span>'+h0+'</span><span>'+(kind==='diagram'?'نمودار جدید':'صفحه جدید')+'</span></div>';
+  var body='';
+  if(kind==='diagram'){
+    var pid='dt'+Date.now().toString(36);
+    body='<h2>عنوان نمودار</h2><svg viewBox="0 0 1055 610" width="1055" height="610" class="uml"><defs><pattern id="'+pid+'" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#fbfcfe"/><circle cx="2" cy="2" r="1" fill="#dde3ec"/></pattern></defs><rect width="1055" height="610" rx="10" fill="url(#'+pid+')" stroke="#cbd5e0"/></svg>';
+  }else if(kind==='text')body='<h2>عنوان بخش</h2><p>متن را اینجا بنویسید. برای ویرایش روی آن دوبار کلیک کنید.</p>';
+  return '<section class="page">'+head+body+'<div class="pn"></div></section>';
+}
+function addPage(kind){
+  var p=curPage();var h=pageHTML(kind);
+  if(p)p.insertAdjacentHTML('afterend',h);else root.insertAdjacentHTML('beforeend',h);
+  var n=p?p.nextElementSibling:root.lastElementChild;
+  $$('svg',n).forEach(prepSvg);renum();refreshPages();setSel([],null);commit();n.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function dupPage(){
+  var p=curPage();if(!p)return;var c=p.cloneNode(true);
+  $$('.ed-editing',c).forEach(function(n){n.classList.remove('ed-editing');n.removeAttribute('contenteditable')});
+  p.parentNode.insertBefore(c,p.nextSibling);renum();refreshPages();commit();c.scrollIntoView({behavior:'smooth',block:'start'});
+}
+function delPage(){
+  var p=curPage();if(!p)return;
+  if(pages().length<2){alert('حداقل یک صفحه باید بماند.');return}
+  if(!confirm('این صفحه حذف شود؟ (با Undo برمی‌گردد)'))return;
+  p.parentNode.removeChild(p);setSel([],null);renum();refreshPages();commit();
+}
+function movePage(d){
+  var p=curPage();if(!p)return;
+  if(d<0&&p.previousElementSibling)p.parentNode.insertBefore(p,p.previousElementSibling);
+  else if(d>0&&p.nextElementSibling)p.parentNode.insertBefore(p.nextElementSibling,p);
+  else return;
+  renum();refreshPages();commit();p.scrollIntoView({block:'start'});
+}
+
+/* ---------- selection actions ---------- */
+function delSel(){
+  if(!sel.length)return;
+  sel.forEach(function(el){
+    if(selKind==='svg'){
+      var svg=el.ownerSVGElement;
+      if(el.tagName==='g'&&el.getAttribute('data-id')){
+        var id=el.getAttribute('data-id');
+        $$(':scope>line',svg).forEach(function(l){[1,2].forEach(function(k){if(l.getAttribute('data-n'+k)===id)clearAnchor(l,k)})});
+      }
+    }
+    el.parentNode.removeChild(el);
+  });
+  setSel([],null);commit();
+}
+function dupSel(){
+  if(!sel.length)return;var out=[];
+  sel.forEach(function(el){
+    var c=el.cloneNode(true);
+    if(selKind==='svg'){
+      if(c.tagName==='g'&&c.getAttribute('data-id'))c.setAttribute('data-id',uid());
+      if(c.tagName==='line'){clearAnchor(c,1);clearAnchor(c,2)}
+      el.parentNode.appendChild(c);moveEl(c,16,16,null);
+    }else{
+      c.classList.remove('ed-editing');c.removeAttribute('contenteditable');
+      el.parentNode.insertBefore(c,el.nextSibling);
+      setTr(c,(+el.dataset.tx||0)+14,(+el.dataset.ty||0)+14);
+    }
+    out.push(c);
+  });
+  setSel(out,selKind);commit();
+}
+function zOrder(front){
+  sel.forEach(function(el){
+    var svg=el.ownerSVGElement;
+    if(front)svg.appendChild(el);
+    else{var f=$$(':scope>*',svg).find(function(n){return n.tagName!=='defs'&&!isBg(n,svg)});svg.insertBefore(el,f)}
+  });
+  commit();
+}
+function alignSel(mode){
+  if(sel.length<2)return;var svg=sel[0].ownerSVGElement,sc=svg.getScreenCTM().a;
+  var R=sel.map(function(e){return e.getBoundingClientRect()});
+  var L=Math.min.apply(null,R.map(function(r){return r.left})),Rr=Math.max.apply(null,R.map(function(r){return r.right}));
+  var Tp=Math.min.apply(null,R.map(function(r){return r.top})),Bt=Math.max.apply(null,R.map(function(r){return r.bottom}));
+  var set=new Set(sel);
+  sel.forEach(function(el,i){
+    var r=R[i],dx=0,dy=0;
+    if(mode==='l')dx=L-r.left;else if(mode==='r')dx=Rr-r.right;else if(mode==='c')dx=(L+Rr)/2-(r.left+r.right)/2;
+    else if(mode==='t')dy=Tp-r.top;else if(mode==='b')dy=Bt-r.bottom;else if(mode==='m')dy=(Tp+Bt)/2-(r.top+r.bottom)/2;
+    moveEl(el,dx/sc,dy/sc,set);
+  });
+  reroute(svg);drawOv();commit();
+}
+function moveBlock(d){
+  var el=sel[0];if(!el)return;
+  var s=d<0?el.previousElementSibling:el.nextElementSibling;
+  if(!s||s.classList.contains('ph')||s.classList.contains('pn'))return;
+  if(d<0)el.parentNode.insertBefore(el,s);else el.parentNode.insertBefore(s,el);
+  commit();
+}
+function toPage(){
+  var el=sel[0];if(!el)return;
+  var n=prompt('انتقال به کدام صفحه؟ (شماره‌ی صفحه، از ۱ تا '+pages().length+')');
+  var i=parseInt(String(n||'').replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)}),10)-1;
+  var P=pages()[i];if(!P)return;
+  var pn=$('.pn',P);el.classList.contains('ed-item')?P.insertBefore(el,pn):P.insertBefore(el,pn);
+  setTr(el,0,0);el.style.transform='';delete el.dataset.tx;delete el.dataset.ty;commit();el.scrollIntoView({block:'center'});drawOv();
+}
+function tableOp(op){
+  var c=lastCell&&lastCell.isConnected?lastCell:null,tb=sel[0];
+  if(!c||tb.tagName!=='TABLE'){alert('اول روی یکی از خانه‌های جدول کلیک کنید.');return}
+  var tr=c.parentNode,ri=Array.prototype.indexOf.call(tr.parentNode.children,tr),ci=Array.prototype.indexOf.call(tr.children,c);
+  var rows=$$('tr',tb);
+  if(op==='ar'){var n=tr.cloneNode(true);$$('td,th',n).forEach(function(x){x.textContent='…'});tr.parentNode.insertBefore(n,tr.nextSibling)}
+  else if(op==='dr'){if(rows.length>1)tr.parentNode.removeChild(tr)}
+  else if(op==='ac'){rows.forEach(function(r){var x=document.createElement(r.children[ci].tagName);x.textContent='…';r.insertBefore(x,r.children[ci].nextSibling)})}
+  else if(op==='dc'){if(tr.children.length>1)rows.forEach(function(r){if(r.children[ci])r.removeChild(r.children[ci])})}
+  lastCell=null;commit();drawOv();
+}
+
+/* ---------- context toolbar ---------- */
+function Bt(txt,fn,cls,title){var b=document.createElement('button');b.textContent=txt;if(cls)b.className=cls;if(title)b.title=title;b.onclick=fn;return b}
+function Sl(opts,val,fn){var s=document.createElement('select');opts.forEach(function(o){var e=document.createElement('option');e.value=o[0];e.textContent=o[1];if(String(o[0])===String(val))e.selected=true;s.appendChild(e)});s.onchange=function(){fn(s.value)};return s}
+function Nm(val,fn,min,max,step){var i=document.createElement('input');i.type='number';i.value=val;if(min!=null)i.min=min;if(max!=null)i.max=max;if(step)i.step=step;i.oninput=function(){fn(+i.value)};i.onchange=function(){commit()};return i}
+function Cl(val,fn,onchange){var i=document.createElement('input');i.type='color';i.value=toHex(val);i.oninput=function(){fn(i.value)};i.onchange=onchange||function(){commit()};return i}
+function Lb(txt){var l=document.createElement('label');for(var i=1;i<arguments.length;i++)l.appendChild(arguments[i]);l.insertBefore(document.createTextNode(txt+' '),l.firstChild);return l}
+function Gp(label){var g=document.createElement('span');g.className='g';if(label){var s=document.createElement('span');s.className='gl';s.textContent=label;g.appendChild(s)}for(var i=1;i<arguments.length;i++)g.appendChild(arguments[i]);return g}
+function hint(t){var s=document.createElement('span');s.className='hint';s.textContent=t;return s}
+
+function ctx(){
+  if(!ctxEl)return;ctxEl.textContent='';
+  var A=function(){for(var i=0;i<arguments.length;i++)ctxEl.appendChild(arguments[i])};
+  if(!on())return;
+  if(editingEl){
+    var cc=Cl('#000000',function(v){fmt('foreColor',v)},function(){});
+    var hc=Cl('#ffff00',function(v){fmt('hiliteColor',v)},function(){});
+    A(Gp('قالب متن',Bt('B',function(){fmt('bold')}),Bt('I',function(){fmt('italic')}),Bt('U',function(){fmt('underline')}),Lb('رنگ',cc),Lb('هایلایت',hc),
+      Sl([['','اندازه…'],[10,10],[12,12],[14,14],[16,16],[20,20],[26,26],[34,34]],'',function(v){if(v)fmtSize(v)}),
+      Bt('پاک کردن قالب',function(){fmt('removeFormat')})),hint('Esc یا کلیک بیرون = پایان ویرایش'));
+    return;
+  }
+  if(!sel.length){A(hint('کلیک = انتخاب · دوبار کلیک روی متن = ویرایش · Shift+کلیک = انتخاب چندتایی · کشیدن روی پس‌زمینه‌ی نمودار = انتخاب ناحیه · روی ✥ بکشید تا بلوک‌های متنی جابه‌جا شوند'));return}
+  if(selKind==='svg')ctxSvg(A);else ctxHtml(A);
+}
+function fillT(el){
+  if(el.tagName==='g'){var bar=$$(':scope>rect',el).find(function(r){return +r.getAttribute('height')===4});return bar||shapeOf(el)}
+  return el;
+}
+function strokeT(el){return el.tagName==='g'?shapeOf(el):el}
+function ctxSvg(A){
+  var one=sel.length===1?sel[0]:null,tg=one&&one.tagName;
+  if(tg==='line'){
+    var rel=relOf(one);
+    var ends=[['none','بدون'],['arrow','پیکان باز'],['farrow','پیکان توپر'],['tri','مثلث توخالی'],['dia','لوزی توپر'],['hdia','لوزی توخالی']];
+    A(Gp('نوع رابطه',Sl([['custom','سفارشی']].concat(Object.keys(REL).map(function(k){return [k,REL[k][0]]})),rel,function(v){if(v!=='custom'){applyRel(one,v);commit()}})));
+    A(Gp('سر خط',Sl(ends,endType(one,'marker-start'),function(v){setEnd(one,'marker-start',v);commit()})));
+    A(Gp('ته خط',Sl(ends,endType(one,'marker-end'),function(v){setEnd(one,'marker-end',v);commit()})));
+    A(Gp('',Bt('⇄ معکوس',function(){
+      var s=endType(one,'marker-start'),e=endType(one,'marker-end');setEnd(one,'marker-start',e);setEnd(one,'marker-end',s);
+      var t=[1,2].map(function(k){return [one.getAttribute('x'+k),one.getAttribute('y'+k),one.getAttribute('data-n'+k),one.getAttribute('data-a'+k)]});
+      [1,2].forEach(function(k){var v=t[2-k];one.setAttribute('x'+k,v[0]);one.setAttribute('y'+k,v[1]);if(v[2]){one.setAttribute('data-n'+k,v[2]);one.setAttribute('data-a'+k,v[3])}else clearAnchor(one,k)});
+      commit();drawOv();
+    }),Lb('خط‌چین',(function(){var c=document.createElement('input');c.type='checkbox';c.checked=!!one.getAttribute('stroke-dasharray');c.onchange=function(){if(c.checked)one.setAttribute('stroke-dasharray','6 4');else one.removeAttribute('stroke-dasharray');commit()};return c})())));
+    A(Gp('ظاهر',Lb('رنگ',Cl(lc(one),function(v){one.setAttribute('stroke',v);setEnd(one,'marker-start',endType(one,'marker-start'));setEnd(one,'marker-end',endType(one,'marker-end'))})),Lb('ضخامت',Nm(one.getAttribute('stroke-width')||1.6,function(v){one.setAttribute('stroke-width',v)},0.5,10,0.2))));
+  }else if(tg==='text'){
+    var cs=getComputedStyle(one);
+    A(Gp('متن',Lb('رنگ',Cl(one.getAttribute('fill')||cs.fill,function(v){one.setAttribute('fill',v)})),
+      Lb('اندازه',Nm(parseFloat(cs.fontSize)||12,function(v){one.style.fontSize=v+'px'},6,80,1)),
+      Bt('B',function(){one.style.fontWeight=one.style.fontWeight==='700'?'':'700';commit()}),
+      Sl([['start','چپ‌چین'],['middle','وسط'],['end','راست‌چین']],one.style.textAnchor||cs.textAnchor,function(v){one.style.textAnchor=v;commit()}),
+      Bt('ویرایش متن',function(){startSvgInput(one)})));
+  }else{
+    var ft=fillT(sel[0]),st=strokeT(sel[0]);
+    if(ft&&ft.getAttribute&&sel.every(function(x){return x.tagName!=='line'})){
+      A(Gp('رنگ',Lb('پر',Cl(ft.getAttribute('fill')==='none'?'#ffffff':ft.getAttribute('fill'),function(v){sel.forEach(function(x){var f=fillT(x);if(f)f.setAttribute('fill',v)})})),
+        Lb('حاشیه',Cl(st.getAttribute('stroke')||'#1a202c',function(v){sel.forEach(function(x){var s=strokeT(x);if(s)s.setAttribute('stroke',v)})}))));
+    }
+  }
+  if(one&&tg==='g'&&$(':scope>text.at2',one)){
+    A(Gp('کلاس',Bt('+ ویژگی',function(){addRow(one,'attr');drawOv();commit()}),Bt('+ متد',function(){addRow(one,'method');drawOv();commit()}),hint('حذف سطر: متنش را خالی کنید')));
+  }
+  if(sel.length>1)A(Gp('تراز',Bt('⇤',function(){alignSel('l')},'','چپ'),Bt('↔',function(){alignSel('c')},'','وسط افقی'),Bt('⇥',function(){alignSel('r')},'','راست'),Bt('⤒',function(){alignSel('t')},'','بالا'),Bt('↕',function(){alignSel('m')},'','وسط عمودی'),Bt('⤓',function(){alignSel('b')},'','پایین')));
+  A(Gp('',Bt('به جلو',function(){zOrder(true)}),Bt('به عقب',function(){zOrder(false)}),Bt('کپی',dupSel),Bt('حذف',delSel,'danger')));
+}
+function ctxHtml(A){
+  var el=sel[0],cs=getComputedStyle(el);
+  var colorIn=Cl(cs.color,function(v){el.style.color=v}),bgIn=Cl(cs.backgroundColor==='rgba(0, 0, 0, 0)'?'#ffffff':cs.backgroundColor,function(v){el.style.background=v});
+  var sz=Nm(parseFloat(cs.fontSize)||12,function(v){el.style.fontSize=v+'px'},6,120,0.5);
+  A(Gp('متن بلوک',Lb('رنگ',colorIn),Lb('پس‌زمینه',bgIn),Lb('اندازه',sz),
+    Bt('B',function(){el.style.fontWeight=el.style.fontWeight==='700'?'':'700';commit()}),
+    Sl([['','تراز'],['right','راست'],['center','وسط'],['left','چپ'],['justify','دوطرفه']],el.style.textAlign,function(v){el.style.textAlign=v;commit()}),
+    Sl([['','جهت'],['rtl','راست‌به‌چپ'],['ltr','چپ‌به‌راست']],el.getAttribute('dir')||'',function(v){if(v)el.setAttribute('dir',v);else el.removeAttribute('dir');commit();drawOv()})));
+  A(Gp('چیدمان',Bt('▲ بالاتر',function(){moveBlock(-1)}),Bt('▼ پایین‌تر',function(){moveBlock(1)}),Bt('انتقال به صفحه…',toPage),Bt('ریست جابه‌جایی',function(){setTr(el,0,0);el.style.transform='';el.style.width='';delete el.dataset.tx;delete el.dataset.ty;commit();drawOv()})));
+  if(el.tagName==='TABLE')A(Gp('جدول',Bt('+ ردیف',function(){tableOp('ar')}),Bt('− ردیف',function(){tableOp('dr')}),Bt('+ ستون',function(){tableOp('ac')}),Bt('− ستون',function(){tableOp('dc')}),hint('اول روی یک خانه کلیک کنید')));
+  A(Gp('',Bt('ویرایش متن',function(){var t=lastCell&&el.contains(lastCell)?lastCell:(el.tagName==='SVG'||el.tagName==='svg'?null:el);if(t)startEdit(t)}),Bt('کپی',dupSel),Bt('حذف',delSel,'danger')));
+}
+
+/* ---------- UI build ---------- */
+function buildUI(){
+  ui=document.createElement('div');ui.id='ed-ui';
+  var r1e=document.createElement('div');r1e.className='row';
+  var r2e=document.createElement('div');r2e.className='row edit-only';
+  ctxEl=document.createElement('div');ctxEl.id='ed-ctx';ctxEl.className='row edit-only';
+  var tgl=Bt('✎ حالت ویرایش',function(){setOn(!on())},'on');tgl.id='ed-tgl';
+  pageSel=Sl([['','برو به صفحه…']],'',function(v){if(v!==''){var p=pages()[+v];if(p)p.scrollIntoView({behavior:'smooth',block:'start'});pageSel.value=''}});
+  var eo=function(n){n.classList.add('edit-only');return n};
+  r1e.appendChild(Gp('',tgl));
+  var g=Gp('',eo(Bt('↶ واگرد',doUndo)),eo(Bt('↷ ازنو',doRedo)));g.classList.add('edit-only');r1e.appendChild(g);
+  r1e.appendChild(Gp('فایل',Bt('💾 ذخیره HTML',saveHTML),Bt('🖨 چاپ / PDF',function(){endEdit();setSel([],null);window.print()}),eo(Bt('بازیابی خودکار',autoRestore)),Bt('؟ راهنما',function(){$('#ed-help').style.display='flex'})));
+  var pg=Gp('صفحه',Bt('+ نمودار',function(){addPage('diagram')}),Bt('+ متنی',function(){addPage('text')}),Bt('+ خالی',function(){addPage('blank')}),Bt('کپی',dupPage),Bt('▲',function(){movePage(-1)},'','بالا'),Bt('▼',function(){movePage(1)},'','پایین'),pageSel,Bt('حذف',delPage,'danger'));
+  pg.classList.add('edit-only');r1e.appendChild(pg);
+  r2e.appendChild(Gp('درج در نمودار',Bt('کلاس',function(){newClass('class')}),Bt('اینترفیس',function(){newClass('interface')}),Bt('Enum',function(){newClass('enum')}),Bt('یادداشت',function(){newShape('note')}),Bt('مستطیل',function(){newShape('rect')}),Bt('بیضی',function(){newShape('ellipse')}),Bt('Actor',function(){newShape('actor')}),Bt('متن',function(){newShape('text')})));
+  var relS=Sl(Object.keys(REL).map(function(k){return [k,REL[k][0]]}),curRel,function(v){curRel=v});
+  var lt=Bt('✏ رسم خط',function(){setTool(tool==='line'?'select':'line')});lt.id='ed-line';
+  r2e.appendChild(Gp('فلش / رابطه',relS,lt,hint('از «کل» به «جزء»؛ روی کلاس‌ها رها کنید تا بچسبد')));
+  r2e.appendChild(Gp('درج در صفحه',Bt('متن',function(){addHtml('<p>متن جدید — دوبار کلیک کنید و بنویسید.</p>')}),Bt('عنوان',function(){addHtml('<h2>عنوان جدید</h2>')}),Bt('جدول',function(){addHtml('<table class="tb"><tr><th>ستون ۱</th><th>ستون ۲</th><th>ستون ۳</th></tr><tr><td>…</td><td>…</td><td>…</td></tr><tr><td>…</td><td>…</td><td>…</td></tr></table>')}),Bt('کادر شناور',function(){addFloat('<p>متن شناور</p>',260)}),Bt('تصویر',pickImage)));
+  ui.appendChild(r1e);ui.appendChild(r2e);ui.appendChild(ctxEl);document.body.appendChild(ui);
+  ui.addEventListener('mousedown',function(e){if(e.target.closest('button'))e.preventDefault()});
+  ov=document.createElement('div');ov.id='ed-ov';document.body.appendChild(ov);
+  inp=document.createElement('input');inp.id='ed-input';document.body.appendChild(inp);
+  inp.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();finishInput(true)}else if(e.key==='Escape'){finishInput(false)}e.stopPropagation()});
+  inp.addEventListener('blur',function(){finishInput(true)});
+  var hp=document.createElement('div');hp.id='ed-help';
+  hp.innerHTML='<div class="box"><h3>راهنمای ویرایشگر</h3><ul>'+
+  '<li><b>متن:</b> روی هر متن (صفحه یا داخل نمودار) <kbd>دوبار کلیک</kbd> کنید و بنویسید. هنگام ویرایش نوار ابزار B / I / U / رنگ / اندازه ظاهر می‌شود.</li>'+
+  '<li><b>انتخاب:</b> کلیک؛ <kbd>Shift</kbd>+کلیک برای چندتایی؛ کشیدن روی پس‌زمینه‌ی نمودار برای انتخاب ناحیه.</li>'+
+  '<li><b>جابه‌جایی:</b> در نمودار، شکل را بکشید (فلش‌های چسبیده دنبالش می‌آیند). برای بلوک‌های متنی/جدول/کارت از دسته‌ی ✥ استفاده کنید؛ کارت کلاس را می‌توانید به ستون دیگر بیندازید. کلیدهای جهت‌نما ۱ پیکسل و با Shift ده پیکسل جابه‌جا می‌کنند.</li>'+
+  '<li><b>اندازه:</b> دستگیره‌ی مربع گوشه‌ی پایین.</li>'+
+  '<li><b>فلش‌های UML:</b> نوع رابطه را انتخاب کنید و «رسم خط» را بزنید؛ از شکل مبدأ تا شکل مقصد بکشید. بعداً با انتخاب خط می‌توانید نوع سر و ته (پیکان، مثلث توخالی، لوزی توپر/توخالی)، خط‌چین، رنگ و ضخامت را عوض کنید و دو سر را بکشید.</li>'+
+  '<li><b>کلاس:</b> درج کلاس / اینترفیس / Enum؛ با «+ ویژگی» و «+ متد» سطر اضافه کنید؛ متن سطر را خالی کنید تا حذف شود.</li>'+
+  '<li><b>صفحه:</b> افزودن صفحه‌ی نمودار/متنی/خالی، کپی، حذف، جابه‌جایی؛ شماره‌ی صفحه‌ها خودکار اصلاح می‌شود.</li>'+
+  '<li><b>میانبرها:</b> <kbd>Ctrl+Z</kbd> واگرد، <kbd>Ctrl+Y</kbd> ازنو، <kbd>Ctrl+D</kbd> کپی، <kbd>Delete</kbd> حذف، <kbd>Ctrl+S</kbd> ذخیره، <kbd>Esc</kbd> لغو.</li>'+
+  '<li><b>ذخیره:</b> «ذخیره HTML» فایل کامل (همراه ویرایشگر) می‌دهد تا بعداً دوباره باز و ویرایش کنید. «چاپ / PDF» بدون نوار ابزار چاپ می‌کند.</li></ul><p><button id="ed-hc">بستن</button></p></div>';
+  document.body.appendChild(hp);
+  $('#ed-hc').onclick=function(){hp.style.display='none'};
+  hp.addEventListener('mousedown',function(e){if(e.target===hp)hp.style.display='none'});
+}
+function setTool(t){
+  tool=t;document.body.classList.toggle('ed-tool-line',t==='line');
+  var b=$('#ed-line');if(b)b.classList.toggle('on',t==='line');
+}
+function setOn(v){
+  endEdit();finishInput(true);setTool('select');setSel([],null);
+  document.body.classList.toggle('ed-on',v);$('#ed-tgl').classList.toggle('on',v);
+  setTimeout(fixPad,10);
+}
+function fixPad(){barH=ui.getBoundingClientRect().height;document.body.style.paddingTop=(barH+8)+'px';document.documentElement.style.setProperty('--edbar',(barH+8)+'px')}
+function pickImage(){
+  var f=document.createElement('input');f.type='file';f.accept='image/*';
+  f.onchange=function(){
+    var file=f.files[0];if(!file)return;var rd=new FileReader();
+    rd.onload=function(){addFloat('<img src="'+rd.result+'" alt="">',300)};rd.readAsDataURL(file);
+  };f.click();
+}
+
+/* ---------- save ---------- */
+function exportHTML(){
+  endEdit();finishInput(true);endMarks();
+  var c=document.documentElement.cloneNode(true);
+  $$('#ed-ui,#ed-ov,#ed-input,#ed-help,.ed-marq',c).forEach(function(n){n.parentNode.removeChild(n)});
+  var b=$('body',c);b.classList.remove('ed-on','ed-tool-line');if(!b.getAttribute('class'))b.removeAttribute('class');b.style.paddingTop='';if(!b.getAttribute('style'))b.removeAttribute('style');
+  $$('[contenteditable]',c).forEach(function(n){n.removeAttribute('contenteditable');n.removeAttribute('spellcheck')});
+  $$('.ed-editing',c).forEach(function(n){n.classList.remove('ed-editing')});
+  return '<!DOCTYPE html>\n'+c.outerHTML;
+}
+function saveHTML(){
+  var blob=new Blob([exportHTML()],{type:'text/html;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  var nm=(location.pathname.split('/').pop()||'domain-model').replace(/\.html?$/i,'').replace(/-edited$/,'');
+  a.download=nm+'-edited.html';document.body.appendChild(a);a.click();
+  setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+}
+function autoRestore(){
+  try{var s=localStorage.getItem('ed-auto:'+location.pathname);if(!s){alert('ذخیره‌ی خودکاری پیدا نشد.');return}
+    if(confirm('آخرین حالت ذخیره‌شده‌ی خودکار بازیابی شود؟')){restore(s);commit()}}catch(e){alert('دسترسی به حافظه‌ی مرورگر ممکن نیست.')}
+}
+
+/* ---------- global events ---------- */
+document.addEventListener('mousedown',function(e){
+  if(!on()||e.button!==0)return;
+  var t=e.target;
+  if(t.closest('#ed-ui,#ed-help,#ed-input,.ed-h'))return;
+  if(editingEl&&editingEl.contains(t))return;
+  if(editingEl)endEdit();
+  var svg=t.closest&&t.closest('svg');
+  if(svg&&!root.contains(svg))svg=null;
+  if(tool==='line'){
+    if(svg){e.preventDefault();activeSvg=svg;startLine(e,svg)}
+    return;
+  }
+  var additive=e.shiftKey;
+  if(svg){
+    e.preventDefault();activeSvg=svg;
+    var item=svgItem(t,svg);
+    var nl=nearLine(svg,e.clientX,e.clientY);
+    if(nl&&(!item||item.tagName==='line'))item=nl;
+    if(item){
+      if(selKind!=='svg'||sel[0]&&sel[0].ownerSVGElement!==svg)sel=[];
+      var has=sel.indexOf(item)>=0;
+      if(additive){if(has)sel=sel.filter(function(x){return x!==item});else sel=sel.concat([item])}
+      else if(!has)sel=[item];
+      selKind=sel.length?'svg':null;changed();
+      if(sel.length)startMoveSvg(e,svg);
+    }else startMarquee(e,svg);
+    return;
+  }
+  var b=htmlBlock(t);
+  var cell=t.closest&&t.closest('td,th');lastCell=cell||null;
+  if(b){if(additive&&selKind==='html'&&sel.indexOf(b)<0)setSel(sel.concat([b]),'html');else setSel([b],'html')}
+  else setSel([],null);
+},true);
+function startMarquee(e,svg){
+  var sx=e.clientX,sy=e.clientY,m=document.createElement('div'),moved=false;m.className='ed-marq';document.body.appendChild(m);
+  if(!e.shiftKey){sel=[];selKind=null;drawOv()}
+  drag(e,function(ev){
+    var l=Math.min(sx,ev.clientX),t=Math.min(sy,ev.clientY),w=Math.abs(ev.clientX-sx),h=Math.abs(ev.clientY-sy);
+    if(w+h>4)moved=true;m.style.cssText='left:'+l+'px;top:'+t+'px;width:'+w+'px;height:'+h+'px';
+  },function(ev){
+    m.parentNode.removeChild(m);
+    if(!moved){setSel([svg],'html');return}
+    var l=Math.min(sx,ev.clientX),t=Math.min(sy,ev.clientY),r=Math.max(sx,ev.clientX),b=Math.max(sy,ev.clientY);
+    var hit=$$(':scope>*',svg).filter(function(n){
+      if(n.tagName==='defs'||isBg(n,svg))return false;
+      var q=n.getBoundingClientRect();return q.left<r&&q.right>l&&q.top<b&&q.bottom>t&&q.width*q.height>0&&q.left>=l-2&&q.right<=r+2&&q.top>=t-2&&q.bottom<=b+2;
+    });
+    setSel(sel.concat(hit.filter(function(x){return sel.indexOf(x)<0})),'svg');
+  });
+}
+function startLine(e,svg){
+  var a=toSvg(svg,e.clientX,e.clientY),b0=boxAt(svg,e.clientX,e.clientY);
+  var l=E('line',{x1:r1(a.x),y1:r1(a.y),x2:r1(a.x),y2:r1(a.y),stroke:'#2d3748','stroke-width':1.6});
+  applyRel(l,curRel);svg.appendChild(l);
+  if(b0)setAnchor(l,1,b0,a);
+  var sx=e.clientX,sy=e.clientY,last=null;
+  drag(e,function(ev){
+    var p=toSvg(svg,ev.clientX,ev.clientY);endMarks();
+    last=boxAt(svg,ev.clientX,ev.clientY);if(last)last.classList.add('ed-target');
+    l.setAttribute('x2',r1(p.x));l.setAttribute('y2',r1(p.y));
+  },function(ev){
+    endMarks();
+    if(Math.hypot(ev.clientX-sx,ev.clientY-sy)<6){l.parentNode.removeChild(l);return}
+    var p=toSvg(svg,ev.clientX,ev.clientY);
+    if(last)setAnchor(l,2,last,p);
+    reroute(svg);setSel([l],'svg');commit();
+  });
+}
+document.addEventListener('dblclick',function(e){
+  if(!on())return;var t=e.target;
+  if(t.closest('#ed-ui,#ed-help,#ed-input'))return;
+  var svg=t.closest('svg');
+  if(svg&&root.contains(svg)){
+    if(t.tagName==='text'){e.preventDefault();startSvgInput(t)}
+    else{var g=t.closest&&t.closest('g[data-id]');var tx=g&&$(':scope>text.cn,:scope>text.ed-t',g);if(tx)startSvgInput(tx)}
+    return;
+  }
+  if(!t.closest('section.page'))return;
+  var el=t.closest('p,td,th,h1,h2,h4,.cdesc,.cs>div,.cv-sub,.cv-kicker,.note,.pn,.ph span,.cv-chips span,.tag')||t;
+  if(el.classList&&(el.classList.contains('page')||el.classList.contains('cols')||el.classList.contains('col')))return;
+  startEdit(el);
+});
+document.addEventListener('keydown',function(e){
+  if(!on())return;
+  var k=e.key,mod=e.ctrlKey||e.metaKey;
+  if(mod&&k.toLowerCase()==='s'){e.preventDefault();saveHTML();return}
+  if(editingEl){if(k==='Escape'){editingEl.blur()}return}
+  if(e.target.closest&&e.target.closest('#ed-ui,#ed-input'))return;
+  if(mod&&k.toLowerCase()==='z'){e.preventDefault();e.shiftKey?doRedo():doUndo();return}
+  if(mod&&k.toLowerCase()==='y'){e.preventDefault();doRedo();return}
+  if(mod&&k.toLowerCase()==='d'){e.preventDefault();dupSel();return}
+  if(k==='Escape'){if(tool==='line')setTool('select');else setSel([],null);return}
+  if(!sel.length)return;
+  if(k==='Delete'||k==='Backspace'){e.preventDefault();delSel();return}
+  var d=e.shiftKey?10:1,dx=0,dy=0;
+  if(k==='ArrowLeft')dx=-d;else if(k==='ArrowRight')dx=d;else if(k==='ArrowUp')dy=-d;else if(k==='ArrowDown')dy=d;else return;
+  e.preventDefault();
+  if(selKind==='svg'){var set=new Set(sel);sel.forEach(function(x){moveEl(x,dx,dy,set)});reroute(sel[0].ownerSVGElement)}
+  else sel.forEach(function(x){setTr(x,(+x.dataset.tx||0)+dx,(+x.dataset.ty||0)+dy)});
+  drawOv();commitSoon();
+});
+window.addEventListener('scroll',function(){drawOv()},true);
+window.addEventListener('resize',function(){fixPad();drawOv()});
+
+/* ---------- init ---------- */
+function init(){
+  root=$('#ed-pages');
+  if(!root){var first=$('section.page');root=document.createElement('div');root.id='ed-pages';first.parentNode.insertBefore(root,first);$$('section.page').forEach(function(p){root.appendChild(p)})}
+  defs=$('#ed-defs');
+  if(!defs){defs=document.createElementNS(NS,'svg');defs.id='ed-defs';defs.setAttribute('width','0');defs.setAttribute('height','0');defs.style.cssText='position:absolute;width:0;height:0';defs.appendChild(E('defs'));document.body.insertBefore(defs,root)}
+  $$('svg',root).forEach(prepSvg);
+  buildUI();document.body.classList.add('ed-on');
+  refreshPages();ctx();
+  undoS.push(snap());
+  setTimeout(fixPad,30);setTimeout(fixPad,400);
+  if(window.ResizeObserver)new ResizeObserver(fixPad).observe(ui);
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();
+</script>
+
+
+</body></html>
