@@ -5,9 +5,10 @@ import org.example.model.value.Money;
 import org.example.model.value.PaymentRequest;
 import org.example.model.value.PaymentResult;
 
-public class SimulatedPaymentGateway implements PaymentGateway {
+public class SimulatedPaymentGateway implements PaymentGateway, GatewaySimulationControl {
   private boolean nextPaymentSucceeds = true;
 
+  @Override
   public void setNextPaymentSucceeds(boolean succeeds) {
     this.nextPaymentSucceeds = succeeds;
   }
