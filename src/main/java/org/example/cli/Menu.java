@@ -5,10 +5,12 @@ import org.example.model.exception.DomainException;
 import java.util.List;
 
 public abstract class Menu {
-  protected final ConsoleIo io;
+  protected final ConsoleReader reader;
+  protected final ConsoleWriter writer;
 
-  protected Menu(ConsoleIo io) {
-    this.io = io;
+  protected Menu(ConsoleReader reader, ConsoleWriter writer) {
+    this.reader = reader;
+    this.writer = writer;
   }
 
   protected abstract String title();
@@ -23,12 +25,12 @@ public abstract class Menu {
     while (true) {
       List<MenuItem> items = items();
       show(items);
-      int choice = io.readInt("Your choice");
+      int choice = reader.readInt("Your choice");
       if (choice == 0) {
         return;
       }
       if (choice < 1 || choice > items.size()) {
-        io.println("✗ Invalid choice.");
+        writer.println("✗ Invalid choice.");
         continue;
       }
       execute(items.get(choice - 1).getAction());
@@ -36,19 +38,19 @@ public abstract class Menu {
   }
 
   private void show(List<MenuItem> items) {
-    io.println();
-    io.println("═══ " + title() + " ═══");
+    writer.println();
+    writer.println("═══ " + title() + " ═══");
     for (int i = 0; i < items.size(); i++) {
-      io.println((i + 1) + ". " + items.get(i).getLabel());
+      writer.println((i + 1) + ". " + items.get(i).getLabel());
     }
-    io.println("0. " + exitLabel());
+    writer.println("0. " + exitLabel());
   }
 
   private void execute(Runnable action) {
     try {
       action.run();
     } catch (DomainException exception) {
-      io.println("✗ " + exception.getMessage());
+      writer.println("✗ " + exception.getMessage());
     }
   }
 }

@@ -6,19 +6,34 @@ import org.example.model.exception.ValidationException;
 import org.example.model.value.Money;
 import org.example.model.value.ProductFilter;
 import org.example.model.value.RatingScore;
-import org.example.service.ShopContext;
+import org.example.service.CartService;
+import org.example.service.ReviewService;
+import org.example.service.port.CategoryReader;
+import org.example.service.port.ProductCatalogReader;
+import org.example.service.port.SessionReader;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class CatalogMenu extends Menu {
-  private final ShopContext shop;
-  private final ConsoleView view;
+  private final ProductCatalogReader productCatalog;
+  private final CategoryReader categoryReader;
+  private final CartService cartService;
+  private final ReviewService reviewService;
+  private final SessionReader session;
+  private final CatalogView catalogView;
 
-  public CatalogMenu(ConsoleIo io, ShopContext shop, ConsoleView view) {
-    super(io);
-    this.shop = shop;
-    this.view = view;
+  public CatalogMenu(ConsoleReader reader, ConsoleWriter writer,
+      ProductCatalogReader productCatalog, CategoryReader categoryReader,
+      CartService cartService, ReviewService reviewService,
+      SessionReader session, CatalogView catalogView) {
+    super(reader, writer);
+    this.productCatalog = productCatalog;
+    this.categoryReader = categoryReader;
+    this.cartService = cartService;
+    this.reviewService = reviewService;
+    this.session = session;
+    this.catalogView = catalogView;
   }
 
   @Override
@@ -36,8 +51,7 @@ public class CatalogMenu extends Menu {
     items.add(new MenuItem("Sort products", this::sort));
     items.add(new MenuItem("View categories", this::listCategories));
     items.add(new MenuItem("View the products of a category", this::listCategoryProducts));
-    // Admins manage products but cannot buy or review them.
-    if (!shop.getSession().isAdminSignedIn()) {
+    if (!session.isAdminSignedIn()) {
       items.add(new MenuItem("Add a product to the cart", this::addToCart));
       items.add(new MenuItem("Write a review", this::addReview));
       items.add(new MenuItem("Rate a product", this::addRating));
@@ -47,38 +61,37 @@ public class CatalogMenu extends Menu {
   }
 
   private void listProducts() {
-    view.showProducts(shop.getProductService().listActiveProducts());
+    catalogView.showProducts(productCatalog.listActiveProducts());
   }
 
   private void showDetails() {
-    String id = io.readLine("Product id");
-    Product product = shop.getProductService().requireById(id);
-    view.showProductDetails(product, shop.getReviewService().listReviews(id));
+    String id = reader.readLine("Product id");
+    Product product = productCatalog.requireById(id);
+    catalogView.showProductDetails(product, reviewService.listReviews(id));
   }
 
   private void search() {
-    String query = io.readLine("Search text");
-    List<Product> found = shop.getProductService().search(query);
-    view.showProducts(found);
+    String query = reader.readLine("Search text");
+    catalogView.showProducts(productCatalog.search(query));
   }
 
   private void filter() {
-    view.showCategories(shop.getCategoryService().listActive());
-    String categoryId = io.readOptionalText("Category id");
+    catalogView.showCategories(categoryReader.listActive());
+    String categoryId = reader.readOptionalText("Category id");
     if (categoryId != null) {
-      shop.getCategoryService().requireActiveById(categoryId);
+      categoryReader.requireActiveById(categoryId);
     }
-    Money min = toMoney(io.readOptionalLong("Minimum price"));
-    Money max = toMoney(io.readOptionalLong("Maximum price"));
+    Money min = toMoney(reader.readOptionalLong("Minimum price"));
+    Money max = toMoney(reader.readOptionalLong("Maximum price"));
     ProductFilter.validatePriceRange(min, max);
-    String brand = io.readOptionalText("Brand");
-    Integer minRating = toRating(io.readOptionalLong("Minimum rating (1 to 5)"));
-    Integer maxRating = toRating(io.readOptionalLong("Maximum rating (1 to 5)"));
+    String brand = reader.readOptionalText("Brand");
+    Integer minRating = toRating(reader.readOptionalLong("Minimum rating (1 to 5)"));
+    Integer maxRating = toRating(reader.readOptionalLong("Maximum rating (1 to 5)"));
     ProductFilter.validateRatingRange(minRating, maxRating);
-    boolean inStock = io.askYesNo("Only products in stock?");
+    boolean inStock = reader.askYesNo("Only products in stock?");
     ProductFilter filter =
         new ProductFilter(categoryId, min, max, brand, minRating, maxRating, inStock);
-    view.showProducts(shop.getProductService().filter(filter));
+    catalogView.showProducts(productCatalog.filter(filter));
   }
 
   private static Money toMoney(Long amount) {
@@ -99,61 +112,61 @@ public class CatalogMenu extends Menu {
   private void sort() {
     SortOption[] options = SortOption.values();
     for (int i = 0; i < options.length; i++) {
-      io.println((i + 1) + ". " + options[i].getDisplayName());
+      writer.println((i + 1) + ". " + options[i].getDisplayName());
     }
-    int choice = io.readInt("Sort option");
+    int choice = reader.readInt("Sort option");
     if (choice < 1 || choice > options.length) {
-      io.println("✗ Choose one of the listed options.");
+      writer.println("✗ Choose one of the listed options.");
       return;
     }
-    List<Product> active = shop.getProductService().listActiveProducts();
-    view.showProducts(shop.getProductService().sort(active, options[choice - 1]));
+    List<Product> active = productCatalog.listActiveProducts();
+    catalogView.showProducts(productCatalog.sort(active, options[choice - 1]));
   }
 
   private void listCategories() {
-    view.showCategories(shop.getCategoryService().listActive());
+    catalogView.showCategories(categoryReader.listActive());
   }
 
   private void listCategoryProducts() {
-    view.showCategories(shop.getCategoryService().listActive());
-    String id = io.readLine("Category id");
-    List<Product> products = shop.getProductService().listByCategory(id);
+    catalogView.showCategories(categoryReader.listActive());
+    String id = reader.readLine("Category id");
+    List<Product> products = productCatalog.listByCategory(id);
     if (products.isEmpty()) {
-      io.println("There are no products in this category.");
+      writer.println("There are no products in this category.");
       return;
     }
-    view.showProducts(products);
+    catalogView.showProducts(products);
   }
 
   private void addToCart() {
-    shop.getSession().requireCustomer();
-    String id = io.readLine("Product id");
-    shop.getCartService().checkCanAdd(id);
-    int quantity = io.readInt("Quantity");
-    shop.getCartService().addProduct(id, quantity);
-    io.println("✓ Product added to the cart.");
+    session.requireCustomer();
+    String id = reader.readLine("Product id");
+    cartService.checkCanAdd(id);
+    int quantity = reader.readInt("Quantity");
+    cartService.addProduct(id, quantity);
+    writer.println("✓ Product added to the cart.");
   }
 
   private void addReview() {
-    shop.getSession().requireCustomer();
-    String id = io.readLine("Product id");
-    shop.getReviewService().checkCanReview(id);
-    String text = io.readLine("Review text");
-    shop.getReviewService().addReview(id, text);
-    io.println("✓ Your review was saved.");
+    session.requireCustomer();
+    String id = reader.readLine("Product id");
+    reviewService.checkCanReview(id);
+    String text = reader.readLine("Review text");
+    reviewService.addReview(id, text);
+    writer.println("✓ Your review was saved.");
   }
 
   private void addRating() {
-    shop.getSession().requireCustomer();
-    String id = io.readLine("Product id");
-    shop.getReviewService().checkCanReview(id);
-    int score = io.readInt("Rating (1 to 5)");
-    shop.getReviewService().rateProduct(id, score);
-    io.println("✓ Your rating was saved.");
+    session.requireCustomer();
+    String id = reader.readLine("Product id");
+    reviewService.checkCanReview(id);
+    int score = reader.readInt("Rating (1 to 5)");
+    reviewService.rateProduct(id, score);
+    writer.println("✓ Your rating was saved.");
   }
 
   private void showReviews() {
-    String id = io.readLine("Product id");
-    view.showReviews(shop.getReviewService().listReviews(id));
+    String id = reader.readLine("Product id");
+    catalogView.showReviews(reviewService.listReviews(id));
   }
 }

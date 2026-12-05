@@ -1,26 +1,26 @@
 package org.example.service;
 
-import org.example.model.entity.Address;
 import org.example.model.entity.User;
 import org.example.model.enums.UserRole;
 import org.example.model.exception.BusinessRuleException;
 import org.example.model.exception.NotFoundException;
-import org.example.model.value.AddressData;
 import org.example.model.value.ContactIdentifier;
+import org.example.repository.UserRepository;
+import org.example.service.port.PasswordEncoder;
+import org.example.service.port.SessionReader;
 
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 
 public class UserService {
-  private final Map<String, User> usersById = new LinkedHashMap<>();
-  private final SessionContext session;
-  private final PasswordHasher hasher;
+  private final UserRepository userRepository;
+  private final SessionReader session;
+  private final PasswordEncoder passwordEncoder;
 
-  public UserService(SessionContext session, PasswordHasher hasher) {
+  public UserService(UserRepository userRepository, SessionReader session,
+      PasswordEncoder passwordEncoder) {
+    this.userRepository = userRepository;
     this.session = session;
-    this.hasher = hasher;
+    this.passwordEncoder = passwordEncoder;
   }
 
   public User register(String rawIdentifier, String rawPassword) {
@@ -30,9 +30,8 @@ public class UserService {
   public User registerWithRole(String rawIdentifier, String rawPassword, UserRole role) {
     ContactIdentifier identifier = ContactIdentifier.parse(rawIdentifier);
     requireAvailable(identifier);
-    User user = new User(identifier, hasher.hash(rawPassword), role);
-    usersById.put(user.getId(), user);
-    return user;
+    User user = new User(identifier, passwordEncoder.hash(rawPassword), role);
+    return userRepository.save(user);
   }
 
   public void checkIdentifierAvailable(String rawIdentifier) {
@@ -40,13 +39,13 @@ public class UserService {
   }
 
   private void requireAvailable(ContactIdentifier identifier) {
-    if (findByIdentifier(identifier).isPresent()) {
+    if (userRepository.findByIdentifier(identifier).isPresent()) {
       throw new BusinessRuleException("This email or mobile number is already registered.");
     }
   }
 
   public Optional<User> findByIdentifier(ContactIdentifier identifier) {
-    return usersById.values().stream().filter(user -> user.matches(identifier)).findFirst();
+    return userRepository.findByIdentifier(identifier);
   }
 
   public User viewProfile() {
@@ -56,48 +55,11 @@ public class UserService {
   public User updateProfile(String fullName, String email, String phone) {
     User user = session.requireLoggedIn();
     user.updateProfile(fullName, email, phone);
-    return user;
-  }
-
-  public Address addAddress(AddressData data) {
-    User user = session.requireCustomer();
-    Address address = new Address(data.getRecipientName(), data.getPhone(), data.getCountry(),
-        data.getCity(), data.getStreet(), data.getPostalCode(), data.getTitle());
-    user.addAddress(address);
-    if (data.isMakeDefault()) {
-      user.setDefaultAddress(address.getId());
-    }
-    return address;
-  }
-
-  public Address updateAddress(String addressId, AddressData data) {
-    User user = session.requireCustomer();
-    Address address = user.requireAddress(addressId);
-    address.update(data.getRecipientName(), data.getPhone(), data.getCountry(),
-        data.getCity(), data.getStreet(), data.getPostalCode(), data.getTitle());
-    if (data.isMakeDefault()) {
-      user.setDefaultAddress(addressId);
-    }
-    return address;
-  }
-
-  public Address requireAddress(String addressId) {
-    return session.requireCustomer().requireAddress(addressId);
-  }
-
-  public void deleteAddress(String addressId) {
-    session.requireCustomer().removeAddress(addressId);
-  }
-
-  public List<Address> listAddresses() {
-    return session.requireCustomer().getAddresses();
+    return userRepository.save(user);
   }
 
   public User requireById(String userId) {
-    User user = usersById.get(userId);
-    if (user == null) {
-      throw new NotFoundException("The user was not found.");
-    }
-    return user;
+    return userRepository.findById(userId)
+        .orElseThrow(() -> new NotFoundException("The user was not found."));
   }
 }

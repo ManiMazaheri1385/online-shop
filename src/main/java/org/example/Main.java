@@ -16,6 +16,6 @@ public final class Main {
     PrintStream out = new PrintStream(System.out, true, StandardCharsets.UTF_8);
     ShopContext shop = new ShopContext();
     DataSeeder.seed(shop);
-    new CliApplication(shop, new ConsoleIo(System.in, out)).run();
+    new CliApplication(shop, new ConsoleIo(System.in, out)).start();
   }
 }
