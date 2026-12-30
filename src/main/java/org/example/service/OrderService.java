@@ -46,13 +46,24 @@ public class OrderService implements PurchaseVerifier {
 
   private void ensureItemsStillAvailable(Cart cart) {
     for (CartItem item : cart.getItems()) {
-      Product product = item.getProduct();
-      if (!product.isPurchasable() || !product.canSupply(item.getQuantity().getValue())) {
-        throw new BusinessRuleException(
-            "Product '" + product.getName()
-                + "' is no longer available in the requested quantity.");
-      }
+      requireAvailableForOrder(item.getProduct(), item.getQuantity().getValue());
     }
+  }
+
+  /**
+   * Shared availability business rule used during both checkout and payment confirmation so the
+   * check is defined in a single place.
+   */
+  static void requireAvailableForOrder(Product product, int requestedQuantity) {
+    if (!product.isPurchasable() || !product.canSupply(requestedQuantity)) {
+      throw new BusinessRuleException(
+          "Product '" + product.getName()
+              + "' is no longer available in the requested quantity.");
+    }
+  }
+
+  public Order save(Order order) {
+    return orderRepository.save(order);
   }
 
   public Order chooseShippingAddress(String orderId, String addressId) {
@@ -80,8 +91,7 @@ public class OrderService implements PurchaseVerifier {
 
   public List<Order> listMyOrders() {
     User user = session.requireCustomer();
-    return orderRepository.findAll().stream()
-        .filter(order -> order.isOwnedBy(user.getId()))
+    return orderRepository.findByCustomerId(user.getId()).stream()
         .sorted(Comparator.comparing(Order::getCreatedAt).reversed())
         .collect(Collectors.toList());
   }
@@ -94,15 +104,14 @@ public class OrderService implements PurchaseVerifier {
 
   public List<Order> listAllOrders(OrderStatus statusOrNull) {
     session.requireAdmin();
-    return orderRepository.findAll().stream()
-        .filter(order -> statusOrNull == null || order.getStatus() == statusOrNull)
-        .collect(Collectors.toList());
+    if (statusOrNull == null) {
+      return orderRepository.findAll();
+    }
+    return orderRepository.findByStatus(statusOrNull);
   }
 
   @Override
   public boolean hasPurchased(String userId, String productId) {
-    return orderRepository.findAll().stream()
-        .anyMatch(order -> order.isOwnedBy(userId) && order.isPaid()
-            && order.containsProduct(productId));
+    return orderRepository.existsPaidOrderContainingProduct(userId, productId);
   }
 }
