@@ -40,7 +40,7 @@ public class ProductService implements ProductCatalogReader, ProductAdminOperati
 
   @Override
   public List<Product> listActiveProducts() {
-    return selectBySpec(Product::isActive);
+    return productRepository.findActive();
   }
 
   @Override
@@ -52,8 +52,7 @@ public class ProductService implements ProductCatalogReader, ProductAdminOperati
   @Override
   public List<Product> listByCategory(String categoryId) {
     categoryReader.requireActiveById(categoryId);
-    return selectBySpec(((ProductSpecification) Product::isActive)
-        .and(product -> product.getCategoryId().equals(categoryId)));
+    return productRepository.findActiveByCategoryId(categoryId);
   }
 
   @Override
@@ -127,8 +126,6 @@ public class ProductService implements ProductCatalogReader, ProductAdminOperati
   }
 
   private List<Product> selectBySpec(ProductSpecification specification) {
-    return productRepository.findAll().stream()
-        .filter(specification::isSatisfiedBy)
-        .collect(Collectors.toList());
+    return productRepository.findMatching(specification::isSatisfiedBy);
   }
 }
