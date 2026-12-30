@@ -62,4 +62,8 @@ public class UserService {
     return userRepository.findById(userId)
         .orElseThrow(() -> new NotFoundException("The user was not found."));
   }
+
+  public User save(User user) {
+    return userRepository.save(user);
+  }
 }

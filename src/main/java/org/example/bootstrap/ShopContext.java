@@ -1,5 +1,6 @@
-package org.example.service;
+package org.example.bootstrap;
 
+import org.example.cli.CliDependencies;
 import org.example.repository.CartRepository;
 import org.example.repository.CategoryRepository;
 import org.example.repository.OrderRepository;
@@ -18,6 +19,18 @@ import org.example.repository.memory.InMemoryReviewRepository;
 import org.example.repository.memory.InMemoryStockChangeRepository;
 import org.example.repository.memory.InMemoryTransactionRepository;
 import org.example.repository.memory.InMemoryUserRepository;
+import org.example.service.AddressService;
+import org.example.service.AuthService;
+import org.example.service.CartService;
+import org.example.service.CategoryService;
+import org.example.service.InventoryService;
+import org.example.service.OrderFulfillmentService;
+import org.example.service.OrderService;
+import org.example.service.PaymentService;
+import org.example.service.ProductService;
+import org.example.service.ReviewService;
+import org.example.service.SessionContext;
+import org.example.service.UserService;
 import org.example.service.gateway.GatewaySimulationControl;
 import org.example.service.gateway.PaymentGateway;
 import org.example.service.gateway.SimulatedPaymentGateway;
@@ -34,6 +47,12 @@ import org.example.service.strategy.SortStrategyRegistry;
 
 import java.util.Optional;
 
+/**
+ * Application Composition Root located outside {@code cli}, {@code service}, and
+ * {@code repository}. Instantiates concrete in-memory repositories once, injects shared instances
+ * into services through repository interfaces, and exposes a narrow {@link CliDependencies} bundle
+ * for the CLI layer.
+ */
 public class ShopContext {
   private final SessionManager session;
   private final PaymentGateway paymentGateway;
@@ -79,16 +98,35 @@ public class ShopContext {
     this.categoryService = new CategoryService(categoryRepository);
     this.productService = new ProductService(
         productRepository, categoryService, session, sortRegistry, specFactory);
-    this.inventoryService = new InventoryService(productService, stockChangeRepository, session);
+    this.inventoryService = new InventoryService(
+        productService, productRepository, stockChangeRepository, session);
     this.cartService = new CartService(cartRepository, productService, session);
     this.orderService = new OrderService(orderRepository, cartService, session);
     this.fulfillmentHandler = new OrderFulfillmentService(
-        productService, inventoryService, cartService, session);
+        productService, productRepository, inventoryService, cartService, session);
     this.paymentService = new PaymentService(
         orderService, productService, fulfillmentHandler, transactionRepository,
         paymentGateway, session);
     this.reviewService = new ReviewService(
-        reviewRepository, ratingRepository, productService, orderService, session);
+        reviewRepository, ratingRepository, productService, productRepository, orderService,
+        session);
+  }
+
+  public CliDependencies toCliDependencies() {
+    return new CliDependencies(
+        getSessionReader(),
+        authService,
+        userService,
+        addressService,
+        getCategoryReader(),
+        getProductCatalogReader(),
+        getProductAdminOperations(),
+        inventoryService,
+        cartService,
+        orderService,
+        paymentService,
+        reviewService,
+        getSimulationControl());
   }
 
   public SessionReader getSessionReader() {

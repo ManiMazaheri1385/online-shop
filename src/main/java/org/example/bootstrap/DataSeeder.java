@@ -1,4 +1,4 @@
-package org.example.service;
+package org.example.bootstrap;
 
 import org.example.model.entity.Category;
 import org.example.model.entity.Product;
@@ -7,6 +7,9 @@ import org.example.model.value.Money;
 
 import java.util.List;
 
+/**
+ * Startup data initializer that populates the application's repositories through the service layer.
+ */
 public final class DataSeeder {
   public static final String ADMIN_LOGIN = "admin@shop.com";
   public static final String ADMIN_PASSWORD = "admin123";
