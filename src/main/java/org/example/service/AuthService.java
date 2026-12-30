@@ -65,5 +65,6 @@ public class AuthService {
   public void resetPassword(String rawIdentifier, String newPassword) {
     User user = checkRecoveryAvailable(rawIdentifier);
     user.changePassword(passwordEncoder.hash(newPassword));
+    userService.save(user);
   }
 }

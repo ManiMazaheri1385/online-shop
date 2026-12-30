@@ -39,6 +39,7 @@ public class PaymentService {
     ensureStockCovers(order);
     Payment payment = new Payment(order.getId(), order.getTotalAmount());
     order.addPayment(payment);
+    orderService.save(order);
     PaymentRequest request = new PaymentRequest(order.getId(), order.getTotalAmount());
     PaymentResult result = gateway.process(request);
     confirmPayment(order, payment, result);
@@ -68,11 +69,7 @@ public class PaymentService {
   private void ensureStockCovers(Order order) {
     for (OrderItem item : order.getItems()) {
       Product product = productCatalog.requireById(item.getProductId());
-      if (!product.isPurchasable() || !product.canSupply(item.getQuantity().getValue())) {
-        throw new BusinessRuleException(
-            "Product '" + product.getName()
-                + "' is no longer available in the requested quantity.");
-      }
+      OrderService.requireAvailableForOrder(product, item.getQuantity().getValue());
     }
   }
 
@@ -97,11 +94,13 @@ public class PaymentService {
     transactionRepository.record(result.getTransactionId());
     payment.markSuccessful(result.getTransactionId());
     order.markPaid();
+    orderService.save(order);
     fulfillmentHandler.fulfill(order);
   }
 
   private void rejectPayment(Order order, Payment payment, PaymentResult result) {
     payment.markFailed(result.getTransactionId());
     order.markPaymentFailed();
+    orderService.save(order);
   }
 }

@@ -7,6 +7,7 @@ import org.example.model.entity.User;
 import org.example.model.exception.BusinessRuleException;
 import org.example.model.value.RatingScore;
 import org.example.model.value.ReviewText;
+import org.example.repository.ProductRepository;
 import org.example.repository.RatingRepository;
 import org.example.repository.ReviewRepository;
 import org.example.service.port.ProductCatalogReader;
@@ -20,15 +21,17 @@ public class ReviewService {
   private final ReviewRepository reviewRepository;
   private final RatingRepository ratingRepository;
   private final ProductCatalogReader productCatalog;
+  private final ProductRepository productRepository;
   private final PurchaseVerifier purchaseVerifier;
   private final SessionReader session;
 
   public ReviewService(ReviewRepository reviewRepository, RatingRepository ratingRepository,
-      ProductCatalogReader productCatalog, PurchaseVerifier purchaseVerifier,
-      SessionReader session) {
+      ProductCatalogReader productCatalog, ProductRepository productRepository,
+      PurchaseVerifier purchaseVerifier, SessionReader session) {
     this.reviewRepository = reviewRepository;
     this.ratingRepository = ratingRepository;
     this.productCatalog = productCatalog;
+    this.productRepository = productRepository;
     this.purchaseVerifier = purchaseVerifier;
     this.session = session;
   }
@@ -57,10 +60,12 @@ public class ReviewService {
     if (existing.isEmpty()) {
       Rating created = new Rating(productId, user.getId(), score);
       product.addRating(score.getValue());
+      productRepository.save(product);
       return ratingRepository.save(created);
     }
     Rating rating = existing.get();
     product.replaceRating(rating.getScore().getValue(), score.getValue());
+    productRepository.save(product);
     rating.changeScore(score);
     return ratingRepository.save(rating);
   }
