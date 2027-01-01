@@ -6,6 +6,7 @@ import org.example.repository.CategoryRepository;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Optional;
 
 public class InMemoryCategoryRepository implements CategoryRepository {
@@ -13,6 +14,7 @@ public class InMemoryCategoryRepository implements CategoryRepository {
 
   @Override
   public Category save(Category category) {
+    Objects.requireNonNull(category, "category must not be null");
     categories.put(category.getId(), category);
     return category;
   }
@@ -23,7 +25,9 @@ public class InMemoryCategoryRepository implements CategoryRepository {
   }
 
   @Override
-  public List<Category> findAll() {
-    return List.copyOf(categories.values());
+  public List<Category> findActive() {
+    return categories.values().stream()
+        .filter(Category::isActive)
+        .toList();
   }
 }

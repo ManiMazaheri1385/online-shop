@@ -1,7 +1,6 @@
 package org.example.cli;
 
 import org.example.model.entity.User;
-import org.example.service.ShopContext;
 import org.example.service.port.SessionReader;
 
 import java.util.ArrayList;
@@ -16,26 +15,26 @@ public class CliApplication extends Menu {
   private final Menu profileMenu;
   private final Menu adminMenu;
 
-  public CliApplication(ShopContext shop, ConsoleIo io) {
+  public CliApplication(CliDependencies deps, ConsoleIo io) {
     super(io, io);
-    CatalogView catalogView = new CatalogView(io, shop.getCategoryReader());
+    CatalogView catalogView = new CatalogView(io, deps.categoryReader());
     OrderView orderView = new OrderView(io);
     AccountView accountView = new AccountView(io);
 
-    this.session = shop.getSessionReader();
-    this.auth = new AuthActions(io, io, shop.getAuthService());
+    this.session = deps.sessionReader();
+    this.auth = new AuthActions(io, io, deps.authService());
     this.catalogMenu = new CatalogMenu(
-        io, io, shop.getProductCatalogReader(), shop.getCategoryReader(),
-        shop.getCartService(), shop.getReviewService(), session, catalogView);
-    this.cartMenu = new CartMenu(io, io, shop.getCartService(), orderView);
+        io, io, deps.productCatalogReader(), deps.categoryReader(),
+        deps.cartService(), deps.reviewService(), session, catalogView);
+    this.cartMenu = new CartMenu(io, io, deps.cartService(), orderView);
     this.orderMenu = new OrderMenu(
-        io, io, shop.getOrderService(), shop.getPaymentService(), shop.getAddressService(),
-        shop.getSimulationControl(), orderView, accountView);
+        io, io, deps.orderService(), deps.paymentService(), deps.addressService(),
+        deps.simulationControl(), orderView, accountView);
     this.profileMenu = new ProfileMenu(
-        io, io, shop.getUserService(), shop.getAddressService(), session, accountView);
+        io, io, deps.userService(), deps.addressService(), session, accountView);
     this.adminMenu = new AdminMenu(
-        io, io, shop.getProductAdminOperations(), shop.getCategoryReader(),
-        shop.getInventoryService(), shop.getOrderService(), catalogView, orderView);
+        io, io, deps.productAdminOperations(), deps.categoryReader(),
+        deps.inventoryService(), deps.orderService(), catalogView, orderView);
   }
 
   @Override

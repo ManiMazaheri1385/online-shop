@@ -6,7 +6,6 @@ import org.example.repository.CategoryRepository;
 import org.example.service.port.CategoryReader;
 
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class CategoryService implements CategoryReader {
   private final CategoryRepository categoryRepository;
@@ -21,9 +20,7 @@ public class CategoryService implements CategoryReader {
 
   @Override
   public List<Category> listActive() {
-    return categoryRepository.findAll().stream()
-        .filter(Category::isActive)
-        .collect(Collectors.toList());
+    return categoryRepository.findActive();
   }
 
   @Override
